@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Manual de uso do Atlas. Aprenda a acompanhar as obrigações do SGSI e do SGPI, registrar execuções com evidência, aprovar, tratar desvios e registrar incidentes.">
+  <title>Manual de uso · Atlas</title>
+  <link rel="icon" type="image/svg+xml" href="assets/gvsi-favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/gvsi-favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../manual.css">
+  <link rel="stylesheet" href="atlas-manual.css">
+  <script src="../manual.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="mobile-header">
+    <a class="brand" href="#inicio" aria-label="Atlas, início do manual"><img src="assets/gvsi-mascote.png" alt="" width="40" height="40"><span>Manual do Atlas</span></a>
+    <button class="button small" id="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar" hidden>Capítulos</button>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#inicio" aria-label="Atlas, início do manual"><img src="assets/gvsi-mascote.png" alt="" width="48" height="48"><span>Manual do Atlas<small>Obrigações do SGSI e do SGPI</small></span></a>
+    <div class="search" id="search-control" hidden>
+      <label for="busca">Buscar nesta aba</label>
+      <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="busca" type="search" name="busca" placeholder="Ex.: evidência, prazo…" autocomplete="off"></div>
+      <p id="busca-status" class="sr-only" role="status"></p>
+    </div>
+    <nav aria-label="Capítulos do manual" id="chapters">
+      <a href="#inicio" aria-current="location">Antes de começar</a>
+      <a href="#conceitos">Obrigação, ocorrência e execução</a>
+      <a href="#situacoes">Situações e avisos</a>
+      <a href="#como-usar">Como usar</a>
+      <a href="#painel">Leia o Painel</a>
+      <a href="#calendario">Use o Calendário</a>
+      <a href="#execucao">Registre uma execução</a>
+      <a href="#aprovacao">Aprove ou reprove</a>
+      <a href="#indicadores">Meça os indicadores</a>
+      <a href="#planos">Trate os desvios</a>
+      <a href="#incidentes">Registre um incidente</a>
+      <a href="#obrigacoes">Cadastre as obrigações</a>
+      <a href="#documentos">Documentos</a>
+      <a href="#requisitos">Requisitos e retenção</a>
+      <a href="#pessoas">Pessoas e processos</a>
+      <a href="#parametrizacao">Parametrização</a>
+      <a href="#configuracao">Configuração e trilha</a>
+      <a href="#ajuda">Dúvidas frequentes</a>
+    </nav>
+    <div class="other-manuals">
+      <p>Outros manuais</p>
+      <a href="../index.html#outros-manuais"><img src="../assets/gvsi-mascote.png" alt="" width="22" height="22">Manual do GVsi</a>
+      <a href="https://knxbrenno.github.io/DockScan-manual/"><img class="marca-larga" src="../assets/dockscan-logo.svg" alt="" width="30" height="22"><span>Manual do DockScan<small>Em desenvolvimento</small></span></a>
+    </div>
+    <div class="sidebar-footer">Guia da interface web<br><a href="#como-usar">Ver o fluxo completo</a></div>
+  </aside>
+
+  <div class="page">
+    <div class="topbar">
+      <p><a href="../index.html">Manual do GVsi</a> <span aria-hidden="true">/</span> Manual do Atlas <span class="status-dev">Em desenvolvimento</span></p>
+      <div class="topbar-actions">
+        <button class="button small" id="print-manual" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg>Salvar em PDF</button>
+      </div>
+    </div>
+    <main id="conteudo" tabindex="-1">
+      <nav class="manual-tabs" id="manual-tabs" aria-label="Seções do manual">
+        <a id="aba-visao-geral" href="#inicio" data-panel="painel-visao-geral">Visão geral</a>
+        <a id="aba-como-usar" href="#como-usar" data-panel="painel-como-usar">Como usar</a>
+      </nav>
+      <p id="sem-resultados" class="empty-state" hidden>Nenhum capítulo encontrado. Tente “evidência”, “prazo”, “aprovação” ou “eficácia”. <button class="text-button" id="limpar-busca" type="button">Limpar busca</button></p>
+
+      <!-- ═════════════════════ VISÃO GERAL ═════════════════════ -->
+      <div id="painel-visao-geral" data-manual-panel>
+      <section id="inicio" class="chapter intro" aria-labelledby="titulo-inicio" data-keywords="começar entrar abrir painel visão geral interface sgsi sgpi conformidade">
+        <div class="hero">
+          <div class="hero-copy">
+            <h1 id="titulo-inicio">Aprenda a usar<span>o Atlas.</span></h1>
+            <p class="lead">Da obrigação cadastrada até a execução aprovada, com a evidência guardada. Encontre a tela de que precisa e siga cada etapa com calma.</p>
+            <div class="hero-actions"><a class="button primary" href="#como-usar">Ver o fluxo completo</a><a href="#execucao">Registrar minha primeira execução</a></div>
+            <p class="hero-note">Obrigações, indicadores, planos de ação e incidentes do SGSI e do SGPI, num lugar só.</p>
+          </div>
+          <div class="hero-preview">
+            <figure class="shot" id="print-painel">
+              <div class="shot-header"><span>Painel</span></div>
+              <img src="assets/prints/painel.webp" alt="Painel do Atlas com a barra de telas no topo, os filtros e o ciclo de análise crítica" width="1440" height="900" decoding="async">
+              <figcaption>O Painel é a primeira tela: o ciclo de análise crítica, os indicadores e o que vence.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="start-paths" aria-label="Escolha seu ponto de partida">
+          <a href="#execucao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg><span>Registrar uma execução<small>Resultado, desempenho e evidência</small></span></a>
+          <a href="#aprovacao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg><span>Aprovar ou reprovar<small>O que espera a sua decisão</small></span></a>
+          <a href="#planos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 15l3-4 3 2 4-6"/><path d="M17 7h3v3"/></svg><span>Tratar um desvio<small>Plano de ação e verificação de eficácia</small></span></a>
+        </div>
+        <div class="callout warning"><span class="callout-tag">Em desenvolvimento</span><div><p>O Atlas ainda está em desenvolvimento. As telas e as funções descritas neste manual podem mudar até a versão final.</p></div></div>
+        <div class="overview-note"><h2>Seu ponto de partida é o Painel</h2><p>Ao abrir o Atlas, você chega ao Painel. Ele mostra o ciclo de análise crítica, os indicadores e a contagem regressiva do que vence. A barra logo abaixo do nome Atlas leva a todas as telas, separadas em quatro grupos: Acompanhar, Operar, Cadastros e Sistema. O número ao lado de uma tela diz quantos itens pedem atenção ali.</p></div>
+        <div class="two-columns notes">
+          <div>
+            <h3>O que o Atlas acompanha</h3>
+            <p>Tudo o que o SGSI e o SGPI precisam fazer com prazo: revisões de acesso, testes de restauração, varreduras, campanhas, revisões de documentos e relatórios. Cada atividade tem uma data, um responsável e uma evidência. O Atlas avisa antes de vencer, registra quem executou e guarda a decisão de quem aprovou.</p>
+          </div>
+          <div>
+            <h3>Como usar este manual</h3>
+            <p>Siga os capítulos em ordem ou use o índice para ir direto à sua tarefa. As instruções podem ser seguidas sem as imagens.</p>
+            <p class="muted">As telas vêm da versão de demonstração do Atlas, com pessoas e números fictícios. As datas acompanham o dia em que a demonstração é aberta.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="conceitos" class="chapter" aria-labelledby="titulo-conceitos" data-keywords="obrigação ocorrência execução aprovação plano de ação indicador medição incidente conceito periodicidade gerar">
+        <header class="chapter-header"><div><h2 id="titulo-conceitos">Obrigação, ocorrência e execução</h2><p>Três palavras aparecem em quase todas as telas. A obrigação é o que precisa ser feito, a ocorrência é cada vez que ela vence e a execução é o registro do que foi feito naquela vez.</p></div></header>
+        <ul class="support-list">
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h6"/></svg></span><div><h4>Obrigação</h4><p>A atividade recorrente, como “Revisão dos acessos privilegiados”, com processo, periodicidade, responsável e evidência exigida.</p><p class="support-read">Cadastrada em <a href="#obrigacoes">Obrigações</a>, com código OBR-.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><h4>Ocorrência</h4><p>Cada vencimento da obrigação. Uma obrigação mensal gera uma ocorrência por mês, com o período de referência, como dez/2026.</p><p class="support-read">Aparece no <a href="#calendario">Calendário</a> e no <a href="#painel">Painel</a>.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg></span><div><h4>Execução</h4><p>O registro do que foi feito numa ocorrência: data, quem executou, resultado, desempenho, desvios e evidências.</p><p class="support-read">Registrada em <a href="#execucao">Execução</a> ou pela própria ocorrência.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><div><h4>Aprovação</h4><p>A decisão sobre uma execução que exige aprovação. Aprovada, a ocorrência é concluída; reprovada, volta para quem executou.</p><p class="support-read">Veja <a href="#aprovacao">Aprove ou reprove</a>.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 15l3-4 3 2 4-6"/><path d="M17 7h3v3"/></svg></span><div><h4>Plano de ação</h4><p>O tratamento de um desvio: a causa, a ação corretiva, o prazo e a verificação de que o problema não voltou.</p><p class="support-read">Código PA-, em <a href="#planos">Planos de ação</a>.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></svg></span><div><h4>Incidente</h4><p>Um evento de segurança ou privacidade, do primeiro relato às lições aprendidas, com linha do tempo e evidências.</p><p class="support-read">Código INC-, em <a href="#incidentes">Incidentes</a>.</p></div></li>
+        </ul>
+        <div class="callout"><span class="callout-tag">O Atlas gera as ocorrências sozinho</span><div><p>Ao salvar uma obrigação com periodicidade e primeiro vencimento, o Atlas cria as ocorrências dos próximos 18 meses. Ninguém precisa lançar data por data. O horizonte pode ser mudado em <a href="#configuracao">Configuração</a>.</p></div></div>
+        <div class="callout"><span class="callout-tag">Tudo fica registrado</span><div><p>Cada mudança é gravada no banco na hora, e todas as pessoas veem o mesmo. Quem alterou o quê, e quando, fica na trilha de auditoria, no fim da tela <a href="#configuracao">Configuração</a>.</p></div></div>
+      </section>
+
+      <section id="situacoes" class="chapter" aria-labelledby="titulo-situacoes" data-keywords="situação estado cor vencida vence hoje próxima planejada em execução aguardando aprovação reprovada concluída prazo atraso planner cancelada número contador barra aviso">
+        <header class="chapter-header"><div><h2 id="titulo-situacoes">Situações e avisos</h2><p>Cada ocorrência tem uma situação, que o Atlas calcula pela data de vencimento e pelo que já foi registrado. A cor é a mesma no Painel, no Calendário e nas listas.</p></div></header>
+        <div class="table-scroll"><table><caption class="sr-only">Situações de uma ocorrência</caption><thead><tr><th scope="col">Situação</th><th scope="col">Quando aparece</th></tr></thead><tbody>
+          <tr><td><span class="oc vencida">Vencida</span></td><td>Passou do vencimento e ninguém registrou a execução.</td></tr>
+          <tr><td><span class="oc hoje">Vence hoje</span></td><td>O vencimento é hoje.</td></tr>
+          <tr><td><span class="oc proxima">Próxima do vencimento</span></td><td>Entrou no prazo do maior alerta da obrigação. O padrão é 30 dias antes.</td></tr>
+          <tr><td><span class="oc planejada">Planejada</span></td><td>Ainda não entrou no prazo dos alertas.</td></tr>
+          <tr><td><span class="oc execucao">Em execução</span></td><td>Há um rascunho salvo. Fica vermelha, com os dias de atraso, se o vencimento passar antes de concluir.</td></tr>
+          <tr><td><span class="oc aprovacao">Aguardando aprovação</span></td><td>A execução foi enviada e espera a decisão do aprovador.</td></tr>
+          <tr><td><span class="oc reprovada">Reprovada</span></td><td>O aprovador devolveu a execução a quem executou, com a justificativa.</td></tr>
+          <tr><td><span class="oc concluida">Concluída</span></td><td>No prazo ou com atraso. Vale a data da execução, não a da aprovação.</td></tr>
+          <tr><td><span class="oc concluida">Concluída no Planner</span></td><td>Veio concluída do cronograma antigo da equipe, antes do Atlas.</td></tr>
+          <tr><td><span class="oc cancelada">Cancelada</span></td><td>A ocorrência não vai acontecer. Fica no histórico, riscada.</td></tr>
+        </tbody></table></div>
+        <h3 class="subheading">O número ao lado do nome da tela</h3>
+        <p class="prose">Na barra de telas, algumas têm um número. Em vermelho, há algo vencido ou grave; em âmbar, algo espera uma ação.</p>
+        <div class="table-scroll"><table><caption class="sr-only">Contadores da barra de telas</caption><thead><tr><th scope="col">Tela</th><th scope="col">O que o número conta</th></tr></thead><tbody>
+          <tr><td>Painel <span class="cont grave">4</span></td><td>Ocorrências vencidas.</td></tr>
+          <tr><td>Execução <span class="cont atencao">3</span></td><td>Execuções aguardando aprovação e reprovadas, que voltaram para quem executou.</td></tr>
+          <tr><td>Planos de ação <span class="cont grave">2</span></td><td>Planos com prazo vencido ou reabertos porque a ação não foi eficaz.</td></tr>
+          <tr><td>Incidentes <span class="cont grave">4</span></td><td>Incidentes em aberto. O número fica vermelho quando algum deles tem severidade alta ou crítica.</td></tr>
+          <tr><td>Documentos <span class="cont grave">2</span></td><td>Documentos com a revisão vencida.</td></tr>
+          <tr><td>Parametrização <span class="cont atencao">3</span></td><td>Obrigações ativas que ainda não têm prazo para gerar ocorrências.</td></tr>
+        </tbody></table></div>
+        <p class="prose">Os números do Painel e da Execução respeitam os filtros abertos. Os filtros e o formato do calendário ficam guardados neste navegador.</p>
+      </section>
+      </div>
+
+      <!-- ═════════════════════ COMO USAR ═════════════════════ -->
+      <div id="painel-como-usar" data-manual-panel>
+      <section id="como-usar" class="chapter" aria-labelledby="titulo-como-usar" data-keywords="tutorial fluxo passo a passo telas menu funções o que faz">
+        <header class="chapter-header"><div><h2 id="titulo-como-usar">Como usar</h2><p>O caminho de uma obrigação dentro do Atlas, e para que serve cada tela. Os capítulos seguintes detalham cada etapa, com a tela de cada uma.</p></div></header>
+        <h3 class="subheading">O fluxo completo, passo a passo</h3>
+        <ol class="steps">
+          <li><div><h3>Cadastre a obrigação</h3><p>Em <a href="#obrigacoes">Obrigações</a>, informe o que deve ser feito, a periodicidade, o primeiro vencimento, o responsável e a evidência exigida. O Atlas gera as ocorrências.</p></div></li>
+          <li><div><h3>Acompanhe o que vence</h3><p>O <a href="#painel">Painel</a> conta os dias até cada vencimento e o <a href="#calendario">Calendário</a> mostra o mês, o ano ou a lista.</p></div></li>
+          <li><div><h3>Registre a execução</h3><p>Em <a href="#execucao">Execução</a>, diga o que foi feito, se a meta foi atingida e onde está a evidência. Salve um rascunho se ainda não terminou.</p></div></li>
+          <li><div><h3>Espere a aprovação</h3><p>Se a obrigação exige aprovação, a execução vai para o aprovador, que <a href="#aprovacao">aprova ou reprova</a>. Reprovada, ela volta para você com o que corrigir.</p></div></li>
+          <li><div><h3>Trate o desvio</h3><p>Meta não atingida pede um <a href="#planos">plano de ação</a>. Ele só se encerra depois que alguém verifica que a ação foi eficaz.</p></div></li>
+          <li><div><h3>Leve o resultado à análise crítica</h3><p>Os <a href="#indicadores">indicadores</a>, os temas gerenciais e os <a href="#incidentes">incidentes</a> do ciclo ficam no Painel, prontos para a reunião com a Alta Direção.</p></div></li>
+        </ol>
+
+        <h3 class="subheading">O que cada tela faz</h3>
+        <div class="function-list">
+          <details class="function-item"><summary><span>Painel<small>Contagem regressiva</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><p>O ciclo de análise crítica, os indicadores do ciclo, os temas gerenciais e o que já venceu ou vence nos próximos 90 dias.</p><p class="function-instruction"><a href="#painel">Ver o capítulo</a>.</p></div></details>
+          <details class="function-item"><summary><span>Calendário<small>Mês, ano ou lista</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><p>Todas as ocorrências por data. Clique numa delas para ver a ficha, prorrogar o prazo ou registrar a execução.</p><p class="function-instruction"><a href="#calendario">Ver as etapas</a>.</p></div></details>
+          <details class="function-item"><summary><span>Execução<small>Registrar, aprovar e reprovar</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><p>O que espera aprovação, o que foi reprovado, os rascunhos e o que está vencido ou perto de vencer.</p><p class="function-instruction"><a href="#execucao">Ver as etapas</a>.</p></div></details>
+          <details class="function-item"><summary><span>Indicadores<small>Metas, medições e atingimento</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><p>A ficha de cada indicador, com objetivo, fórmula, meta, resultado e a série de medições.</p><p class="function-instruction"><a href="#indicadores">Ver as etapas</a>.</p></div></details>
+          <details class="function-item"><summary><span>Planos de ação<small>Desvios e verificação de eficácia</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><p>Cada desvio com a causa, a ação corretiva, o prazo e a verificação de eficácia. Embaixo, os desvios que ainda não têm plano.</p><p class="function-instruction"><a href="#planos">Ver as etapas</a>.</p></div></details>
+          <details class="function-item"><summary><span>Incidentes<small>Registro, tratamento e lições aprendidas</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><p>Os incidentes de segurança e privacidade, com severidade, dados pessoais envolvidos, linha do tempo e evidências.</p><p class="function-instruction"><a href="#incidentes">Ver as etapas</a>.</p></div></details>
+          <details class="function-item"><summary><span>Obrigações<small>O que deve ser monitorado</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><p>O cadastro das atividades recorrentes, com periodicidade, responsável, requisito e evidência esperada.</p><p class="function-instruction"><a href="#obrigacoes">Ver as etapas</a>.</p></div></details>
+          <details class="function-item"><summary><span>Documentos<small>Informação documentada</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><p>A Lista Mestra, com a versão, o aprovador, a vigência e a próxima revisão de cada documento.</p><p class="function-instruction"><a href="#documentos">Ver o capítulo</a>.</p></div></details>
+          <details class="function-item"><summary><span>Requisitos<small>Legais, regulatórios e retenção</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><p>Os requisitos legais, regulatórios e contratuais, com a fonte oficial, e os prazos de retenção de cada tipo de registro.</p><p class="function-instruction"><a href="#requisitos">Ver o capítulo</a>.</p></div></details>
+          <details class="function-item"><summary><span>Processos e Pessoas<small>Processos do SGSIP, equipe e papéis</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><p>Os processos aos quais as obrigações pertencem e as pessoas que podem ser indicadas como responsável, executor, aprovador ou substituto.</p><p class="function-instruction"><a href="#pessoas">Ver o capítulo</a>.</p></div></details>
+          <details class="function-item"><summary><span>Parametrização<small>Pendências de configuração</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><p>As obrigações que ainda não têm prazo próprio e as rotinas que vieram do cronograma da equipe.</p><p class="function-instruction"><a href="#parametrizacao">Ver o capítulo</a>.</p></div></details>
+          <details class="function-item"><summary><span>Configuração<small>Dados, relatórios e trilha</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><p>Exportação em CSV, o horizonte de geração das ocorrências, os alertas padrão e a trilha de auditoria.</p><p class="function-instruction"><a href="#configuracao">Ver o capítulo</a>.</p></div></details>
+        </div>
+        <div class="callout"><span class="callout-tag">Imagens do manual</span><div><p>As telas vêm da versão de demonstração do Atlas. As pessoas, os documentos e os incidentes são fictícios, e as datas são calculadas a partir do dia em que a demonstração é aberta.</p></div></div>
+      </section>
+
+      <section id="painel" class="chapter" aria-labelledby="titulo-painel" data-keywords="painel ciclo análise crítica alta direção indicadores temas gerenciais contagem regressiva vencida dias filtro processo criticidade pessoa ver no calendário">
+        <header class="chapter-header"><div><h2 id="titulo-painel">Leia o Painel</h2><p>O Painel junta o que a análise crítica precisa e o que vence. Leia de cima para baixo: o ciclo, os indicadores, os temas e a contagem regressiva.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Filtre, se quiser</h3><p>Processo, criticidade e busca por título, código ou norma. Os filtros valem para a contagem regressiva e para o número ao lado de Painel na barra.</p></div></li>
+          <li><div><h3>O ciclo de análise crítica</h3><p>O cartão do topo diz qual é o ciclo, a data-base, a versão, a classificação, o responsável e se ele já foi aprovado.</p></div></li>
+          <li><div><h3>Os indicadores do ciclo</h3><p>A faixa mostra quantos indicadores foram apresentados, quantos atenderam a meta, quantos estão em validação ou andamento e quantos ficaram abaixo. Cada cartão traz o resultado, a meta, a barra de atingimento e a periodicidade. Clique num cartão para abrir a ficha.</p></div></li>
+          <li><div><h3>Os temas gerenciais</h3><p>Assuntos da análise crítica que não viram indicador, como mudanças de contexto e resultados de auditoria, com a situação e a decisão de cada um.</p></div></li>
+          <li><div><h3>A contagem regressiva</h3><p>Um cartão por data, do que já venceu ao que vence nos próximos 90 dias. O número grande é quantos dias faltam, ou há quantos dias venceu. “Ver no calendário” abre o mês daquela data.</p></div></li>
+        </ol>
+        <figure class="shot" id="print-painel-indicadores">
+          <div class="shot-header"><span>Painel / ciclo e indicadores</span></div>
+          <img src="assets/prints/painel-indicadores.webp" alt="Cartão do ciclo de análise crítica e os indicadores do ciclo, com a faixa de totais e um cartão por indicador" width="1440" height="1060" loading="lazy" decoding="async">
+          <figcaption>Etapas 2 e 3: o ciclo de análise crítica e os indicadores, cada um com a situação calculada.</figcaption>
+        </figure>
+        <figure class="shot" id="print-painel-contagem">
+          <div class="shot-header"><span>Painel / contagem regressiva</span></div>
+          <img src="assets/prints/painel-contagem.webp" alt="Cartões da contagem regressiva com os dias desde o vencimento, as obrigações de cada data e o botão Ver no calendário" width="1440" height="650" loading="lazy" decoding="async">
+          <figcaption>Etapa 5: em vermelho o que já venceu, em azul o que vence hoje e em âmbar o que vence nos próximos 30 dias.</figcaption>
+        </figure>
+        <details class="disclosure"><summary>O cartão diz “1 revisão(ões) de documento”. O que é?</summary><div><p>A revisão de cada documento da Lista Mestra também vira uma ocorrência, dentro da obrigação OBR-DOC. O cartão agrupa as revisões daquela data e mostra o código do documento. Veja <a href="#documentos">Documentos</a>.</p></div></details>
+        <details class="disclosure"><summary>Por que um indicador atingiu a meta e aparece em validação?</summary><div><p>A situação depende também da fonte. Enquanto a fonte da medição estiver pendente de validação, o indicador fica em validação, mesmo com o resultado acima da meta. Veja <a href="#indicadores">Meça os indicadores</a>.</p></div></details>
+      </section>
+
+      <section id="calendario" class="chapter" aria-labelledby="titulo-calendario" data-keywords="calendário mês ano lista agenda chip outras hoje anterior próximo ocorrência ficha prorrogar prazo editar obrigação registrar execução situação filtro ativo suspenso encerrado">
+        <header class="chapter-header"><div><h2 id="titulo-calendario">Use o Calendário</h2><p>Todas as ocorrências por data, em três formatos. É também o caminho mais curto até a ficha de uma ocorrência.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Filtre o que quer ver</h3><p>Processo, criticidade, situação da obrigação e busca. Por padrão, só as obrigações ativas aparecem; escolha “Todas” em Situação para ver também as suspensas e as encerradas.</p></div></li>
+          <li><div><h3>Escolha Mês, Ano ou Lista</h3><p>Em Mês, cada dia mostra até três ocorrências, com a cor da situação; “+2 outras” abre a lista completa daquele dia. Use Anterior, Próximo e Hoje para navegar. Em Ano, cada mês tem uma barra com a proporção de vencidas, a vencer, planejadas e concluídas; clique no mês para abri-lo. Em Lista, as ocorrências vêm agrupadas por mês, uma por linha.</p></div></li>
+          <li><div><h3>Abra a ocorrência</h3><p>Clique nela. A ficha mostra a situação, o período, o vencimento, a obrigação, a norma, a evidência exigida e as pessoas. Embaixo, os botões Prorrogar prazo, Editar obrigação e Registrar execução.</p></div></li>
+        </ol>
+        <figure class="shot" id="print-calendario">
+          <div class="shot-header"><span>Calendário / mês</span></div>
+          <img src="assets/prints/calendario.webp" alt="Calendário do mês com as ocorrências de cada dia e a cor da situação na barra à esquerda de cada uma" width="1440" height="1180" loading="lazy" decoding="async">
+          <figcaption>Etapa 2: o dia de hoje fica marcado em azul. “Nova obrigação” fica à direita do mês.</figcaption>
+        </figure>
+        <div class="shots-2">
+          <figure class="shot" id="print-calendario-ano">
+            <div class="shot-header"><span>Calendário / ano</span></div>
+            <img src="assets/prints/calendario-ano.webp" alt="Visão do ano com uma caixa por mês, a barra de situações e as contagens de vencidas, a vencer, planejadas e concluídas" width="1440" height="1100" loading="lazy" decoding="async">
+            <figcaption>Etapa 2: o mês atual tem um traço azul no topo.</figcaption>
+          </figure>
+          <figure class="shot" id="print-calendario-lista">
+            <div class="shot-header"><span>Calendário / lista</span></div>
+            <img src="assets/prints/calendario-lista.webp" alt="Lista das ocorrências agrupadas por mês, com a data, a obrigação, o processo, a periodicidade e a situação" width="1440" height="900" loading="lazy" decoding="async">
+            <figcaption>Etapa 2: a lista, mês a mês.</figcaption>
+          </figure>
+        </div>
+        <figure class="shot" id="print-ocorrencia">
+          <div class="shot-header"><span>Calendário / ficha da ocorrência</span></div>
+          <img src="assets/prints/ocorrencia.webp" alt="Ficha de uma ocorrência que vence hoje, com os dados da obrigação, o aviso da evidência exigida e os botões Prorrogar prazo, Editar obrigação e Registrar execução" width="1440" height="900" loading="lazy" decoding="async">
+          <figcaption>Etapa 3: o aviso no fim da ficha já diz qual evidência será exigida e se a obrigação exige aprovação.</figcaption>
+        </figure>
+        <h3 class="subheading">Prorrogue um prazo</h3>
+        <p class="prose">Na ficha da ocorrência, “Prorrogar prazo” pede a nova data, quem solicitou, quem aprovou e a justificativa; o impacto é opcional. A data original nunca se perde: a ficha passa a mostrar o vencimento novo com o aviso “prorrogado, original” e a data antiga, e o histórico das prorrogações fica na mesma janela.</p>
+      </section>
+
+      <section id="execucao" class="chapter" aria-labelledby="titulo-execucao" data-keywords="execução registrar rascunho concluir enviar para aprovação resultado desempenho meta atingida análise eficácia desvio impacto observações evidência link referência data da execução prazo atraso">
+        <header class="chapter-header"><div><h2 id="titulo-execucao">Registre uma execução</h2><p>A tela Execução reúne o que depende de alguém agora. Cada linha abre o formulário certo: a aprovação, para quem aprova, ou a execução, para quem executa.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Encontre a sua ocorrência</h3><p>A tela tem quatro grupos: Aguardando aprovação; Reprovadas, devolvidas ao executor; Em execução, com os rascunhos; e A executar, vencidas e próximas. A busca encontra a obrigação pelo título, pelo código ou pela norma.</p></div></li>
+          <li><div><h3>Diga o que foi executado</h3><p>A data da execução, quem executou e o resultado obtido. É a data da execução, e não a da aprovação, que define se foi no prazo. Ela não pode ser futura.</p></div></li>
+          <li><div><h3>Avalie o desempenho</h3><p>O valor medido, a meta esperada e se a meta foi atingida. Escreva a análise do resultado e a avaliação da eficácia: executar não é o mesmo que ser eficaz, e aqui vai o juízo sobre o objetivo, não sobre a tarefa.</p></div></li>
+          <li><div><h3>Registre os desvios</h3><p>Se a meta não foi atingida, ou foi só em parte, descreva o desvio e o impacto. Esse registro vira a origem do plano de ação.</p></div></li>
+          <li><div><h3>Adicione as evidências</h3><p>Escolha o tipo, descreva e cole o link ou a referência, como o endereço no SharePoint ou o número do chamado. O arquivo fica onde já está; o Atlas guarda o endereço dele.</p></div></li>
+          <li><div><h3>Salve ou conclua</h3><p>“Salvar rascunho” guarda o que foi preenchido e deixa a ocorrência Em execução. “Concluir” encerra a ocorrência. Quando a obrigação exige aprovação, o botão se chama “Enviar para aprovação”.</p></div></li>
+        </ol>
+        <figure class="shot" id="print-execucao">
+          <div class="shot-header"><span>Execução</span></div>
+          <img src="assets/prints/execucao.webp" alt="Tela Execução com os grupos Aguardando aprovação, Reprovadas, Em execução e A executar, cada linha com a data, a obrigação e a situação" width="1440" height="1180" loading="lazy" decoding="async">
+          <figcaption>Etapa 1: os grupos vêm na ordem em que pedem ação. A situação à direita diz há quantos dias venceu ou quantos faltam.</figcaption>
+        </figure>
+        <figure class="shot" id="print-registrar">
+          <div class="shot-header"><span>Execução / formulário</span></div>
+          <img src="assets/prints/registrar.webp" alt="Formulário de execução com a data, quem executou, o resultado, o valor medido, a meta, a análise e a avaliação da eficácia" width="1440" height="1000" loading="lazy" decoding="async">
+          <figcaption>Etapas 2 e 3: um rascunho já começado. Os campos com asterisco são obrigatórios para concluir, não para salvar o rascunho.</figcaption>
+        </figure>
+        <div class="table-scroll"><table><caption class="sr-only">O que o Atlas confere antes de concluir</caption><thead><tr><th scope="col">Ao concluir</th><th scope="col">O Atlas confere</th></tr></thead><tbody>
+          <tr><td>Campos obrigatórios</td><td>Data da execução, quem executou, resultado, se a meta foi atingida, análise e eficácia.</td></tr>
+          <tr><td>Evidência</td><td>Se o cadastro exige evidência, é preciso pelo menos uma.</td></tr>
+          <tr><td>Meta não atingida ou parcial</td><td>O desvio precisa estar descrito.</td></tr>
+          <tr><td>Não aplicável</td><td>Precisa de justificativa, no campo Observações.</td></tr>
+          <tr><td>Data da execução</td><td>Não pode ser futura. Depois do vencimento, a ocorrência fica concluída com atraso.</td></tr>
+        </tbody></table></div>
+        <details class="disclosure"><summary>Quando uma obrigação exige aprovação?</summary><div><p>Depende do cadastro. “Sempre” e “Nunca” valem como estão. “Pela criticidade”, o padrão, exige aprovação quando a obrigação é de criticidade alta ou crítica, ou quando tem um aprovador indicado.</p></div></details>
+        <details class="disclosure"><summary>A execução foi reprovada. E agora?</summary><div><p>Ela aparece em “Reprovadas, devolvidas ao executor”. Ao abrir, o formulário traz no topo a justificativa do aprovador. Corrija o que foi pedido e envie de novo para aprovação.</p></div></details>
+      </section>
+
+      <section id="aprovacao" class="chapter" aria-labelledby="titulo-aprovacao" data-keywords="aprovação aprovar reprovar devolver aprovador justificativa quem executou não pode aprovar decisão analisar">
+        <header class="chapter-header"><div><h2 id="titulo-aprovacao">Aprove ou reprove</h2><p>Quem aprova vê tudo o que foi registrado na execução antes de decidir. A decisão fica gravada com o nome de quem decidiu.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Abra o que espera a sua decisão</h3><p>Em Execução, no grupo Aguardando aprovação, clique na linha. A ficha da ocorrência também tem o botão “Analisar e aprovar”.</p></div></li>
+          <li><div><h3>Leia a execução</h3><p>Quem executou, a data, o resultado, o valor medido, a meta, a análise, a eficácia, o desvio, as evidências e a evidência que o cadastro exige. Se a execução foi depois do vencimento, a data vem marcada.</p></div></li>
+          <li><div><h3>Decida</h3><p>Escolha o aprovador e clique em Aprovar ou em “Reprovar e devolver”. Para reprovar, a justificativa é obrigatória: é o texto que quem executou vai ler para saber o que corrigir.</p></div></li>
+        </ol>
+        <figure class="shot" id="print-aprovacao">
+          <div class="shot-header"><span>Execução / aprovação</span></div>
+          <img src="assets/prints/aprovacao.webp" alt="Janela de aprovação com os dados da execução, as evidências, o campo do aprovador, a justificativa e os botões Reprovar e devolver e Aprovar" width="1440" height="900" loading="lazy" decoding="async">
+          <figcaption>Etapas 2 e 3: a execução registrada em cima, a decisão embaixo.</figcaption>
+        </figure>
+        <div class="table-scroll"><table><caption class="sr-only">O que acontece depois da decisão</caption><thead><tr><th scope="col">Decisão</th><th scope="col">O que muda</th></tr></thead><tbody>
+          <tr><td>Aprovar</td><td>A ocorrência é concluída: no prazo, se a execução foi até o vencimento, ou com atraso, se foi depois.</td></tr>
+          <tr><td>Reprovar e devolver</td><td>A ocorrência volta para quem executou, na situação Reprovada, com a sua justificativa.</td></tr>
+        </tbody></table></div>
+        <div class="callout warning"><span class="callout-tag">Quem executou não aprova</span><div><p>O Atlas não deixa a mesma pessoa executar e aprovar a mesma ocorrência. Escolha outro aprovador.</p></div></div>
+      </section>
+
+      <section id="indicadores" class="chapter" aria-labelledby="titulo-indicadores" data-keywords="indicadores kpi meta medição resultado critério unidade fração percentual campanha fonte validação validada pendente atingimento situação calculada objetivo fórmula série histórica">
+        <header class="chapter-header"><div><h2 id="titulo-indicadores">Meça os indicadores</h2><p>Cada indicador tem uma ficha fixa e uma série de medições. A ficha diz o que se mede e qual é a meta; cada medição guarda o resultado de um período.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Cadastre o indicador</h3><p>Em Indicadores, “Novo indicador”. Informe o objetivo do SGSIP, o nome do indicador, a fórmula ou o método, a meta, a unidade e o critério. O código pode ficar em branco: o Atlas usa o próximo da série KPI-.</p></div></li>
+          <li><div><h3>Escreva percentuais como fração</h3><p>Com a unidade %, a meta e o resultado são frações: 0,95 para noventa e cinco por cento.</p></div></li>
+          <li><div><h3>Registre a medição</h3><p>Abra o indicador e clique em “Registrar medição”. Informe o período, a data, o resultado apurado, quem mediu, a análise gerencial e, se houver, a evidência. Marque a fonte como validada quando ela tiver sido conferida.</p></div></li>
+          <li><div><h3>Leia a situação</h3><p>Ela é calculada pelo critério, pelo resultado e pela validação da fonte. Ninguém digita a situação.</p></div></li>
+        </ol>
+        <figure class="shot" id="print-indicadores">
+          <div class="shot-header"><span>Indicadores / fichas e resultados</span></div>
+          <img src="assets/prints/indicadores.webp" alt="Tabela de fichas dos indicadores com o objetivo, a fórmula, a meta, o resultado, o atingimento, a situação, o responsável e a fonte" width="1440" height="900" loading="lazy" decoding="async">
+          <figcaption>Etapa 4: a coluna Situação traz embaixo se a fonte está validada ou pendente.</figcaption>
+        </figure>
+        <figure class="shot" id="print-indicador">
+          <div class="shot-header"><span>Indicadores / ficha</span></div>
+          <img src="assets/prints/indicador.webp" alt="Ficha de um indicador com a situação calculada, o objetivo, a meta e o critério, e o botão Registrar medição" width="1440" height="900" loading="lazy" decoding="async">
+          <figcaption>Etapas 1 e 3: a ficha do indicador. O histórico de medições aparece no fim dela.</figcaption>
+        </figure>
+        <div class="table-scroll"><table><caption class="sr-only">Situações de um indicador</caption><thead><tr><th scope="col">Situação</th><th scope="col">Quando aparece</th></tr></thead><tbody>
+          <tr><td><span class="est ok">Atendido</span></td><td>O resultado cumpre o critério: maior ou igual à meta, ou menor ou igual, conforme o caso.</td></tr>
+          <tr><td><span class="est atencao">Em validação</span></td><td>A fonte da medição ainda está pendente de validação, qualquer que seja o resultado.</td></tr>
+          <tr><td><span class="est atencao">Em andamento</span></td><td>Campanha ainda em curso, avaliada no fechamento.</td></tr>
+          <tr><td><span class="est vencido">Abaixo da meta</span></td><td>O resultado não cumpre o critério.</td></tr>
+          <tr><td><span class="est">Não medido</span></td><td>Ainda não há resultado ou meta.</td></tr>
+        </tbody></table></div>
+        <details class="disclosure"><summary>Posso corrigir a medição de um período?</summary><div><p>O Atlas não aceita uma segunda medição para o mesmo período: a medição anterior não é sobrescrita, para que a série histórica fique preservada.</p></div></details>
+      </section>
+
+      <section id="planos" class="chapter" aria-labelledby="titulo-planos" data-keywords="plano de ação desvio causa correção imediata ação corretiva responsável prazo executado eficácia comprovada não foi eficaz reaberto verificação origem meta não atingida auditoria não conformidade">
+        <header class="chapter-header"><div><h2 id="titulo-planos">Trate os desvios</h2><p>Um plano de ação registra a causa de um desvio, o que será feito e, depois, se funcionou. Ele não se encerra por ter sido executado: alguém precisa verificar a eficácia.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Abra o plano a partir do desvio</h3><p>Na ficha de uma ocorrência com meta não atingida, use “Abrir plano de ação”; em Planos de ação, os “Desvios sem plano de ação” têm o mesmo botão. Assim o plano fica ligado à ocorrência de origem. Planos de incidentes, auditorias e não conformidades podem ser abertos em “Novo plano”.</p></div></li>
+          <li><div><h3>Descreva o desvio e a causa</h3><p>A origem, a descrição e a causa identificada. A causa diz por que aconteceu, não o que aconteceu.</p></div></li>
+          <li><div><h3>Diga o que será feito</h3><p>A correção imediata, que contém o efeito agora, e a ação corretiva, que elimina a causa. Indique o responsável e o prazo.</p></div></li>
+          <li><div><h3>Marque como executado</h3><p>Com a ação feita, informe a evidência de conclusão e clique em “Marcar como executado”. O plano passa a aguardar a verificação de eficácia.</p></div></li>
+          <li><div><h3>Verifique a eficácia</h3><p>Depois de um tempo, preencha o método, a data, quem verificou e o resultado. “Eficácia comprovada” encerra o plano; “Não foi eficaz” o reabre.</p></div></li>
+        </ol>
+        <figure class="shot" id="print-planos">
+          <div class="shot-header"><span>Planos de ação</span></div>
+          <img src="assets/prints/planos.webp" alt="Lista de planos de ação com o código, o desvio e a causa, a origem, o responsável, o prazo, a criticidade e a situação" width="1440" height="1100" loading="lazy" decoding="async">
+          <figcaption>Etapa 1: a lista em ordem de prazo e, embaixo, os desvios que ainda não têm plano.</figcaption>
+        </figure>
+        <figure class="shot" id="print-plano">
+          <div class="shot-header"><span>Planos de ação / plano</span></div>
+          <img src="assets/prints/plano.webp" alt="Formulário do plano de ação com o código, a origem, a descrição do desvio, a causa, a correção imediata e a ação corretiva" width="1440" height="1000" loading="lazy" decoding="async">
+          <figcaption>Etapas 2 e 3: a verificação de eficácia fica no fim do mesmo formulário.</figcaption>
+        </figure>
+        <div class="table-scroll"><table><caption class="sr-only">Situações de um plano de ação</caption><thead><tr><th scope="col">Situação</th><th scope="col">O que significa</th></tr></thead><tbody>
+          <tr><td><span class="est">Aberto, 12 dia(s)</span></td><td>A ação ainda não foi feita. O número é quanto falta para o prazo. Vale o mesmo para Em andamento.</td></tr>
+          <tr><td><span class="est vencido">Aberto, vencido há 3 dia(s)</span></td><td>Passou do prazo sem ser executado.</td></tr>
+          <tr><td><span class="est atencao">Executado, aguardando verificação de eficácia</span></td><td>A ação foi feita e espera a verificação.</td></tr>
+          <tr><td><span class="est ok">Encerrado, eficácia comprovada</span></td><td>A verificação confirmou que o problema foi resolvido.</td></tr>
+          <tr><td><span class="est vencido">Reaberto, ação não foi eficaz</span></td><td>A verificação mostrou que o problema continua. O plano conta no número ao lado de Planos de ação, na barra.</td></tr>
+          <tr><td><span class="est">Cancelado</span></td><td>O plano não vai seguir.</td></tr>
+        </tbody></table></div>
+        <details class="disclosure"><summary>Por que não consigo registrar a verificação?</summary><div><p>A verificação precisa da data, de quem verificou e do resultado. A data não pode ser futura nem anterior à execução da ação.</p></div></details>
+      </section>
+
+      <section id="incidentes" class="chapter" aria-labelledby="titulo-incidentes" data-keywords="incidente registrar andamento linha do tempo evidência severidade dados pessoais titulares lgpd anpd confidencialidade integridade disponibilidade causa raiz lições aprendidas encerrar descartado falso positivo exportar csv iso 27001">
+        <header class="chapter-header"><div><h2 id="titulo-incidentes">Registre um incidente</h2><p>Do primeiro relato às lições aprendidas. A situação do incidente muda por andamentos, que formam a linha do tempo com data e autor.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Registre</h3><p>“Registrar incidente” pede o título, a descrição, a data e a hora da detecção, a origem, a categoria e o responsável pelo tratamento. Marque os processos e os sistemas afetados e o que foi atingido: confidencialidade, integridade ou disponibilidade.</p></div></li>
+          <li><div><h3>Classifique</h3><p>Escolha a severidade e diga se há dados pessoais envolvidos. Com “Sim”, aparecem as categorias de dados e o número estimado de titulares.</p></div></li>
+          <li><div><h3>Registre cada andamento</h3><p>Abra o incidente e clique em “Registrar andamento”. Escolha a nova situação, ou mantenha a mesma para só registrar uma etapa, e escreva o que foi feito.</p></div></li>
+          <li><div><h3>Guarde as evidências</h3><p>“Adicionar evidência” guarda o link para onde está o arquivo, como o chamado ou o relatório. O link precisa começar com https://.</p></div></li>
+          <li><div><h3>Encerre com o aprendizado</h3><p>Para encerrar, a causa raiz e as lições aprendidas são obrigatórias. Se houver ação a fazer, “Abrir plano de ação” cria um plano já ligado ao incidente.</p></div></li>
+        </ol>
+        <figure class="shot" id="print-incidentes">
+          <div class="shot-header"><span>Incidentes</span></div>
+          <img src="assets/prints/incidentes.webp" alt="Lista de incidentes com o código, o título, a data da detecção, a severidade, o responsável, os dados pessoais e a situação" width="1440" height="900" loading="lazy" decoding="async">
+          <figcaption>Etapa 1: o filtro Mostrar alterna entre em aberto, encerrados e todos. “Exportar CSV” fica ao lado de “Registrar incidente”.</figcaption>
+        </figure>
+        <figure class="shot" id="print-incidente">
+          <div class="shot-header"><span>Incidentes / incidente</span></div>
+          <img src="assets/prints/incidente.webp" alt="Incidente aberto com a situação, a linha do tempo dos andamentos, as evidências e os planos de ação" width="1440" height="900" loading="lazy" decoding="async">
+          <figcaption>Etapas 3 a 5: a linha do tempo, as evidências e os planos ficam no topo do incidente.</figcaption>
+        </figure>
+        <div class="table-scroll"><table><caption class="sr-only">Situações de um incidente</caption><thead><tr><th scope="col">Situação</th><th scope="col">Controle da ISO 27001</th></tr></thead><tbody>
+          <tr><td>Registrado</td><td>A.6.8 Relato de eventos</td></tr>
+          <tr><td>Em análise</td><td>A.5.25 Avaliação e decisão</td></tr>
+          <tr><td>Contido</td><td>A.5.26 Resposta</td></tr>
+          <tr><td>Erradicado e recuperado</td><td>A.5.26 Resposta</td></tr>
+          <tr><td>Encerrado</td><td>A.5.27 Aprendizado</td></tr>
+          <tr><td>Descartado, falso positivo</td><td>A.5.25 Avaliação e decisão</td></tr>
+        </tbody></table></div>
+        <details class="disclosure"><summary>Registrei um incidente por engano</summary><div><p>Use “Excluir”, dentro do incidente. O Atlas pede o motivo, e a exclusão é lógica: o registro sai da lista, mas continua no histórico e na trilha de auditoria. Se foi um alarme falso, prefira registrar o andamento “Descartado, falso positivo”.</p></div></details>
+      </section>
+
+      <section id="obrigacoes" class="chapter" aria-labelledby="titulo-obrigacoes" data-keywords="obrigações cadastrar nova obrigação editar periodicidade primeiro vencimento encerrar antecedência alertas responsável executor aprovador substituto área função criticidade classificação retenção situação ativo suspenso encerrado exige aprovação norma controle soa risco objetivo método critério evidência">
+        <header class="chapter-header"><div><h2 id="titulo-obrigacoes">Cadastre as obrigações</h2><p>A obrigação é a base de tudo: dela saem as ocorrências, os alertas e o que é exigido na execução. A lista mostra cada uma com a periodicidade, o responsável, o requisito, a evidência esperada e o próximo vencimento.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Abra o formulário</h3><p>“Nova obrigação”, em Obrigações ou no Calendário, ou “Editar” numa linha da lista.</p></div></li>
+          <li><div><h3>Identifique e justifique</h3><p>Título, categoria e descrição do que deve ser feito. Depois, por que precisa ser monitorada: o processo do SGSIP, a norma ou o requisito, o controle do Anexo A ou da SoA, o risco e o objetivo relacionados.</p></div></li>
+          <li><div><h3>Diga como será monitorada</h3><p>O método, o critério de avaliação e a evidência exigida. O texto da evidência aparece na ficha de cada ocorrência e é cobrado ao concluir.</p></div></li>
+          <li><div><h3>Defina quando</h3><p>A periodicidade e o primeiro vencimento; as demais datas são calculadas a partir dele. A data de encerramento é opcional. A antecedência dos alertas, como 30, 15, 7, 3, decide quando a ocorrência passa a aparecer como próxima do vencimento.</p></div></li>
+          <li><div><h3>Indique os responsáveis</h3><p>Responsável, executor e aprovador são escritos como área ou função, como “Segurança da Informação”. O responsável é obrigatório.</p></div></li>
+          <li><div><h3>Classifique</h3><p>A criticidade, a classificação da informação, a retenção do registro, a situação e se a execução exige aprovação.</p></div></li>
+        </ol>
+        <figure class="shot" id="print-obrigacoes">
+          <div class="shot-header"><span>Obrigações</span></div>
+          <img src="assets/prints/obrigacoes.webp" alt="Lista de obrigações com o código, o título e o processo, a periodicidade, o responsável, o requisito, a evidência esperada, a criticidade e o próximo vencimento" width="1440" height="900" loading="lazy" decoding="async">
+          <figcaption>A coluna Ocorr. conta as ocorrências geradas para cada obrigação.</figcaption>
+        </figure>
+        <figure class="shot" id="print-obrigacao-form">
+          <div class="shot-header"><span>Obrigações / formulário</span></div>
+          <img src="assets/prints/obrigacao-form.webp" alt="Formulário de edição de uma obrigação com a identificação, o processo, a norma, o controle e o método" width="1440" height="1000" loading="lazy" decoding="async">
+          <figcaption>Etapas 2 e 3: o formulário segue a ordem das perguntas: o quê, por quê, como, quando e quem.</figcaption>
+        </figure>
+        <div class="table-scroll"><table><caption class="sr-only">Periodicidades</caption><thead><tr><th scope="col">Periodicidade</th><th scope="col">O que o Atlas gera</th></tr></thead><tbody>
+          <tr><td>Semanal, quinzenal, mensal, bimestral, trimestral, quadrimestral, semestral, anual e bienal</td><td>Uma ocorrência a cada período, a partir do primeiro vencimento, até o horizonte de geração.</td></tr>
+          <tr><td>Evento único</td><td>Uma ocorrência só, no primeiro vencimento.</td></tr>
+          <tr><td>Sob demanda, conforme validade do documento e a definir</td><td>Nenhuma. A obrigação aparece em <a href="#parametrizacao">Parametrização</a> até ganhar um prazo.</td></tr>
+        </tbody></table></div>
+        <details class="disclosure"><summary>Suspender ou encerrar uma obrigação</summary><div><p>Mude a situação para Suspenso ou Encerrado. As ocorrências dela saem do Calendário e do Painel com o filtro padrão, que mostra só as ativas, mas o histórico continua lá.</p></div></details>
+      </section>
+
+      <section id="documentos" class="chapter" aria-labelledby="titulo-documentos" data-keywords="documentos lista mestra informação documentada revisão vencida vigente próxima revisão aprovador versão vigência obr-doc abrir baixar nova aba">
+        <header class="chapter-header"><div><h2 id="titulo-documentos">Documentos</h2><p>A Lista Mestra da informação documentada: cada documento com a versão, a área gestora, o aprovador, a vigência e a próxima revisão.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Confira a situação geral</h3><p>O quadro do topo conta os documentos controlados, com revisão vencida, a revisar nos próximos 90 dias, vigentes, sem data de revisão e sem aprovador registrado.</p></div></li>
+          <li><div><h3>Leia a lista</h3><p>Os documentos vêm na ordem da próxima revisão. A situação diz se a revisão venceu, se está a menos de 90 dias ou se o documento está vigente.</p></div></li>
+          <li><div><h3>Abra o documento</h3><p>Títulos sublinhados abrem o documento sobre a página, com as opções de abrir em nova aba e baixar. “Sem arquivo no sistema” indica que só o registro está no Atlas.</p></div></li>
+        </ol>
+        <figure class="shot" id="print-documentos">
+          <div class="shot-header"><span>Documentos</span></div>
+          <img src="assets/prints/documentos.webp" alt="Quadro da situação da informação documentada e a lista de documentos com a versão, a área, o aprovador, a vigência, a próxima revisão e a situação" width="1440" height="1180" loading="lazy" decoding="async">
+          <figcaption>Etapas 1 e 2: os números em vermelho e âmbar pedem atenção.</figcaption>
+        </figure>
+        <figure class="shot half" id="print-visor">
+          <div class="shot-header"><span>Documentos / documento aberto</span></div>
+          <img src="assets/prints/visor.webp" alt="Documento aberto sobre a página, com os botões Abrir em nova aba, Baixar e fechar" width="1440" height="900" loading="lazy" decoding="async">
+          <figcaption>Etapa 3: o documento abre sem sair do Atlas.</figcaption>
+        </figure>
+        <div class="callout"><span class="callout-tag">A revisão também vira ocorrência</span><div><p>Cada documento com data de próxima revisão gera uma ocorrência no Calendário, dentro da obrigação OBR-DOC. A data vem da validade real do documento, não de um ciclo fixo.</p></div></div>
+      </section>
+
+      <section id="requisitos" class="chapter" aria-labelledby="titulo-requisitos" data-keywords="requisitos legais regulatórios contratuais lgpd marco civil anpd fonte oficial conforme pendente de validação prazo retenção registros descarte guarda a.5.31">
+        <header class="chapter-header"><div><h2 id="titulo-requisitos">Requisitos e retenção</h2><p>Os requisitos legais, regulatórios e contratuais que o SGSI e o SGPI precisam cumprir, e por quanto tempo cada tipo de registro deve ser guardado.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Requisitos</h3><p>Cada linha traz o requisito, a obrigação que ele cria, o link para a fonte oficial, o responsável e quem monitora, a frequência, as evidências, o resultado e o prazo. O selo do topo conta os requisitos pendentes de validação.</p></div></li>
+          <li><div><h3>Retenção de registros</h3><p>A tabela de baixo diz o prazo de retenção de cada registro, a base do prazo, a justificativa, quem guarda, como descartar e o requisito da ISO. É a referência para o campo Retenção das obrigações.</p></div></li>
+        </ol>
+        <figure class="shot" id="print-requisitos">
+          <div class="shot-header"><span>Requisitos</span></div>
+          <img src="assets/prints/requisitos.webp" alt="Tabela de requisitos legais com o requisito, o tipo, o responsável, a frequência, as evidências, o resultado e o prazo" width="1440" height="900" loading="lazy" decoding="async">
+          <figcaption>Etapa 1: “fonte oficial” abre o texto da lei ou da norma.</figcaption>
+        </figure>
+        <div class="callout"><span class="callout-tag">Prazo de requisito não vira ocorrência</span><div><p>Os prazos desta tela não aparecem no Calendário. A Lista Mestra não os declara como obrigação periódica, e criar ocorrências a partir deles seria suposição. Se o requisito pede uma atividade recorrente, cadastre uma obrigação para ela.</p></div></div>
+      </section>
+
+      <section id="pessoas" class="chapter" aria-labelledby="titulo-pessoas" data-keywords="pessoas equipe papéis responsável executor aprovador substituto diretório microsoft entra sincronizar inativa nova pessoa processos novo processo sgsip">
+        <header class="chapter-header"><div><h2 id="titulo-pessoas">Pessoas e processos</h2><p>As pessoas que podem ser indicadas nas obrigações, nos planos e nos incidentes, e os processos do SGSIP aos quais as obrigações pertencem.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>As pessoas vêm do diretório</h3><p>O Atlas busca no Microsoft Entra as contas ativas, com e-mail, da área. O setor é a unidade de cada pessoa no diretório. “Sincronizar agora” busca na hora; a caixa “Sincronizar todo dia às 7h” mantém a lista em dia.</p></div></li>
+          <li><div><h3>Quem sai fica inativo</h3><p>Uma pessoa que deixa a área fica inativa, nunca é excluída, para que o histórico continue mostrando quem fez o quê.</p></div></li>
+          <li><div><h3>Consulte a equipe</h3><p>A lista mostra o cargo, a área e o e-mail de cada pessoa. São esses nomes que aparecem para escolher quem executou, quem aprovou, quem responde por um plano e quem trata um incidente. “Nova pessoa” cadastra alguém manualmente.</p></div></li>
+          <li><div><h3>Os processos</h3><p>A tela Processos lista os processos do SGSIP com quantas obrigações cada um tem. “Novo processo” cria outro.</p></div></li>
+        </ol>
+        <figure class="shot" id="print-pessoas">
+          <div class="shot-header"><span>Pessoas</span></div>
+          <img src="assets/prints/pessoas.webp" alt="Tela Pessoas com a sincronização do diretório, o resultado da última sincronização e a lista de pessoas com o cargo, a área, o e-mail e os papéis" width="1440" height="900" loading="lazy" decoding="async">
+          <figcaption>Etapas 1 a 3: a última sincronização fica escrita no quadro do topo.</figcaption>
+        </figure>
+      </section>
+
+      <section id="parametrizacao" class="chapter" aria-labelledby="titulo-parametrizacao" data-keywords="parametrização pendência sem prazo definir prazo obrigação formal rotina cronograma planner atende coberta na prática periodicidade declarada">
+        <header class="chapter-header"><div><h2 id="titulo-parametrizacao">Parametrização</h2><p>O que ainda falta configurar para o Calendário ficar completo: obrigações formais sem prazo e as rotinas que vieram do cronograma da equipe.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Obrigações formais sem prazo</h3><p>São obrigações ativas cuja periodicidade não gera ocorrências, como “sempre que houver incidente”. A coluna Periodicidade declarada mostra o texto como veio da planilha.</p></div></li>
+          <li><div><h3>Veja se já há rotina cobrindo</h3><p>Quando uma rotina do cronograma atende à obrigação, a linha diz “Coberta na prática” e qual rotina é. Falta decidir se a obrigação formal também tem prazo próprio.</p></div></li>
+          <li><div><h3>Defina o prazo</h3><p>“Definir prazo” abre o cadastro da obrigação para escolher a periodicidade e o primeiro vencimento. Com isso, ela sai desta lista e passa a gerar ocorrências.</p></div></li>
+        </ol>
+        <figure class="shot" id="print-parametrizacao">
+          <div class="shot-header"><span>Parametrização</span></div>
+          <img src="assets/prints/parametrizacao.webp" alt="Tabela das obrigações formais sem prazo com a periodicidade declarada, a situação no cronograma e o botão Definir prazo, e a tabela das rotinas vindas do cronograma" width="1440" height="900" loading="lazy" decoding="async">
+          <figcaption>Etapas 1 a 3: a tabela de baixo lista as rotinas do cronograma e a obrigação que cada uma atende.</figcaption>
+        </figure>
+      </section>
+
+      <section id="configuracao" class="chapter" aria-labelledby="titulo-configuracao" data-keywords="configuração dados banco relatórios exportação csv excel trilha de auditoria horizonte geração meses antecedência alertas regerar ocorrências">
+        <header class="chapter-header"><div><h2 id="titulo-configuracao">Configuração e trilha</h2><p>Exportação, regras de geração das ocorrências e o histórico de quem alterou o quê.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Exporte o que precisar</h3><p>Obrigações, ocorrências e execuções, documentos, requisitos legais, retenção, planos de ação, incidentes e a trilha de auditoria. Os arquivos são CSV com ponto e vírgula, que o Excel em português abre direto.</p></div></li>
+          <li><div><h3>Ajuste a geração das ocorrências</h3><p>O horizonte diz quantos meses de ocorrências futuras o Calendário mantém, e a antecedência padrão dos alertas vale para as obrigações que não têm a sua. Depois de salvar, “Regerar ocorrências” aplica as regras novas.</p></div></li>
+          <li><div><h3>Consulte a trilha</h3><p>As 40 alterações mais recentes, com a data e a hora, a ação, o que foi alterado e o detalhe. A trilha completa sai no botão “Trilha de auditoria”.</p></div></li>
+        </ol>
+        <figure class="shot" id="print-config">
+          <div class="shot-header"><span>Configuração</span></div>
+          <img src="assets/prints/config.webp" alt="Tela Configuração com o quadro Dados, os botões de exportação, a geração de ocorrências e a trilha de auditoria" width="1440" height="900" loading="lazy" decoding="async">
+          <figcaption>Etapas 1 e 2: os relatórios e as regras de geração. A trilha fica no fim da página.</figcaption>
+        </figure>
+      </section>
+
+      <section id="ajuda" class="chapter" aria-labelledby="titulo-ajuda" data-keywords="dúvidas frequentes faq problema erro não aparece botão aprovar concluir atraso calendário vazio evidência arquivo">
+        <header class="chapter-header"><div><h2 id="titulo-ajuda">Dúvidas frequentes</h2><p>Antes de concluir que algo está errado, confira os filtros da tela: eles ficam guardados no navegador de uma visita para a outra.</p></div></header>
+        <details class="disclosure"><summary>Conclui a execução e ela continua na lista</summary><div><p>Se a obrigação exige aprovação, a execução foi enviada e está em “Aguardando aprovação”. Ela só é concluída quando o aprovador decidir.</p></div></details>
+        <details class="disclosure"><summary>O botão diz “Enviar para aprovação” em vez de “Concluir”</summary><div><p>A obrigação exige aprovação: pelo cadastro, pela criticidade alta ou crítica, ou porque tem um aprovador indicado. Veja <a href="#execucao">Registre uma execução</a>.</p></div></details>
+        <details class="disclosure"><summary>Não consigo aprovar</summary><div><p>Quem executou não pode aprovar a própria execução. Escolha outra pessoa como aprovador.</p></div></details>
+        <details class="disclosure"><summary>Fiz no prazo, mas ficou “concluída com atraso”</summary><div><p>Vale a data da execução informada no formulário. Se ela ficou depois do vencimento, a ocorrência conta como atrasada. Se o prazo tinha sido combinado de outro jeito, a prorrogação deveria ter sido registrada antes, pela ficha da ocorrência.</p></div></details>
+        <details class="disclosure"><summary>Uma obrigação não aparece no Calendário</summary><div><p>Confira o filtro Situação, que mostra só as ativas por padrão. Se a obrigação não tem periodicidade que gere datas, ela está em <a href="#parametrizacao">Parametrização</a>. Datas além do horizonte de geração também não aparecem ainda.</p></div></details>
+        <details class="disclosure"><summary>Onde fica o arquivo da evidência?</summary><div><p>Onde ele já estava, como o SharePoint ou o chamado. O Atlas guarda o endereço e a descrição, não o arquivo.</p></div></details>
+        <div class="closing"><img src="assets/gvsi-mascote.png" alt="" width="64" height="64" loading="lazy"><div><h3>Pronto para registrar?</h3><p>Abra a tela Execução e comece pelo que já venceu.</p></div><a class="button" href="#como-usar">Voltar ao passo a passo</a></div>
+      </section>
+      </div>
+      <footer class="page-footer"><span>Atlas · Manual de uso</span><span>Telas da versão de demonstração, com dados fictícios</span><a class="back-to-top" href="#inicio">Voltar ao início</a></footer>
+    </main>
+  </div>
+</body>
+</html>

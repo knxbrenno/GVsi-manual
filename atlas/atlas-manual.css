@@ -1,0 +1,28 @@
+/* Manual do Atlas: usa o manual.css do GVsi e acrescenta só o que é do Atlas.
+   As situações da ocorrência repetem o desenho do calendário: a cor fica na barra à esquerda. */
+
+.oc {
+  display: inline-block; padding: 3px 9px; border-left: 3px solid var(--border-h); border-radius: 4px;
+  background: var(--surface); color: var(--text); font-size: 12.5px; font-weight: 600; line-height: 1.5; white-space: nowrap;
+}
+.oc.vencida, .oc.reprovada { border-left-color: var(--critical); color: var(--critical); }
+.oc.hoje, .oc.execucao { border-left-color: var(--accent); }
+.oc.proxima { border-left-color: #eaa91a; }
+.oc.aprovacao { border-left-color: var(--violeta); }
+.oc.planejada { border-left-color: var(--border-h); }
+.oc.concluida { border-left-color: var(--ok); color: var(--muted); }
+.oc.cancelada { border-left-color: #6b7487; color: #6b7487; text-decoration: line-through; }
+
+/* selo de situação: o mesmo das telas do Atlas */
+.est {
+  display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 6px;
+  background: #eef2f8; color: var(--text-2); font-size: 12.5px; font-weight: 600; line-height: 1.5; white-space: nowrap;
+}
+.est.ok { background: #ecf7f0; color: var(--ok); }
+.est.atencao { background: #fdf6e4; color: var(--medium); }
+.est.vencido { background: #fcf0f5; color: var(--critical); }
+
+/* número ao lado do nome da tela, como na barra do Atlas */
+.cont { font-weight: 700; font-variant-numeric: tabular-nums; }
+.cont.grave { color: var(--critical); }
+.cont.atencao { color: #c48a11; }
