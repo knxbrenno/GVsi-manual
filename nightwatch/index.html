@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Manual de uso do Nightwatch. Aprenda a ler o fluxo de log: volume por hora, perímetro, identidade, contas, saúde das fontes e o que o fluxo ainda não responde.">
+  <title>Manual de uso · Nightwatch</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/nightwatch-favicon-64.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/nightwatch-favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../manual.css">
+  <link rel="stylesheet" href="nightwatch-manual.css">
+  <script src="../manual.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="mobile-header">
+    <a class="brand" href="#inicio" aria-label="Nightwatch, início do manual"><img src="assets/nightwatch-simbolo-96.png" alt="" width="40" height="40"><span>Manual do Nightwatch</span></a>
+    <button class="button small" id="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar" hidden>Capítulos</button>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#inicio" aria-label="Nightwatch, início do manual"><img src="assets/nightwatch-simbolo-96.png" alt="" width="48" height="48"><span>Manual do Nightwatch<small>Leitura do fluxo de log</small></span></a>
+    <div class="search" id="search-control" hidden>
+      <label for="busca">Buscar nesta aba</label>
+      <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="busca" type="search" name="busca" placeholder="Ex.: silêncio, sudo, porta…" autocomplete="off"></div>
+      <p id="busca-status" class="sr-only" role="status"></p>
+    </div>
+    <nav aria-label="Capítulos do manual" id="chapters">
+      <a href="#inicio" aria-current="location">Antes de começar</a>
+      <a href="#conceitos">Fluxo, fonte e severidade</a>
+      <a href="#selos">Selos e avisos</a>
+      <a href="#como-usar">Como usar</a>
+      <a href="#filtros">Filtros, tabela e tema</a>
+      <a href="#visao-geral">Leia a Visão geral</a>
+      <a href="#rede">Rede e perímetro</a>
+      <a href="#identidade">Identidade</a>
+      <a href="#pessoas">Pessoas</a>
+      <a href="#saude">Saúde da ingestão</a>
+      <a href="#fora-de-alcance">Fora de alcance</a>
+      <a href="#ajuda">Dúvidas frequentes</a>
+    </nav>
+    <div class="other-manuals">
+      <p>Outros manuais</p>
+      <a href="../index.html#outros-manuais"><img src="../assets/gvsi-mascote.png" alt="" width="22" height="22">Manual do GVsi</a>
+      <a href="../atlas/index.html"><img src="../atlas/assets/atlas-logo-96.png" alt="" width="22" height="22"><span>Manual do Atlas<small>Em desenvolvimento</small></span></a>
+      <a href="https://knxbrenno.github.io/DockScan-manual/"><img src="../assets/dockscan-emblema-96.png" alt="" width="22" height="22"><span>Manual do DockScan<small>Em desenvolvimento</small></span></a>
+      <a href="../trinity/index.html"><img src="../trinity/assets/trinity-logo-96.png" alt="" width="22" height="22"><span>Manual da Trinity<small>Em desenvolvimento</small></span></a>
+    </div>
+    <div class="sidebar-footer">Guia da interface web<br><a href="#como-usar">Ver o fluxo completo</a></div>
+  </aside>
+
+  <div class="page">
+    <div class="topbar">
+      <p><a href="../index.html">Manual do GVsi</a> <span aria-hidden="true">/</span> Manual do Nightwatch <span class="status-dev">Em desenvolvimento</span></p>
+      <div class="topbar-actions">
+        <button class="button small" id="print-manual" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg>Salvar em PDF</button>
+      </div>
+    </div>
+    <main id="conteudo" tabindex="-1">
+      <nav class="manual-tabs" id="manual-tabs" aria-label="Seções do manual">
+        <a id="aba-visao-geral" href="#inicio" data-panel="painel-visao-geral">Visão geral</a>
+        <a id="aba-como-usar" href="#como-usar" data-panel="painel-como-usar">Como usar</a>
+      </nav>
+      <p id="sem-resultados" class="empty-state" hidden>Nenhum capítulo encontrado. Tente “silêncio”, “sudo”, “porta” ou “cobertura”. <button class="text-button" id="limpar-busca" type="button">Limpar busca</button></p>
+
+      <!-- ═════════════════════ VISÃO GERAL ═════════════════════ -->
+      <div id="painel-visao-geral" data-manual-panel>
+      <section id="inicio" class="chapter intro" aria-labelledby="titulo-inicio" data-keywords="começar entrar abrir painel visão geral fluxo de log siem fontes">
+        <div class="hero">
+          <div class="hero-copy">
+            <h1 id="titulo-inicio">Aprenda a usar<span>o Nightwatch.</span></h1>
+            <p class="lead">Veja o que o fluxo de log trouxe, de quais fontes, e o que ele ainda não consegue mostrar. Encontre a aba de que precisa e leia cada cartão com calma.</p>
+            <div class="hero-actions"><a class="button primary" href="#como-usar">Ver o fluxo completo</a><a href="#saude">Conferir as fontes caladas</a></div>
+            <p class="hero-note">Volume, perímetro, identidade, contas e saúde das fontes, num painel só.</p>
+          </div>
+          <div class="hero-preview">
+            <figure class="shot" id="print-visao-geral">
+              <div class="shot-header"><span>Visão geral</span></div>
+              <img src="assets/prints/visao-geral.webp" alt="Nightwatch aberto na aba Visão geral, com as abas no topo, os filtros e o cartão do volume de eventos por hora" width="1440" height="900" decoding="async">
+              <figcaption>A Visão geral é a primeira tela: os filtros e o volume do dia por hora.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="start-paths" aria-label="Escolha seu ponto de partida">
+          <a href="#visao-geral"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16V10M12 16V5M17 16v-4"/></svg><span>Ler o dia<small>Volume, fontes e severidade alta</small></span></a>
+          <a href="#saude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span>Achar uma fonte calada<small>Silêncio, atraso e volume</small></span></a>
+          <a href="#pessoas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Ver quem fez o quê<small>Contas, alcance e privilégio</small></span></a>
+        </div>
+        <div class="callout warning"><span class="callout-tag">Em desenvolvimento</span><div><p>O Nightwatch ainda está em desenvolvimento. As telas e as funções descritas neste manual podem mudar até a versão final.</p></div></div>
+        <div class="overview-note"><h2>Seu ponto de partida é a Visão geral</h2><p>Ao abrir o Nightwatch, você chega à aba Visão geral, com o volume do dia hora a hora. A faixa logo abaixo do nome Nightwatch leva às seis abas. Os filtros acima dos cartões valem para todas elas.</p></div>
+        <div class="two-columns notes">
+          <div>
+            <h3>O que o Nightwatch mostra</h3>
+            <p>O fluxo de log que chega ao SIEM: firewalls, servidores Linux, eventos de segurança do Windows e a telemetria do próprio SIEM. O painel conta, agrupa e compara esse fluxo. Cada cartão diz se o dado que o sustenta está completo, se é parcial ou se ainda falta a fonte.</p>
+          </div>
+          <div>
+            <h3>Como usar este manual</h3>
+            <p>Siga os capítulos em ordem ou use o índice para ir direto à aba que quer ler. As instruções podem ser seguidas sem as imagens.</p>
+            <p class="muted">As telas vêm da versão de demonstração do Nightwatch, com números, contas e endereços fictícios.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="conceitos" class="chapter" aria-labelledby="titulo-conceitos" data-keywords="fluxo de log fonte logsourcetype severidade sev evento src dst eventname cobertura fora de alcance janela siem conceito">
+        <header class="chapter-header"><div><h2 id="titulo-conceitos">Fluxo, fonte e severidade</h2><p>Algumas palavras aparecem em quase todos os cartões. Vale conhecê-las antes de ler os números.</p></div></header>
+        <ul class="support-list">
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><div><h4>Fluxo de log</h4><p>Tudo o que as fontes enviaram ao SIEM no período escolhido. O Nightwatch resume esse fluxo em números e gráficos.</p><p class="support-read">O período se escolhe nos <a href="#filtros">filtros</a>.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></span><div><h4>Fonte</h4><p>Quem envia o log, como um firewall, os servidores Linux ou os eventos de segurança do Windows. Nos cartões, a fonte aparece pelo tipo, como “Servidores Linux”.</p><p class="support-read">A saúde de cada fonte fica em <a href="#saude">Saúde da ingestão</a>.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></svg></span><div><h4>Severidade</h4><p>A nota de 0 a 10 que o SIEM dá a cada evento. O painel separa três faixas: 0 a 3, 4 a 7 e 8 a 10.</p><p class="support-read">Os eventos de 8 a 10 do dia ficam na <a href="#visao-geral">Visão geral</a>.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h6"/></svg></span><div><h4>Evento</h4><p>Cada registro de uma fonte, com a hora, o endereço de origem (<span class="campo">src</span>), o de destino (<span class="campo">dst</span>) e o nome do evento.</p><p class="support-read">A busca, nos filtros, procura nesses três campos.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg></span><div><h4>Cobertura</h4><p>O quanto do fluxo sustenta um cartão. Um gráfico feito com uma fonte só, ou com um campo que nem todo evento traz, avisa que a cobertura é parcial.</p><p class="support-read">Veja <a href="#selos">Selos e avisos</a>.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8"/></svg></span><div><h4>Fora de alcance</h4><p>O que o fluxo não responde, como o tempo de detecção ou o inventário de ativos, e o que precisaria existir para responder.</p><p class="support-read">Na aba <a href="#fora-de-alcance">Fora de alcance</a>.</p></div></li>
+        </ul>
+        <div class="callout"><span class="callout-tag">O Nightwatch só lê</span><div><p>O painel não muda nada no SIEM nem nas fontes, e não cria alertas. Os números chegam prontos do servidor do Nightwatch, que resume o fluxo; o painel só os desenha.</p></div></div>
+        <div class="callout"><span class="callout-tag">Traço não é zero</span><div><p>Quando um número não chega do servidor, o cartão mostra um traço (—) no lugar dele. Zero quer dizer que não houve; traço quer dizer que não se sabe.</p></div></div>
+      </section>
+
+      <section id="selos" class="chapter" aria-labelledby="titulo-selos" data-keywords="selo cobertura dado disponível parcial requer fonte adicional atualizado há demonstração carregando erro barra vermelha tentar de novo cor severidade situação silêncio">
+        <header class="chapter-header"><div><h2 id="titulo-selos">Selos e avisos</h2><p>No canto de cada cartão, um selo diz se o dado que o sustenta está completo. Leia o selo antes do número.</p></div></header>
+        <div class="table-scroll"><table><caption class="sr-only">Selos de cobertura</caption><thead><tr><th scope="col">Selo</th><th scope="col">O que quer dizer</th></tr></thead><tbody>
+          <tr><td><span class="selo">Dado disponível</span></td><td>A fonte cobre o que o cartão mostra.</td></tr>
+          <tr><td><span class="selo parcial">Cobertura parcial</span></td><td>O cartão se apoia numa parte do fluxo: uma fonte só, ou um campo que nem todo evento traz. Leia como amostra, não como total. Às vezes o selo diz quais fontes entram, como “Linux e Windows”.</td></tr>
+          <tr><td><span class="selo falta">Requer fonte adicional</span></td><td>O dado não existe no fluxo. A aba <a href="#fora-de-alcance">Fora de alcance</a> diz o que falta.</td></tr>
+        </tbody></table></div>
+        <h3 class="subheading">A linha abaixo do título</h3>
+        <p class="prose">Logo abaixo de “Análise do fluxo de log”, a linha “Atualizado há” diz a idade dos dados na tela e se atualiza sozinha. Se passar de 5 minutos sem dado novo, ela fica vermelha, com um ponto piscando: algo parou entre o log e a tela. Na versão de demonstração, a etiqueta “Demonstração” aparece ao lado.</p>
+        <div class="table-scroll"><table><caption class="sr-only">O que a tela mostra enquanto busca os dados</caption><thead><tr><th scope="col">Momento</th><th scope="col">O que aparece</th></tr></thead><tbody>
+          <tr><td>Primeira busca</td><td>Blocos cinza no lugar dos gráficos, dos números e das tabelas, até os dados chegarem.</td></tr>
+          <tr><td>Nova busca</td><td>Uma barra azul fina corre no topo da tela e os cartões ficam esmaecidos, mas não somem, até os dados novos chegarem.</td></tr>
+          <tr><td>Falha</td><td>Uma barra vermelha acima dos cartões, com o motivo e o botão “Tentar de novo”. Os dados anteriores continuam na tela.</td></tr>
+          <tr><td>Sem registro</td><td>“Sem registro na janela” no lugar de um gráfico ou de uma tabela: não houve evento daquele tipo no período e nos filtros escolhidos. Não é erro.</td></tr>
+        </tbody></table></div>
+        <h3 class="subheading">As cores das notas e das fontes</h3>
+        <div class="table-scroll"><table><caption class="sr-only">Cores de severidade e de situação</caption><thead><tr><th scope="col">Na tela</th><th scope="col">O que quer dizer</th></tr></thead><tbody>
+          <tr><td><span class="nota c">10</span></td><td>Severidade crítica.</td></tr>
+          <tr><td><span class="nota a">9</span> <span class="nota a">8</span></td><td>Severidade alta.</td></tr>
+          <tr><td><span class="pill critico">Em silêncio</span></td><td>A fonte parou de mandar eventos há bem mais tempo do que é normal para ela.</td></tr>
+          <tr><td><span class="pill atencao">Atenção</span></td><td>A fonte está demorando mais do que o normal para mandar o próximo evento.</td></tr>
+          <tr><td><span class="pill ok">Normal</span></td><td>A fonte está mandando eventos no ritmo esperado. “Normal, envia em lote” é a fonte que manda de tempos em tempos.</td></tr>
+        </tbody></table></div>
+      </section>
+      </div>
+
+      <!-- ═════════════════════ COMO USAR ═════════════════════ -->
+      <div id="painel-como-usar" data-manual-panel>
+      <section id="como-usar" class="chapter" aria-labelledby="titulo-como-usar" data-keywords="tutorial fluxo passo a passo abas o que faz roteiro leitura">
+        <header class="chapter-header"><div><h2 id="titulo-como-usar">Como usar</h2><p>Um roteiro para ler o painel, e para que serve cada aba. Os capítulos seguintes detalham cada aba, com a tela de cada uma.</p></div></header>
+        <h3 class="subheading">Um roteiro de leitura, passo a passo</h3>
+        <ol class="steps">
+          <li><div><h3>Escolha o período</h3><p>Nos <a href="#filtros">filtros</a>, o período e a fonte. O padrão são as últimas 24 horas de todas as fontes.</p></div></li>
+          <li><div><h3>Confira as fontes antes dos números</h3><p>Em <a href="#saude">Saúde da ingestão</a>, veja se alguma fonte está em silêncio. Uma fonte calada deixa os outros cartões incompletos.</p></div></li>
+          <li><div><h3>Leia a Visão geral</h3><p>O <a href="#visao-geral">volume por hora</a>, de onde ele veio e os eventos de severidade alta do dia.</p></div></li>
+          <li><div><h3>Aprofunde na aba do assunto</h3><p>O que os firewalls barraram, em <a href="#rede">Rede e perímetro</a>; os logons e o sudo, em <a href="#identidade">Identidade</a>; as contas, em <a href="#pessoas">Pessoas</a>.</p></div></li>
+          <li><div><h3>Confira o número na tabela</h3><p>“Tabela”, no canto do cartão, troca o gráfico pelos números. É o jeito de copiar um valor exato.</p></div></li>
+          <li><div><h3>Veja o que falta</h3><p><a href="#fora-de-alcance">Fora de alcance</a> lista o que o fluxo não responde e o que precisaria existir para responder.</p></div></li>
+        </ol>
+
+        <h3 class="subheading">O que cada aba faz</h3>
+        <div class="function-list">
+          <details class="function-item"><summary><span>Visão geral<small>Volume, fontes e severidade alta</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><p>O volume do dia por hora, o peso de cada fonte, os eventos de severidade 8 a 10 e a diferença entre o dia e a madrugada.</p><p class="function-instruction"><a href="#visao-geral">Ver o capítulo</a>.</p></div></details>
+          <details class="function-item"><summary><span>Rede e perímetro<small>Permitidos e negados</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><p>O que os firewalls deixaram passar e barraram, as portas mais negadas, de onde vieram os bloqueios e as aplicações mais vistas.</p><p class="function-instruction"><a href="#rede">Ver o capítulo</a>.</p></div></details>
+          <details class="function-item"><summary><span>Identidade<small>Autenticação, sudo e hosts Windows</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><p>Logons e falhas por tipo, os comandos sudo dos servidores Linux e os servidores Windows que mandam log.</p><p class="function-instruction"><a href="#identidade">Ver o capítulo</a>.</p></div></details>
+          <details class="function-item"><summary><span>Pessoas<small>Contas, alcance e privilégio</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><p>As contas vistas no fluxo, de que tipo são, quantos hosts cada uma tocou, quem usou privilégio e a lista das 60 mais ativas.</p><p class="function-instruction"><a href="#pessoas">Ver o capítulo</a>.</p></div></details>
+          <details class="function-item"><summary><span>Saúde da ingestão<small>As fontes estão chegando?</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><p>Eventos por segundo de cada fonte, o atraso até o SIEM, as fontes em silêncio e quanto o arquivo cresce por dia.</p><p class="function-instruction"><a href="#saude">Ver o capítulo</a>.</p></div></details>
+          <details class="function-item"><summary><span>Fora de alcance<small>O que o fluxo não responde</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><p>As perguntas que o fluxo de log não responde hoje, cada uma com o que precisaria existir para responder.</p><p class="function-instruction"><a href="#fora-de-alcance">Ver o capítulo</a>.</p></div></details>
+        </div>
+        <div class="callout"><span class="callout-tag">Pergunte à Trinity</span><div><p>O botão “Trinity”, no topo do Nightwatch, abre a assistente do painel: você pergunta em português e ela responde com os dados dos cartões. Ela tem um manual próprio, o <a href="../trinity/index.html">Manual da Trinity</a>.</p></div></div>
+        <div class="callout"><span class="callout-tag">Imagens do manual</span><div><p>As telas vêm da versão de demonstração do Nightwatch. Os números, as contas e os endereços são fictícios.</p></div></div>
+      </section>
+
+      <section id="filtros" class="chapter" aria-labelledby="titulo-filtros" data-keywords="filtros período última hora 24 horas 7 dias 30 dias fonte severidade mínima busca src dst eventname atualizar tabela gráfico tema escuro claro">
+        <header class="chapter-header"><div><h2 id="titulo-filtros">Filtros, tabela e tema</h2><p>Os filtros ficam acima dos cartões e valem para todas as abas. Cada mudança busca os dados de novo.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Período</h3><p>Última hora, últimas 24 horas, últimos 7 dias ou últimos 30 dias.</p></div></li>
+          <li><div><h3>Fonte</h3><p>Todas as fontes ou uma só: o firewall de borda, o firewall interno, os servidores Linux, a segurança do Windows ou a telemetria do SIEM.</p></div></li>
+          <li><div><h3>Severidade mínima</h3><p>Com 0, entra tudo. Com 4 ou 8, só os eventos com essa nota ou acima.</p></div></li>
+          <li><div><h3>Busca</h3><p>Um endereço de origem ou de destino, ou o nome de um evento. A busca espera você parar de digitar antes de buscar.</p></div></li>
+          <li><div><h3>Atualizar</h3><p>O botão azul busca de novo com os mesmos filtros. A linha “Atualizado há” volta a contar do zero.</p></div></li>
+        </ol>
+        <h3 class="subheading">Troque o gráfico pela tabela</h3>
+        <p class="prose">No canto de cada gráfico, o botão “Tabela” mostra os mesmos números em linhas; “Gráfico” volta ao desenho. A troca vale só para aquele cartão. Os cartões que já são listas, como “Severidade alta”, não têm o botão.</p>
+        <figure class="shot" id="print-tabela">
+          <div class="shot-header"><span>Visão geral / composição em tabela</span></div>
+          <img src="assets/prints/tabela.webp" alt="Cartão da composição da ingestão mostrando os números em tabela, com o botão Gráfico no canto, ao lado do cartão Severidade alta" width="1440" height="597" loading="lazy" decoding="async">
+          <figcaption>O botão do cartão passa a dizer “Gráfico” enquanto a tabela está aberta.</figcaption>
+        </figure>
+        <h3 class="subheading">Use o tema escuro</h3>
+        <p class="prose">“Tema escuro”, no topo, escurece o painel; “Tema claro” volta. Sem escolha, o painel segue o tema do sistema. Os gráficos trocam de cor junto com o tema.</p>
+        <figure class="shot" id="print-tema-escuro">
+          <div class="shot-header"><span>Visão geral / tema escuro</span></div>
+          <img src="assets/prints/tema-escuro.webp" alt="Aba Visão geral no tema escuro, com o fundo azul-escuro e os gráficos em azul-claro" width="1440" height="900" loading="lazy" decoding="async">
+          <figcaption>As mesmas cores de significado nos dois temas: vermelho para crítico, âmbar para atenção.</figcaption>
+        </figure>
+      </section>
+
+      <section id="visao-geral" class="chapter" aria-labelledby="titulo-visao-geral" data-keywords="visão geral volume eventos por hora pico média por segundo faixa 8 a 10 recorte composição ingestão fonte telemetria siem severidade alta madrugada horário comercial turno razão">
+        <header class="chapter-header"><div><h2 id="titulo-visao-geral">Leia a Visão geral</h2><p>Quatro cartões contam o dia: quanto chegou, de onde veio, o que foi grave e como o volume se divide entre o dia e a madrugada.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Volume de eventos por hora</h3><p>Os números do topo dão o total do dia, a média por segundo, o pico e quantos eventos ficaram na faixa 8 a 10. As barras empilham as três faixas de severidade, hora a hora.</p></div></li>
+          <li><div><h3>O recorte da faixa 8 a 10</h3><p>Embaixo, a faixa 8 a 10 ganha um gráfico só dela, com escala própria. No total empilhado ela seria invisível.</p></div></li>
+          <li><div><h3>Composição da ingestão por fonte</h3><p>Quanto cada fonte mandou e a parte de cada uma no total. A telemetria do próprio SIEM pesa no arquivo, mas não detecta nada.</p></div></li>
+          <li><div><h3>Severidade alta</h3><p>Os eventos de 8 a 10 do dia, do mais recente ao mais antigo, com a hora, o nome, a origem e a nota.</p></div></li>
+          <li><div><h3>Madrugada contra horário comercial</h3><p>Para cada fonte, quantas vezes o volume por hora das 8h às 18h é maior que o das 0h às 6h. A linha vertical marca 1,0x, o mesmo volume nos dois turnos.</p></div></li>
+        </ol>
+        <figure class="shot" id="print-visao-geral-cartoes">
+          <div class="shot-header"><span>Visão geral / fontes e severidade alta</span></div>
+          <img src="assets/prints/visao-geral-cartoes.webp" alt="Cartão da composição da ingestão, com uma barra por fonte e a porcentagem, ao lado da lista de eventos de severidade alta com hora, nome, origem e nota" width="1440" height="528" loading="lazy" decoding="async">
+          <figcaption>Etapas 3 e 4: a nota 10 vem em vermelho; 8 e 9, em âmbar.</figcaption>
+        </figure>
+        <figure class="shot" id="print-turno">
+          <div class="shot-header"><span>Visão geral / madrugada contra horário comercial</span></div>
+          <img src="assets/prints/turno.webp" alt="Barras da razão entre o volume do horário comercial e o da madrugada, por fonte, com a linha vertical em 1,0x" width="1440" height="380" loading="lazy" decoding="async">
+          <figcaption>Etapa 5: os logons do Windows caem à noite; a telemetria fica perto de 1,0x.</figcaption>
+        </figure>
+        <details class="disclosure"><summary>Uma fonte de pessoas com razão perto de 1,0x é problema?</summary><div><p>Merece um olhar. Fontes que acompanham o expediente, como os logons do Windows, caem à noite. Se uma delas fica igual de dia e de madrugada, há atividade fora de hora.</p></div></details>
+      </section>
+
+      <section id="rede" class="chapter" aria-labelledby="titulo-rede" data-keywords="rede perímetro firewall borda interno permitidos negados taxa de negação portas dstport país origem srciploc endereços distintos bloqueados aplicações serviços varredura">
+        <header class="chapter-header"><div><h2 id="titulo-rede">Rede e perímetro</h2><p>O que os firewalls deixaram passar e o que barraram: para quais portas, de onde e em quais aplicações.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Permitidos contra negados por hora</h3><p>Os totais do dia e a taxa de negação. Os dois gráficos têm escalas próprias, porque os negados são uma fração pequena dos permitidos.</p></div></li>
+          <li><div><h3>Portas de destino mais negadas</h3><p>As portas que mais receberam bloqueio, com o serviço de cada uma, como 445 para SMB e 3389 para RDP.</p></div></li>
+          <li><div><h3>Origem dos bloqueios por país</h3><p>O país onde o endereço de origem está registrado. Serve para agrupar o ruído, não para dizer quem está por trás.</p></div></li>
+          <li><div><h3>Endereços externos distintos bloqueados</h3><p>Quantos endereços diferentes foram bloqueados em cada hora, com o total e o pico do dia.</p></div></li>
+          <li><div><h3>Aplicações e serviços</h3><p>As aplicações mais vistas, com o que passou e o que foi negado em cada uma.</p></div></li>
+        </ol>
+        <figure class="shot" id="print-rede">
+          <div class="shot-header"><span>Rede e perímetro</span></div>
+          <img src="assets/prints/rede.webp" alt="Aba Rede e perímetro com os totais de permitidos e negados, os gráficos por hora de cada um e as listas de portas mais negadas e países de origem" width="1440" height="925" loading="lazy" decoding="async">
+          <figcaption>Etapas 1 a 3: cada gráfico diz no título a escala que usa.</figcaption>
+        </figure>
+        <figure class="shot" id="print-rede-ips">
+          <div class="shot-header"><span>Rede e perímetro / endereços e aplicações</span></div>
+          <img src="assets/prints/rede-ips.webp" alt="Gráfico de endereços externos distintos bloqueados por hora, com o total e o pico, ao lado das aplicações e serviços permitidos e negados" width="1440" height="525" loading="lazy" decoding="async">
+          <figcaption>Etapas 4 e 5.</figcaption>
+        </figure>
+        <div class="callout"><span class="callout-tag">Endereços distintos não se somam</span><div><p>Um endereço bloqueado às 2h e às 3h conta nas duas horas, mas só uma vez no dia. Por isso as barras por hora não somam o total do dia.</p></div></div>
+        <details class="disclosure"><summary>Os negados continuam altos de madrugada. É ataque?</summary><div><p>Na maior parte, é varredura automatizada da internet batendo no perímetro, que não dorme. O que importa menos é o volume, e mais se alguma dessas portas já respondeu de dentro.</p></div></details>
+      </section>
+
+      <section id="identidade" class="chapter" aria-labelledby="titulo-identidade" data-keywords="identidade autenticação logon login falha senha força bruta sudo comandos linux usrname hosts windows controlador de domínio auditoria">
+        <header class="chapter-header"><div><h2 id="titulo-identidade">Identidade</h2><p>Logons e falhas, os comandos sudo dos servidores Linux e os servidores Windows que mandam log.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Eventos de autenticação por tipo</h3><p>Logons, falhas e os outros eventos de autenticação, somando Linux, Windows e a auditoria do próprio SIEM.</p></div></li>
+          <li><div><h3>Comandos sudo</h3><p>Por usuário e por host, só dos servidores Linux que auditam o sudo. Por isso o selo diz cobertura parcial.</p></div></li>
+          <li><div><h3>Hosts Windows que enviam log</h3><p>Quantos eventos cada servidor Windows mandou. Poucos hosts costumam concentrar quase todo o volume.</p></div></li>
+        </ol>
+        <figure class="shot" id="print-identidade">
+          <div class="shot-header"><span>Identidade</span></div>
+          <img src="assets/prints/identidade.webp" alt="Aba Identidade com os eventos de autenticação por tipo, os comandos sudo por usuário e por host e os hosts Windows que enviam log" width="1440" height="947" loading="lazy" decoding="async">
+          <figcaption>Etapas 1 a 3: a nota embaixo de cada cartão explica o que o número não cobre.</figcaption>
+        </figure>
+        <div class="callout warning"><span class="callout-tag">Poucas falhas não é boa notícia</span><div><p>Quando as falhas de logon somam quase nada perto dos logons que deram certo, quem está registrando pouco é a auditoria das origens; não é que ninguém errou a senha. Sem essa auditoria, uma tentativa de força bruta não aparece aqui.</p></div></div>
+      </section>
+
+      <section id="pessoas" class="chapter" aria-labelledby="titulo-pessoas" data-keywords="pessoas contas conta usuário tipo pessoa máquina serviço sistema sem classificação indefinida alcance hosts movimento lateral privilégio 4672 sudo logon falha último todas as contas">
+        <header class="chapter-header"><div><h2 id="titulo-pessoas">Pessoas</h2><p>As contas que aparecem no fluxo: quantas são, de que tipo, quantos hosts tocaram e quem usou privilégio.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Os números do topo</h3><p>Contas vistas no período, quantas são de pessoa, quantas ficaram sem classificação e quantas usaram privilégio.</p></div></li>
+          <li><div><h3>Contas mais ativas</h3><p>Só as contas de pessoa e as sem classificação. Serviço, máquina e sistema ficam de fora deste gráfico.</p></div></li>
+          <li><div><h3>Alcance</h3><p>Quantos hosts diferentes cada conta tocou. Conta de sistema no topo é esperado; conta de pessoa com alcance largo merece um olhar.</p></div></li>
+          <li><div><h3>Tipo e privilégio</h3><p>Como as contas se dividem por tipo e, lado a lado, quem usou privilégio elevado no Windows e quem usou sudo no Linux.</p></div></li>
+          <li><div><h3>Todas as contas</h3><p>As 60 mais ativas, com os eventos, os hosts, o sudo, o privilégio, os logons, as falhas e a hora do último evento.</p></div></li>
+        </ol>
+        <figure class="shot" id="print-pessoas">
+          <div class="shot-header"><span>Pessoas</span></div>
+          <img src="assets/prints/pessoas.webp" alt="Aba Pessoas com os totais de contas vistas, pessoas, sem classificação e com privilégio, e o gráfico das contas mais ativas" width="1440" height="644" loading="lazy" decoding="async">
+          <figcaption>Etapas 1 e 2.</figcaption>
+        </figure>
+        <figure class="shot" id="print-pessoas-alcance">
+          <div class="shot-header"><span>Pessoas / alcance, tipo e privilégio</span></div>
+          <img src="assets/prints/pessoas-alcance.webp" alt="Gráficos do alcance de cada conta em hosts, da composição por tipo e do privilégio elevado no Windows ao lado do sudo no Linux" width="1440" height="906" loading="lazy" decoding="async">
+          <figcaption>Etapas 3 e 4: o privilégio do Windows e o sudo do Linux ficam lado a lado, sem somar, porque contam coisas diferentes.</figcaption>
+        </figure>
+        <figure class="shot" id="print-pessoas-contas">
+          <div class="shot-header"><span>Pessoas / todas as contas</span></div>
+          <img src="assets/prints/pessoas-contas.webp" alt="Tabela Todas as contas com a conta, o tipo, os eventos, os hosts, o sudo, o privilégio, os logons, as falhas e o último evento" width="1440" height="736" loading="lazy" decoding="async">
+          <figcaption>Etapa 5: o selo diz cobertura parcial, porque nem todo evento traz o nome da conta.</figcaption>
+        </figure>
+        <div class="table-scroll"><table><caption class="sr-only">Tipos de conta</caption><thead><tr><th scope="col">Tipo</th><th scope="col">Como o Nightwatch reconhece</th></tr></thead><tbody>
+          <tr><td>Pessoa</td><td>O nome segue o formato nome.sobrenome, como <span class="campo">ana.ferreira</span>.</td></tr>
+          <tr><td>Máquina</td><td>O nome termina em <span class="campo">$</span>. É a conta de um computador no Active Directory, não de gente.</td></tr>
+          <tr><td>Serviço</td><td>Conta usada por um sistema ou por uma rotina, como <span class="campo">svc_backup</span>.</td></tr>
+          <tr><td>Sistema</td><td>Contas internas do sistema operacional, como <span class="campo">SYSTEM</span>.</td></tr>
+          <tr><td>Sem classificação</td><td>O formato não deixa claro de quem é, como <span class="campo">admin</span>. Aparece como “Indefinida” na tabela.</td></tr>
+        </tbody></table></div>
+        <div class="callout"><span class="callout-tag">Sem classificação é resposta, não falha</span><div><p>O nome da conta é o que o log traz, sem consulta ao diretório. Quando o formato não é claro, o Nightwatch prefere não adivinhar.</p></div></div>
+        <details class="disclosure"><summary>Por que a coluna Falha vem quase toda zerada?</summary><div><p>Pelo mesmo motivo do cartão de autenticação: as origens registram poucas falhas de logon. Veja <a href="#identidade">Identidade</a>.</p></div></details>
+      </section>
+
+      <section id="saude" class="chapter" aria-labelledby="titulo-saude" data-keywords="saúde da ingestão eps eventos por segundo fonte caída queda latência atraso relógio ntp adiantado silêncio último evento atenção normal lote volume diário compactação arquivo gb telemetria">
+        <header class="chapter-header"><div><h2 id="titulo-saude">Saúde da ingestão</h2><p>Se as fontes estão chegando, com que atraso e quanto espaço ocupam. Olhe aqui antes de confiar nos outros números.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Eventos por segundo, por fonte</h3><p>Uma curva por fonte, cada uma com escala própria. Uma queda brusca é o sinal mais rápido de fonte caída.</p></div></li>
+          <li><div><h3>Latência de ingestão</h3><p>O tempo médio entre o evento acontecer e chegar ao SIEM. Valor negativo quer dizer que o relógio da fonte está adiantado.</p></div></li>
+          <li><div><h3>Fontes em silêncio</h3><p>Há quanto tempo cada fonte mandou o último evento, e a situação de cada uma.</p></div></li>
+          <li><div><h3>Volume diário e compactação</h3><p>Quanto o arquivo cresce por dia, antes e depois de compactar, separando a telemetria interna das demais fontes.</p></div></li>
+        </ol>
+        <figure class="shot" id="print-saude">
+          <div class="shot-header"><span>Saúde da ingestão</span></div>
+          <img src="assets/prints/saude.webp" alt="Curvas de eventos por segundo, uma por fonte, cada uma com a sua escala" width="1440" height="508" loading="lazy" decoding="async">
+          <figcaption>Etapa 1.</figcaption>
+        </figure>
+        <figure class="shot" id="print-saude-silencio">
+          <div class="shot-header"><span>Saúde da ingestão / latência e silêncio</span></div>
+          <img src="assets/prints/saude-silencio.webp" alt="Barras da latência de ingestão por fonte, com uma barra negativa, ao lado da tabela de fontes em silêncio com o último evento e a situação" width="1440" height="705" loading="lazy" decoding="async">
+          <figcaption>Etapas 2 e 3: a barra que vai para a esquerda é de uma fonte com o relógio adiantado.</figcaption>
+        </figure>
+        <figure class="shot" id="print-volume">
+          <div class="shot-header"><span>Saúde da ingestão / volume diário</span></div>
+          <img src="assets/prints/volume.webp" alt="Volume bruto por dia, compactado e a taxa de compactação, com as barras de cada dia separando a telemetria interna das demais fontes" width="1440" height="559" loading="lazy" decoding="async">
+          <figcaption>Etapa 4: a parte clara de cada barra é a telemetria interna.</figcaption>
+        </figure>
+        <div class="callout"><span class="callout-tag">O limite de silêncio é de cada fonte</span><div><p>Meia hora sem notícia de uma fonte que manda em lote é normal; trinta segundos sem a telemetria não é. Por isso a situação é calculada fonte a fonte, e não por um tempo único.</p></div></div>
+        <details class="disclosure"><summary>O que fazer com uma fonte em silêncio?</summary><div><p>Avise quem cuida da fonte ou do coletor. Enquanto ela não volta, o que ela mandaria não aparece em nenhuma aba, e os outros cartões contam uma história incompleta.</p></div></details>
+        <details class="disclosure"><summary>Por que o relógio da fonte importa?</summary><div><p>Quase toda regra de detecção cruza eventos dentro de uma janela de tempo. Uma fonte adiantada ou atrasada cai fora da janela e o cruzamento falha.</p></div></details>
+      </section>
+
+      <section id="fora-de-alcance" class="chapter" aria-labelledby="titulo-fora" data-keywords="fora de alcance não mostra limitação tempo de detecção fila de alertas inventário ativos cmdb reputação lista de ameaça mitre att&ck proxy dns vpn e-mail nuvem exfiltração precisa de">
+        <header class="chapter-header"><div><h2 id="titulo-fora">Fora de alcance</h2><p>O que o fluxo de log não responde hoje, e o que precisaria existir para responder. É esta lista que evita um número inventado no painel.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Leia o porquê</h3><p>À esquerda, cada item diz o que o fluxo não tem para responder aquela pergunta.</p></div></li>
+          <li><div><h3>Veja o que falta</h3><p>À direita, em “Precisa de”, a fonte ou a ferramenta que tornaria a resposta possível.</p></div></li>
+        </ol>
+        <figure class="shot" id="print-fora-de-alcance">
+          <div class="shot-header"><span>Fora de alcance</span></div>
+          <img src="assets/prints/fora-de-alcance.webp" alt="Lista Fora de alcance hoje, com o tema de cada item, a explicação e o que precisaria existir" width="1440" height="786" loading="lazy" decoding="async">
+          <figcaption>Etapas 1 e 2: o selo “Requer fonte adicional” vale para a lista toda.</figcaption>
+        </figure>
+        <p class="prose">A lista vem do servidor, junto com os números. Quando uma fonte nova passar a chegar ao fluxo, o item sai daqui e vira cartão na aba do assunto.</p>
+      </section>
+
+      <section id="ajuda" class="chapter" aria-labelledby="titulo-ajuda" data-keywords="dúvidas frequentes faq problema erro barra vermelha token tempo esgotado sem registro traço filtro números não mudam atualizado vermelho">
+        <header class="chapter-header"><div><h2 id="titulo-ajuda">Dúvidas frequentes</h2><p>Antes de concluir que algo está errado, confira o período e a severidade mínima nos filtros.</p></div></header>
+        <details class="disclosure"><summary>Mudei um filtro e os números continuaram iguais</summary><div><p>Na versão de demonstração, os números são fixos. Na versão ligada ao servidor, cada filtro busca de novo; confira se a linha “Atualizado há” voltou a contar do zero.</p></div></details>
+        <details class="disclosure"><summary>Apareceu uma barra vermelha acima dos cartões</summary><div><p>Os dados não chegaram. A barra diz o motivo, como acesso recusado pelo servidor, servidor fora de alcance ou tempo esgotado depois de 15 segundos. Os números anteriores continuam na tela; use “Tentar de novo”. Se repetir, avise quem cuida do Nightwatch.</p></div></details>
+        <details class="disclosure"><summary>A linha “Atualizado há” ficou vermelha</summary><div><p>Faz mais de 5 minutos que não chega dado novo. Clique em Atualizar; se continuar vermelha, algo parou entre o log e a tela.</p></div></details>
+        <details class="disclosure"><summary>Um cartão diz “Sem registro na janela”</summary><div><p>Não houve evento daquele tipo no período e nos filtros escolhidos. Aumente o período ou baixe a severidade mínima.</p></div></details>
+        <details class="disclosure"><summary>Um número aparece como traço</summary><div><p>O servidor não mandou esse número. Não quer dizer zero.</p></div></details>
+        <div class="closing"><img class="coruja" src="assets/nightwatch-coruja-200.png" alt="" width="60" height="64" loading="lazy"><div><h3>Pronto para ler o dia?</h3><p>Comece pela Saúde da ingestão e depois abra a Visão geral.</p></div><a class="button" href="#como-usar">Voltar ao passo a passo</a></div>
+      </section>
+      </div>
+      <footer class="page-footer"><span>Nightwatch · Manual de uso</span><span>Telas da versão de demonstração, com dados fictícios</span><a class="back-to-top" href="#inicio">Voltar ao início</a></footer>
+    </main>
+  </div>
+</body>
+</html>

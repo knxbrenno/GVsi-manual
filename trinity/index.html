@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Manual de uso da Trinity, a assistente do Nightwatch. Saiba o que perguntar e como ir da resposta ao painel.">
+  <title>Manual de uso · Trinity</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/trinity-favicon-64.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/trinity-favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../manual.css">
+  <script src="../manual.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="mobile-header">
+    <a class="brand" href="#inicio" aria-label="Trinity, início do manual"><img src="assets/trinity-logo-96.png" alt="" width="40" height="40"><span>Manual da Trinity</span></a>
+    <button class="button small" id="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar" hidden>Capítulos</button>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#inicio" aria-label="Trinity, início do manual"><img src="assets/trinity-logo-96.png" alt="" width="48" height="48"><span>Manual da Trinity<small>Assistente do Nightwatch</small></span></a>
+    <div class="search" id="search-control" hidden>
+      <label for="busca">Buscar nesta aba</label>
+      <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="busca" type="search" name="busca" placeholder="Ex.: pergunta, resumo…" autocomplete="off"></div>
+      <p id="busca-status" class="sr-only" role="status"></p>
+    </div>
+    <nav aria-label="Capítulos do manual" id="chapters">
+      <a href="#inicio" aria-current="location">Antes de começar</a>
+      <a href="#assuntos">O que ela responde</a>
+      <a href="#como-usar">Como perguntar</a>
+      <a href="#ajuda">Dúvidas frequentes</a>
+    </nav>
+    <div class="other-manuals">
+      <p>Outros manuais</p>
+      <a href="../index.html#outros-manuais"><img src="../assets/gvsi-mascote.png" alt="" width="22" height="22">Manual do GVsi</a>
+      <a href="../nightwatch/index.html"><img src="../nightwatch/assets/nightwatch-simbolo-96.png" alt="" width="22" height="22"><span>Manual do Nightwatch<small>Em desenvolvimento</small></span></a>
+      <a href="../atlas/index.html"><img src="../atlas/assets/atlas-logo-96.png" alt="" width="22" height="22"><span>Manual do Atlas<small>Em desenvolvimento</small></span></a>
+      <a href="https://knxbrenno.github.io/DockScan-manual/"><img src="../assets/dockscan-emblema-96.png" alt="" width="22" height="22"><span>Manual do DockScan<small>Em desenvolvimento</small></span></a>
+    </div>
+    <div class="sidebar-footer">Guia da interface web<br><a href="#como-usar">Ver como perguntar</a></div>
+  </aside>
+
+  <div class="page">
+    <div class="topbar">
+      <p><a href="../nightwatch/index.html">Manual do Nightwatch</a> <span aria-hidden="true">/</span> Manual da Trinity <span class="status-dev">Em desenvolvimento</span></p>
+      <div class="topbar-actions">
+        <button class="button small" id="print-manual" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg>Salvar em PDF</button>
+      </div>
+    </div>
+    <main id="conteudo" tabindex="-1">
+      <nav class="manual-tabs" id="manual-tabs" aria-label="Seções do manual">
+        <a id="aba-visao-geral" href="#inicio" data-panel="painel-visao-geral">Visão geral</a>
+        <a id="aba-como-usar" href="#como-usar" data-panel="painel-como-usar">Como perguntar</a>
+      </nav>
+      <p id="sem-resultados" class="empty-state" hidden>Nenhum capítulo encontrado. Tente “resumo”, “silêncio” ou “sugestão”. <button class="text-button" id="limpar-busca" type="button">Limpar busca</button></p>
+
+      <!-- ═════════════════════ VISÃO GERAL ═════════════════════ -->
+      <div id="painel-visao-geral" data-manual-panel>
+      <section id="inicio" class="chapter intro" aria-labelledby="titulo-inicio" data-keywords="começar trinity assistente nightwatch conversa pergunta abrir">
+        <div class="hero">
+          <div class="hero-copy">
+            <h1 id="titulo-inicio">Conheça<span>a Trinity.</span></h1>
+            <p class="lead">A assistente do Nightwatch. Você pergunta em português sobre o fluxo de log, e ela responde com o que os painéis mostram.</p>
+            <div class="hero-actions"><a class="button primary" href="#como-usar">Ver como perguntar</a><a href="../nightwatch/index.html">Abrir o manual do Nightwatch</a></div>
+          </div>
+          <div class="hero-preview">
+            <figure class="shot" id="print-abertura">
+              <div class="shot-header"><span>Trinity / abertura</span></div>
+              <img src="assets/prints/abertura.webp" alt="Abertura da Trinity em tela escura, com a chuva de caracteres verdes e as linhas da leitura do fluxo de log no centro" width="1440" height="900" decoding="async">
+              <figcaption>A abertura mostra a Trinity lendo o fluxo antes da conversa.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="callout warning"><span class="callout-tag">Em desenvolvimento</span><div><p>A Trinity ainda está em desenvolvimento. Hoje ela reconhece um conjunto fixo de assuntos. A conversa, o visual e o que ela sabe vão mudar, e este manual cresce junto.</p></div></div>
+      </section>
+
+      <section id="assuntos" class="chapter" aria-labelledby="titulo-assuntos" data-keywords="assuntos o que ela sabe responder resumo volume fontes turno rede portas países identidade autenticação sudo saúde silêncio latência fora de alcance pessoas">
+        <header class="chapter-header"><div><h2 id="titulo-assuntos">O que ela responde</h2><p>A Trinity não tem números próprios: ela lê os mesmos dados dos cartões do Nightwatch. Quando a pergunta cai fora do que o fluxo responde, ela diz isso em vez de inventar.</p></div></header>
+        <div class="table-scroll"><table><caption class="sr-only">Assuntos que a Trinity reconhece</caption><thead><tr><th scope="col">Assunto</th><th scope="col">Exemplos de pergunta</th></tr></thead><tbody>
+          <tr><td>O dia</td><td>“Resuma o dia”, “qual foi o pico?”, “quanto cada fonte mandou?”</td></tr>
+          <tr><td>Rede e perímetro</td><td>“Quais portas foram mais negadas?”, “de que países vêm os bloqueios?”</td></tr>
+          <tr><td>Identidade</td><td>“Por que só 96 falhas de autenticação?”, “quem usou sudo?”</td></tr>
+          <tr><td>Saúde da ingestão</td><td>“Alguma fonte está em silêncio?”, “tem fonte com relógio errado?”</td></tr>
+          <tr><td>Fora de alcance</td><td>“O que o painel não mostra?”, “dá para ver o MITRE ATT&amp;CK?”</td></tr>
+        </tbody></table></div>
+        <p class="prose">A aba Pessoas, do Nightwatch, ainda não entra nas respostas.</p>
+      </section>
+      </div>
+
+      <!-- ═════════════════════ COMO PERGUNTAR ═════════════════════ -->
+      <div id="painel-como-usar" data-manual-panel>
+      <section id="como-usar" class="chapter" aria-labelledby="titulo-como-usar" data-keywords="como perguntar abrir pular sugestão enter nova conversa fechar esc abrir aba painel">
+        <header class="chapter-header"><div><h2 id="titulo-como-usar">Como perguntar</h2><p>Da abertura até a aba do painel de onde veio a resposta.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Abra a Trinity</h3><p>No Nightwatch, clique em “Trinity”, no topo da tela. A abertura leva alguns segundos; “Pular”, no canto, vai direto à conversa.</p></div></li>
+          <li><div><h3>Pergunte</h3><p>Escreva a pergunta e tecle Enter, ou clique numa das sugestões embaixo do campo. Shift e Enter juntos pulam uma linha sem enviar.</p></div></li>
+          <li><div><h3>Vá ao painel</h3><p>Embaixo da resposta, o botão “Abrir” fecha a Trinity e abre a aba de onde vieram os números, como “Abrir Identidade”.</p></div></li>
+          <li><div><h3>Recomece ou feche</h3><p>O “+”, no canto, começa uma conversa nova. O “×”, ou a tecla Esc, fecha a Trinity.</p></div></li>
+        </ol>
+        <figure class="shot" id="print-inicio">
+          <div class="shot-header"><span>Trinity / início da conversa</span></div>
+          <img src="assets/prints/inicio.webp" alt="Campo Pergunte à Trinity com quatro sugestões embaixo: Resuma o dia, Quais fontes estão em silêncio, Por que só 96 falhas de autenticação e O que o painel não mostra" width="760" height="280" loading="lazy" decoding="async">
+          <figcaption>Etapa 2: as sugestões são perguntas prontas.</figcaption>
+        </figure>
+        <figure class="shot" id="print-resposta">
+          <div class="shot-header"><span>Trinity / resposta</span></div>
+          <img src="assets/prints/resposta.webp" alt="Resposta da Trinity à pergunta sobre as falhas de autenticação, com os tipos de evento, a explicação e o botão Abrir Identidade" width="760" height="410" loading="lazy" decoding="async">
+          <figcaption>Etapa 3: a resposta termina com o botão que leva à aba de origem.</figcaption>
+        </figure>
+      </section>
+
+      <section id="ajuda" class="chapter" aria-labelledby="titulo-ajuda" data-keywords="dúvidas frequentes não sabe responder números batem painel">
+        <header class="chapter-header"><div><h2 id="titulo-ajuda">Dúvidas frequentes</h2><p>Duas situações comuns nesta fase.</p></div></header>
+        <details class="disclosure"><summary>Ela respondeu que ainda não sabe</summary><div><p>A pergunta não bateu com nenhum assunto que ela reconhece. A própria resposta lista o que ela consegue ler; tente de novo com uma palavra do assunto, como “silêncio”, “portas” ou “sudo”.</p></div></details>
+        <details class="disclosure"><summary>Os números dela batem com os do painel?</summary><div><p>Batem: ela lê os mesmos dados dos cartões. Se o painel foi atualizado, a próxima resposta já usa os números novos.</p></div></details>
+        <div class="closing"><img src="assets/trinity-logo-192.png" alt="" width="64" height="64" loading="lazy"><div><h3>Pronto para perguntar?</h3><p>Abra o Nightwatch e comece por “Resuma o dia”.</p></div><a class="button" href="#como-usar">Voltar ao passo a passo</a></div>
+      </section>
+      </div>
+      <footer class="page-footer"><span>Trinity · Manual de uso</span><span>Telas da versão de demonstração, com dados fictícios</span><a class="back-to-top" href="#inicio">Voltar ao início</a></footer>
+    </main>
+  </div>
+</body>
+</html>

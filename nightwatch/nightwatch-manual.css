@@ -1,0 +1,33 @@
+/* Manual do Nightwatch: usa o manual.css do GVsi e acrescenta só o que é do Nightwatch.
+   Os selos, as etiquetas e a nota de severidade repetem o desenho das telas do painel. */
+
+/* selo de cobertura, no canto de cada cartão */
+.selo {
+  display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 6px;
+  background: #eef2f8; color: var(--text-2); font-size: 12.5px; font-weight: 600; line-height: 1.4; white-space: nowrap;
+}
+.selo.parcial { background: #fdf6e4; color: var(--medium); }
+.selo.falta { background: none; box-shadow: inset 0 0 0 1px var(--border-h); color: var(--muted); }
+
+/* situação de uma fonte, em Fontes em silêncio */
+.pill {
+  display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 6px;
+  background: #eef2f8; color: var(--text-2); font-size: 12.5px; font-weight: 600; line-height: 1.4; white-space: nowrap;
+}
+.pill.critico { background: #fcf0f5; color: var(--critical); }
+.pill.atencao { background: #fdf6e4; color: var(--medium); }
+.pill.ok { background: #ecf7f0; color: var(--ok); }
+
+/* nota de severidade de 0 a 10: 10 é crítica, 8 e 9 são alta */
+.nota {
+  display: inline-block; min-width: 30px; padding: 2px 7px; border-radius: 6px; text-align: center;
+  background: #eef2f8; color: var(--text); font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.nota.c { background: #fcf0f5; color: var(--critical); }
+.nota.a { background: #fdf6e4; color: var(--medium); }
+
+/* o tipo da conta e os nomes de campo vêm em fonte de código, como no painel */
+.campo { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .92em; }
+
+/* a coruja do fechamento não é quadrada */
+.closing img.coruja { width: 60px; height: 64px; object-fit: contain; }

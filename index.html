@@ -56,7 +56,9 @@
     <div class="other-manuals">
       <p>Outros manuais</p>
       <a href="atlas/index.html"><img src="atlas/assets/atlas-logo-96.png" alt="" width="22" height="22"><span>Manual do Atlas<small>Em desenvolvimento</small></span></a>
-      <a href="https://knxbrenno.github.io/DockScan-manual/"><img class="marca-larga" src="assets/dockscan-logo.svg" alt="" width="30" height="22"><span>Manual do DockScan<small>Em desenvolvimento</small></span></a>
+      <a href="https://knxbrenno.github.io/DockScan-manual/"><img src="assets/dockscan-emblema-96.png" alt="" width="22" height="22"><span>Manual do DockScan<small>Em desenvolvimento</small></span></a>
+      <a href="nightwatch/index.html"><img src="nightwatch/assets/nightwatch-simbolo-96.png" alt="" width="22" height="22"><span>Manual do Nightwatch<small>Em desenvolvimento</small></span></a>
+      <a href="trinity/index.html"><img src="trinity/assets/trinity-logo-96.png" alt="" width="22" height="22"><span>Manual da Trinity<small>Em desenvolvimento</small></span></a>
     </div>
     <div class="sidebar-footer">Guia da interface web<br><a href="#como-usar">Ver o fluxo completo</a></div>
   </aside>
@@ -65,8 +67,10 @@
     <div class="topbar">
       <p class="trilha">Documentação <span aria-hidden="true">/</span> Manual de uso</p>
       <div class="topbar-actions">
-        <a class="button small" href="atlas/index.html"><img src="atlas/assets/atlas-logo-96.png" alt="" width="18" height="18"><span><span class="rotulo-longo">Manual do </span>Atlas</span><span class="status-dev">Em desenvolvimento</span></a>
-        <a class="button small" href="https://knxbrenno.github.io/DockScan-manual/"><img class="marca-larga" src="assets/dockscan-logo.svg" alt="" width="32" height="18"><span><span class="rotulo-longo">Manual do </span>DockScan</span><span class="status-dev">Em desenvolvimento</span></a>
+        <a class="button small manual-link" href="atlas/index.html" aria-label="Manual do Atlas"><img src="atlas/assets/atlas-logo-96.png" alt="" width="18" height="18">Atlas</a>
+        <a class="button small manual-link" href="https://knxbrenno.github.io/DockScan-manual/" aria-label="Manual do DockScan"><img src="assets/dockscan-emblema-96.png" alt="" width="18" height="18">DockScan</a>
+        <a class="button small manual-link" href="nightwatch/index.html" aria-label="Manual do Nightwatch"><img src="nightwatch/assets/nightwatch-simbolo-96.png" alt="" width="18" height="18">Nightwatch</a>
+        <a class="button small manual-link" href="trinity/index.html" aria-label="Manual da Trinity"><img src="trinity/assets/trinity-logo-96.png" alt="" width="18" height="18">Trinity</a>
         <button class="button small" id="print-manual" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg><span><span class="rotulo-longo">Salvar em </span>PDF</span></button>
       </div>
     </div>
@@ -158,7 +162,7 @@
         </tbody></table></div>
       </section>
 
-      <section id="outros-manuais" class="chapter" aria-labelledby="titulo-outros-manuais" data-keywords="outros manuais atlas obrigações sgsi sgpi conformidade execução aprovação plano de ação incidente indicadores dockscan docker containers imagens scanner rede kev epss sbom relatórios">
+      <section id="outros-manuais" class="chapter" aria-labelledby="titulo-outros-manuais" data-keywords="outros manuais nightwatch fluxo de log siem fontes atlas obrigações sgsi sgpi conformidade execução aprovação plano de ação incidente indicadores dockscan docker containers imagens scanner rede kev epss sbom relatórios">
         <header class="chapter-header"><div><h2 id="titulo-outros-manuais">Outros manuais</h2><p>As outras ferramentas da equipe têm o seu próprio manual, no mesmo formato deste.</p></div></header>
         <div class="tool-list">
           <article class="tool-card">
@@ -168,10 +172,22 @@
             <a class="button" href="atlas/index.html">Abrir o manual do Atlas</a>
           </article>
           <article class="tool-card">
-            <header><img class="marca-larga" src="assets/dockscan-logo.svg" alt="" width="64" height="40"><h3>DockScan</h3><span class="status-dev">Em desenvolvimento</span></header>
+            <header><img src="assets/dockscan-emblema-192.png" alt="" width="40" height="40"><h3>DockScan</h3><span class="status-dev">Em desenvolvimento</span></header>
             <p>Encontra vulnerabilidades e configurações arriscadas no que roda containers: máquinas Linux por SSH, sem agente, imagens, Dockerfiles, dependências e redes. Cada vulnerabilidade é priorizada pelo catálogo KEV e pelo EPSS.</p>
             <p>Os achados se consultam, se comparam entre scans e saem em relatório. As telas e os nomes ainda podem mudar entre versões.</p>
             <a class="button" href="https://knxbrenno.github.io/DockScan-manual/">Abrir o manual do DockScan</a>
+          </article>
+          <article class="tool-card">
+            <header><img src="nightwatch/assets/nightwatch-simbolo-192.png" alt="" width="40" height="40"><h3>Nightwatch</h3><span class="status-dev">Em desenvolvimento</span></header>
+            <p>Lê o fluxo de log que chega ao SIEM: o volume por hora, o que os firewalls barraram, os logons, as contas e a saúde de cada fonte. Cada cartão diz se o dado está completo ou se é parcial.</p>
+            <p>O Nightwatch ainda está em desenvolvimento: as telas e as funções podem mudar até a versão final.</p>
+            <a class="button" href="nightwatch/index.html">Abrir o manual do Nightwatch</a>
+          </article>
+          <article class="tool-card">
+            <header><img src="trinity/assets/trinity-logo-192.png" alt="" width="40" height="40"><h3>Trinity</h3><span class="status-dev">Em desenvolvimento</span></header>
+            <p>A assistente do Nightwatch. Você pergunta em português sobre o fluxo de log, e ela responde com os mesmos dados dos cartões, sem inventar o que o fluxo não tem.</p>
+            <p>A Trinity ainda está em desenvolvimento: o manual dela é curto e vai crescer junto com ela.</p>
+            <a class="button" href="trinity/index.html">Abrir o manual da Trinity</a>
           </article>
         </div>
       </section>

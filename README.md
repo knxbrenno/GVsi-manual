@@ -23,8 +23,12 @@ O manual mostra cada tela com vídeo e print, do número no Dashboard até a cor
 
 - **Atlas**, as obrigações do SGSI e do SGPI com prazo. O manual fica em `atlas/` e abre pelo manual do GVsi.
 - **DockScan**, o scanner de containers, máquinas Linux e redes. O manual fica no repositório `DockScan-manual`.
+- **Nightwatch**, a leitura do fluxo de log do SIEM: volume, rede, identidade, pessoas e saúde da ingestão.
+  O manual fica em `nightwatch/`.
+- **Trinity**, a assistente do Nightwatch, que responde perguntas sobre os painéis. O manual fica em `trinity/`
+  e é curto de propósito, porque ela ainda está em desenvolvimento.
 
-As duas ferramentas estão em desenvolvimento: telas e nomes podem mudar entre versões.
+As quatro ferramentas estão em desenvolvimento: telas e nomes podem mudar entre versões.
 
 ## Sobre este repositório
 
@@ -36,13 +40,16 @@ As duas ferramentas estão em desenvolvimento: telas e nomes podem mudar entre v
 
 ```text
 index.html       o manual do GVsi
-manual.css       estilos e impressão, usados também pelo Atlas
+manual.css       estilos e impressão, usados por todos os manuais
 manual.js        abas, busca, índice e menu
 atlas/           o manual do Atlas
+nightwatch/      o manual do Nightwatch
+trinity/         o manual da Trinity
 assets/          marca, prints e vídeos das telas
 ```
 
 ## Créditos
 
 - As fontes Sora e JetBrains Mono vêm do Google Fonts e seguem a SIL Open Font License.
-- Os prints e os vídeos em `assets/` vêm de uma demonstração do GVsi, com dados fictícios.
+- Os prints e os vídeos vêm de demonstrações das ferramentas, com dados fictícios: nomes de pessoas, contas,
+  servidores, fontes e endereços IP são inventados.
