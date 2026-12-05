@@ -106,7 +106,7 @@
         </div>
       </section>
 
-      <section id="conceitos" class="chapter" aria-labelledby="titulo-conceitos" data-keywords="fluxo de log fonte logsourcetype severidade sev evento src dst eventname cobertura fora de alcance janela siem conceito">
+      <section id="conceitos" class="chapter" aria-labelledby="titulo-conceitos" data-keywords="fluxo de log fonte tipo de fonte severidade sev evento origem destino nome do evento cobertura fora de alcance janela siem conceito">
         <header class="chapter-header"><div><h2 id="titulo-conceitos">Fluxo, fonte e severidade</h2><p>Algumas palavras aparecem em quase todos os cartões. Vale conhecê-las antes de ler os números.</p></div></header>
         <ul class="support-list">
           <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><div><h4>Fluxo de log</h4><p>Tudo o que as fontes enviaram ao SIEM no período escolhido. O Nightwatch resume esse fluxo em números e gráficos.</p><p class="support-read">O período se escolhe nos <a href="#filtros">filtros</a>.</p></div></li>
@@ -173,7 +173,7 @@
         <div class="callout"><span class="callout-tag">Imagens do manual</span><div><p>As telas vêm da versão de demonstração do Nightwatch. Os números, as contas e os endereços são fictícios.</p></div></div>
       </section>
 
-      <section id="filtros" class="chapter" aria-labelledby="titulo-filtros" data-keywords="filtros período última hora 24 horas 7 dias 30 dias fonte severidade mínima busca src dst eventname atualizar tabela gráfico tema escuro claro">
+      <section id="filtros" class="chapter" aria-labelledby="titulo-filtros" data-keywords="filtros período última hora 24 horas 7 dias 30 dias fonte severidade mínima busca origem destino nome do evento atualizar tabela gráfico tema escuro claro">
         <header class="chapter-header"><div><h2 id="titulo-filtros">Filtros, tabela e tema</h2><p>Os filtros ficam acima dos cartões e valem para todas as abas. Cada mudança busca os dados de novo.</p></div></header>
         <ol class="steps">
           <li><div><h3>Período</h3><p>Última hora, últimas 24 horas, últimos 7 dias ou últimos 30 dias.</p></div></li>
@@ -220,7 +220,7 @@
         <details class="disclosure"><summary>Uma fonte de pessoas com razão perto de 1,0x é problema?</summary><div><p>Merece um olhar. Fontes que acompanham o expediente, como os logons do Windows, caem à noite. Se uma delas fica igual de dia e de madrugada, há atividade fora de hora.</p></div></details>
       </section>
 
-      <section id="rede" class="chapter" aria-labelledby="titulo-rede" data-keywords="rede perímetro firewall borda interno permitidos negados taxa de negação portas dstport país origem srciploc endereços distintos bloqueados aplicações serviços varredura">
+      <section id="rede" class="chapter" aria-labelledby="titulo-rede" data-keywords="rede perímetro firewall borda interno permitidos negados taxa de negação portas porta de destino país origem endereços distintos bloqueados aplicações serviços varredura">
         <header class="chapter-header"><div><h2 id="titulo-rede">Rede e perímetro</h2><p>O que os firewalls deixaram passar e o que barraram: para quais portas, de onde e em quais aplicações.</p></div></header>
         <ol class="steps">
           <li><div><h3>Permitidos contra negados por hora</h3><p>Os totais do dia e a taxa de negação. Os dois gráficos têm escalas próprias, porque os negados são uma fração pequena dos permitidos.</p></div></li>
@@ -243,7 +243,7 @@
         <details class="disclosure"><summary>Os negados continuam altos de madrugada. É ataque?</summary><div><p>Na maior parte, é varredura automatizada da internet batendo no perímetro, que não dorme. O que importa menos é o volume, e mais se alguma dessas portas já respondeu de dentro.</p></div></details>
       </section>
 
-      <section id="identidade" class="chapter" aria-labelledby="titulo-identidade" data-keywords="identidade autenticação logon login falha senha força bruta sudo comandos linux usrname hosts windows controlador de domínio auditoria">
+      <section id="identidade" class="chapter" aria-labelledby="titulo-identidade" data-keywords="identidade autenticação logon login falha senha força bruta sudo comandos linux usuário hosts windows controlador de domínio auditoria">
         <header class="chapter-header"><div><h2 id="titulo-identidade">Identidade</h2><p>Logons e falhas, os comandos sudo dos servidores Linux e os servidores Windows que mandam log.</p></div></header>
         <ol class="steps">
           <li><div><h3>Eventos de autenticação por tipo</h3><p>Logons, falhas e os outros eventos de autenticação, somando Linux, Windows e a auditoria do próprio SIEM.</p></div></li>
