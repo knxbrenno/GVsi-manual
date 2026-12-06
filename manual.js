@@ -180,3 +180,8 @@ window.addEventListener('afterprint', () => {
   detailsBeforePrint = [];
 });
 printButton.addEventListener('click', () => window.print());
+
+// Quem pede menos movimento no sistema recebe parados os vídeos que tocam sozinhos, com o botão de play.
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('video[autoplay]').forEach(video => { video.removeAttribute('autoplay'); video.pause(); });
+}
