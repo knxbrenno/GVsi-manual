@@ -35,6 +35,7 @@
       <a href="#papeis">Papéis e avisos</a>
       <a href="#outros-manuais">Outros manuais</a>
       <a href="#como-usar">Como usar</a>
+      <a href="#entrada">Acesse o GVsi</a>
       <a href="#dashboard">Leia o Dashboard</a>
       <a href="#gestao">Entre na Gestão</a>
       <a href="#on-prem">Trate o on-prem</a>
@@ -104,7 +105,7 @@
           <a href="#agendados"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><span>Acompanhar prazos<small>SLA das Critical e High</small></span></a>
           <a href="#solicitacoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg><span>Decidir pedidos<small>Aumento de SLA, impedimento e aceite de risco</small></span></a>
         </div>
-        <div class="overview-note"><h2>Seu ponto de partida é o Dashboard</h2><p>Ao abrir o GVsi, você chega ao Dashboard, com os números de toda a plataforma. No topo ficam as duas áreas, Dashboard e Gestão, o campo de busca e o seu nome. O trabalho do dia a dia acontece na Gestão: lá cada vulnerabilidade ganha um responsável, um status e um prazo.</p></div>
+        <div class="overview-note"><h2>Seu ponto de partida é o Dashboard</h2><p>Depois de <a href="#entrada">entrar</a>, você chega ao Dashboard, com os números de toda a plataforma. No topo ficam as duas áreas, Dashboard e Gestão, o campo de busca e o seu nome. O trabalho do dia a dia acontece na Gestão: lá cada vulnerabilidade ganha um responsável, um status e um prazo.</p></div>
         <div class="two-columns notes">
           <div>
             <h3>Onde cada vulnerabilidade é tratada</h3>
@@ -225,6 +226,21 @@
           <details class="function-item"><summary><span>Busca<small>CVE, asset, IP ou plugin</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><p>Um CVE traz a descrição, o CVSS, o EPSS, o KEV e os ativos afetados. Um nome de asset, IP ou plugin é procurado no on-prem e na cloud.</p><p class="function-instruction"><a href="#busca">Ver o capítulo</a>.</p></div></details>
         </div>
         <div class="callout"><span class="callout-tag">Imagens do manual</span><div><p>As telas vêm da versão de demonstração do GVsi. Os servidores, as pessoas e as contas são fictícios. Os números são fixos, então as telas abertas na demonstração batem com as imagens.</p></div></div>
+      </section>
+
+      <section id="entrada" class="chapter" aria-labelledby="titulo-entrada" data-keywords="entrar login acesso senha usuário código app autenticador passkey segundo fator recuperação microsoft samurai cochilo peixe reverência tela de entrada">
+        <header class="chapter-header"><div><h2 id="titulo-entrada">Acesse o GVsi</h2><p>A entrada tem duas etapas: o usuário e a senha, depois o código do app autenticador ou a passkey. O samurai da tela acompanha cada tentativa.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Digite o usuário e a senha</h3><p>Clique em “Entrar”. Com a senha errada, a tela avisa “Usuário ou senha incorretos.” e você tenta de novo. Se a sua empresa ligou o login da Microsoft, aparece também “Entrar com a Microsoft”.</p></div></li>
+          <li><div><h3>Confirme com o app autenticador</h3><p>Digite o código de 6 dígitos do GVsi que aparece no app autenticador e clique em “Confirmar”. Quem cadastrou uma passkey pode usar “Usar a passkey”. Perdeu o celular? Digite um dos códigos de recuperação no lugar do código do app.</p></div></li>
+          <li><div><h3>Veja a reação do samurai</h3><p>Se ninguém mexe em nada por 20 segundos, ele cochila; o peixe puxa a linha e ele acorda no susto. Mexer o mouse ou digitar também acorda. Com a senha errada, o peixe escapa. Com a senha certa, ele fisga o peixe e faz uma reverência.</p></div></li>
+        </ol>
+        <figure class="shot" id="video-entrada">
+          <div class="shot-header"><span>Vídeo / tela de entrada</span><span class="duracao">0:51</span></div>
+          <video controls preload="none" playsinline poster="assets/videos/v19-entrada.webp" width="1440" height="900"><source src="assets/videos/v19-entrada.mp4" type="video/mp4"></video>
+          <figcaption>O samurai nos três modos: o cochilo, a senha errada e a senha certa.</figcaption>
+        </figure>
+        <div class="callout"><span class="callout-tag">Sem animação</span><div><p>Com “reduzir movimento” ligado no computador ou no celular, o samurai fica parado. A entrada funciona do mesmo jeito.</p></div></div>
       </section>
 
       <section id="dashboard" class="chapter" aria-labelledby="titulo-dashboard" data-keywords="dashboard painel números topo critical high medium low donut linha 30 dias top 10 assets contas cloud indicadores remediação mensal anual backlog taxa">

@@ -7,6 +7,7 @@ O manual mostra cada tela com vídeo e print, do número no Dashboard até a cor
 
 | Capítulo | Para quê |
 |---|---|
+| Acesse o GVsi | Entrar com a senha e o código do app, e conhecer o samurai da tela de entrada |
 | Leia o Dashboard | Entender os números por severidade, os gráficos e os indicadores do mês |
 | Entre na Gestão | Achar o módulo certo e usar a busca do topo |
 | Trate o on-prem | Filtrar, assumir, definir status, prazo e tags, e alterar em lote |
