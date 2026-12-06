@@ -25,8 +25,8 @@
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="#inicio" aria-label="GVsi, início do manual"><img src="assets/gvsi-mascote.png" alt="" width="48" height="48"><span>Manual do GVsi<small>Gestão de vulnerabilidades</small></span></a>
     <div class="search" id="search-control" hidden>
-      <label for="busca">Buscar nesta aba</label>
-      <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="busca" type="search" name="busca" placeholder="Ex.: prazo, risco, janela…" autocomplete="off"></div>
+      <label for="busca-manual">Buscar nesta aba</label>
+      <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="busca-manual" type="search" name="busca" placeholder="Ex.: prazo, risco, janela…" autocomplete="off"></div>
       <p id="busca-status" class="sr-only" role="status"></p>
     </div>
     <nav aria-label="Capítulos do manual" id="chapters">
@@ -60,6 +60,7 @@
       <a href="https://knxbrenno.github.io/DockScan-manual/"><img src="assets/dockscan-emblema-96.png" alt="" width="22" height="22"><span>Manual do DockScan<small>Em desenvolvimento</small></span></a>
       <a href="nightwatch/index.html"><img src="nightwatch/assets/nightwatch-simbolo-96.png" alt="" width="22" height="22"><span>Manual do Nightwatch<small>Em desenvolvimento</small></span></a>
       <a href="trinity/index.html"><img src="trinity/assets/trinity-logo-96.png" alt="" width="22" height="22"><span>Manual da Trinity<small>Em desenvolvimento</small></span></a>
+      <a href="painel-permissoes/index.html"><img src="painel-permissoes/assets/painel-logo-96.png" alt="" width="22" height="22"><span>Manual do Painel de Permissões<small>Em desenvolvimento</small></span></a>
     </div>
     <div class="sidebar-footer">Guia da interface web<br><a href="#como-usar">Ver o fluxo completo</a></div>
   </aside>
@@ -72,6 +73,7 @@
         <a class="button small manual-link" href="https://knxbrenno.github.io/DockScan-manual/" aria-label="Manual do DockScan"><img src="assets/dockscan-emblema-96.png" alt="" width="18" height="18">DockScan</a>
         <a class="button small manual-link" href="nightwatch/index.html" aria-label="Manual do Nightwatch"><img src="nightwatch/assets/nightwatch-simbolo-96.png" alt="" width="18" height="18">Nightwatch</a>
         <a class="button small manual-link" href="trinity/index.html" aria-label="Manual da Trinity"><img src="trinity/assets/trinity-logo-96.png" alt="" width="18" height="18">Trinity</a>
+        <a class="button small manual-link" href="painel-permissoes/index.html" aria-label="Manual do Painel de Permissões"><img src="painel-permissoes/assets/painel-logo-96.png" alt="" width="18" height="18">Painel de Permissões</a>
         <button class="button small" id="print-manual" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg><span><span class="rotulo-longo">Salvar em </span>PDF</span></button>
       </div>
     </div>
@@ -125,7 +127,7 @@
           <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><div><h4>Scanner de infraestrutura</h4><p>Varre os servidores da infraestrutura.</p><p class="support-read">Alimenta o on-prem: Gestão, Agendados, Corrigidas e a Atualização mensal.</p></div></li>
           <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 1 1 1.1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/></svg></span><div><h4>Scanner de nuvem</h4><p>Lê as contas de nuvem da empresa.</p><p class="support-read">Alimenta a Gestão Cloud (achados de configuração) e Máquinas e imagens (CVEs das EC2 e das imagens de container).</p></div></li>
           <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.8 3.8 5.8 3.8 9s-1.3 6.2-3.8 9c-2.5-2.8-3.8-5.8-3.8-9S9.5 5.8 12 3Z"/></svg></span><div><h4>Scanner de aplicações web</h4><p>Varre as aplicações web.</p><p class="support-read">Alimenta a Gestão URL, com a URL, o método e o parâmetro de cada achado.</p></div></li>
-          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></svg></span><div><h4>CISA KEV</h4><p>O catálogo da agência de cibersegurança dos EUA com as vulnerabilidades em exploração ativa confirmada.</p><p class="support-read">Vira o selo <span class="sev kev">KEV</span> e o filtro “Mostrar só KEV”. Essas vêm primeiro.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></svg></span><div><h4>CISA KEV</h4><p>O catálogo da agência de cibersegurança dos EUA com as vulnerabilidades em exploração ativa confirmada.</p><p class="support-read">Aparece como <span class="sev kev">KEV</span>, escrito logo depois da severidade, e vira o filtro “Mostrar só KEV”. Essas vêm primeiro.</p></div></li>
           <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 15l3-4 3 2 4-6"/></svg></span><div><h4>EPSS</h4><p>A estimativa da FIRST para a chance de exploração nos próximos 30 dias.</p><p class="support-read">Aparece no detalhe de cada CVE. Quanto maior, mais urgente.</p></div></li>
           <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h6"/></svg></span><div><h4>NVD</h4><p>A base pública de vulnerabilidades do NIST.</p><p class="support-read">Traz a descrição, o vetor CVSS, o CWE e as referências na Central de Busca.</p></div></li>
         </ul>
@@ -133,7 +135,7 @@
         <div class="callout"><span class="callout-tag">Trocar ou somar scanners</span><div><p>Como o GVsi só lê o banco, ligar outra ferramenta de varredura não muda nada nas telas: basta que ela grave os achados no banco. Prazos, avisos, responsáveis e o ranking passam a valer para ela do mesmo jeito.</p></div></div>
       </section>
 
-      <section id="papeis" class="chapter" aria-labelledby="titulo-papeis" data-keywords="papel papéis permissão permissões infra infra lead segurança aprovar atribuir assumir email e-mail aviso notificação severidade número">
+      <section id="papeis" class="chapter" aria-labelledby="titulo-papeis" data-keywords="papel papéis permissão permissões infra infra lead segurança administração leitura configurações novo papel motivo histórico prazos de sla minha conta segundo fator sessões senha aprovar atribuir assumir email e-mail aviso notificação severidade número">
         <header class="chapter-header"><div><h2 id="titulo-papeis">Papéis e avisos</h2><p>O que cada pessoa pode fazer depende do papel dela. Os botões que você não pode usar não aparecem na sua tela.</p></div></header>
         <div class="table-scroll"><table><caption class="sr-only">Quem pode fazer cada ação</caption><thead><tr><th scope="col">Ação</th><th scope="col">Quem pode</th></tr></thead><tbody>
           <tr><td>Assumir um item para si</td><td>Infra, Infra Lead e Segurança.</td></tr>
@@ -142,6 +144,8 @@
           <tr><td>Pedir aceite de risco</td><td>Infra Lead e Segurança.</td></tr>
           <tr><td>Aprovar ou negar um pedido</td><td>Segurança. Quem fez o pedido nunca decide o próprio pedido.</td></tr>
         </tbody></table></div>
+        <div class="callout"><span class="callout-tag">Configurações</span><div><p>A tabela mostra o padrão. A Administração tem todas as permissões e não muda. Ela edita os outros papéis em Configurações › Papéis e permissões, no menu do seu nome, no alto à direita, e pode criar papéis novos. Toda mudança pede um motivo e a senha, vale na hora e fica no Histórico. Nas Configurações ficam também os prazos de SLA, em horas, e os e-mails.</p></div></div>
+        <div class="callout"><span class="callout-tag">Sua conta</span><div><p>No mesmo menu, “Minha conta” mostra o seu papel e o que ele permite. Em Sua conta ficam também o Segundo fator (app autenticador, passkeys e códigos de recuperação), as Sessões, com os navegadores em que o GVsi está aberto, e a Senha. A sessão termina após 30 minutos sem uso ou 8 horas depois de entrar. Nome, e-mail e papel só a Administração muda.</p></div></div>
         <h3 class="subheading">Os e-mails que o GVsi envia</h3>
         <div class="table-scroll"><table><caption class="sr-only">Avisos por e-mail</caption><thead><tr><th scope="col">Quando</th><th scope="col">Quem recebe</th></tr></thead><tbody>
           <tr><td>Alguém faz um pedido</td><td>A Segurança, que decide os pedidos.</td></tr>
@@ -163,7 +167,7 @@
         </tbody></table></div>
       </section>
 
-      <section id="outros-manuais" class="chapter" aria-labelledby="titulo-outros-manuais" data-keywords="outros manuais nightwatch fluxo de log siem fontes atlas obrigações sgsi sgpi conformidade execução aprovação plano de ação incidente indicadores dockscan docker containers imagens scanner rede kev epss sbom relatórios">
+      <section id="outros-manuais" class="chapter" aria-labelledby="titulo-outros-manuais" data-keywords="outros manuais painel de permissões central de acessos revisão de acessos revogados nightwatch fluxo de log siem fontes atlas obrigações sgsi sgpi conformidade execução aprovação plano de ação incidente indicadores dockscan docker containers imagens scanner rede kev epss sbom relatórios">
         <header class="chapter-header"><div><h2 id="titulo-outros-manuais">Outros manuais</h2><p>As outras ferramentas da equipe têm o seu próprio manual, no mesmo formato deste.</p></div></header>
         <div class="tool-list">
           <article class="tool-card">
@@ -189,6 +193,12 @@
             <p>A assistente do Nightwatch. Você pergunta em português sobre o fluxo de log, e ela responde com os mesmos dados dos cartões, sem inventar o que o fluxo não tem.</p>
             <p>A Trinity ainda está em desenvolvimento: o manual dela é curto e vai crescer junto com ela.</p>
             <a class="button" href="trinity/index.html">Abrir o manual da Trinity</a>
+          </article>
+          <article class="tool-card">
+            <header><img src="painel-permissoes/assets/painel-logo-192.png" alt="" width="40" height="40"><h3>Painel de Permissões</h3><span class="status-dev">Em desenvolvimento</span></header>
+            <p>A revisão de acessos de cada sistema e dos servidores: quem tem acesso, com qual perfil e em que situação, os acessos revogados e o mapa que liga cada pessoa aos recursos.</p>
+            <p>O Painel de Permissões ainda está em desenvolvimento: as telas e as funções podem mudar até a versão final.</p>
+            <a class="button" href="painel-permissoes/index.html">Abrir o manual do Painel de Permissões</a>
           </article>
         </div>
       </section>
@@ -247,10 +257,10 @@
         <header class="chapter-header"><div><h2 id="titulo-dashboard">Leia o Dashboard</h2><p>O Dashboard só mostra números; o tratamento acontece na Gestão. Leia de cima para baixo: o total de agora, a tendência dos últimos 30 dias e o resultado do mês e do ano.</p></div></header>
         <ol class="steps">
           <li><div><h3>Os quatro números do topo</h3><p>Critical, High, Medium e Low somam on-prem e cloud. Passe o mouse sobre um número para ver quanto é do on-premise e quanto é da cloud. Entram as vulnerabilidades vistas pela varredura nos últimos 90 dias e os achados da cloud ainda abertos; risco aceito não conta.</p></div></li>
-          <li><div><h3>A correção nos últimos 30 dias</h3><p>O donut divide por severidade o que foi corrigido no período; passe o mouse numa fatia para ver a quantidade. A linha compara, dia a dia, “Abertas” e “Corrigidas”, e o ponto sob o mouse mostra os dois números do dia.</p></div></li>
+          <li><div><h3>A correção nos últimos 30 dias</h3><p>O donut divide por severidade o que foi corrigido no período; passe o mouse numa fatia para ver a quantidade. No gráfico de linha, “Abertas” mostra quantas estavam abertas no fim de cada dia, e “Corrigidas no período” soma as correções desde o começo dos 30 dias. O ponto sob o mouse mostra os dois números e quantas foram corrigidas naquele dia.</p></div></li>
           <li><div><h3>Os 10 ativos mais expostos</h3><p>Cada barra é um servidor, dividida em Critical, High e Medium; Low não entra nesse gráfico. Nomes longos aparecem cortados. Passe o mouse na barra para ver as contagens e as tags do servidor. Uma barra com muito Critical pede atenção antes de uma barra alta só de Medium.</p></div></li>
           <li><div><h3>A seção Cloud</h3><p>Os mesmos gráficos para a nuvem: achados corrigidos, abertas contra corrigidas e as 10 contas mais expostas. Esses números nunca se misturam com os do on-prem. Um gráfico sem dados no período mostra “Sem dados”.</p></div></li>
-          <li><div><h3>Os indicadores de remediação</h3><p>Use as setas para trocar o mês. O bloco mensal tem cinco números: Achadas no mês, Corrigido no mês, Cloud achados, Cloud corrigidos e Backlog corrigido. A revisão anual é sempre do ano corrente e mostra, para cada severidade, quantas foram corrigidas e o percentual sobre o que foi descoberto no ano.</p></div></li>
+          <li><div><h3>Os indicadores de remediação</h3><p>Use as setas para trocar o mês. O bloco mensal tem cinco números: Achadas no mês, Corrigido no mês, Cloud achados no mês, Cloud corrigidos e Backlog corrigido. A revisão anual é sempre do ano corrente e mostra, para cada severidade, quantas foram corrigidas e o percentual sobre o que foi descoberto no ano.</p></div></li>
         </ol>
         <figure class="shot" id="video-dashboard">
           <div class="shot-header"><span>Vídeo / Dashboard</span><span class="duracao">1:04</span></div>
@@ -275,7 +285,7 @@
         <div class="table-scroll"><table><caption class="sr-only">Os números do bloco mensal</caption><thead><tr><th scope="col">Número</th><th scope="col">O que conta</th></tr></thead><tbody>
           <tr><td>Achadas no mês</td><td>Vulnerabilidades on-prem descobertas pela primeira vez no mês escolhido.</td></tr>
           <tr><td>Corrigido no mês</td><td>Vulnerabilidades on-prem que a varredura deu como corrigidas no mês.</td></tr>
-          <tr><td>Cloud achados</td><td>Achados da cloud abertos pela primeira vez no mês.</td></tr>
+          <tr><td>Cloud achados no mês</td><td>Achados da cloud abertos pela primeira vez no mês.</td></tr>
           <tr><td>Cloud corrigidos</td><td>Achados da cloud corrigidos no mês.</td></tr>
           <tr><td>Backlog corrigido</td><td>O que tinha sido descoberto antes do mês e foi corrigido dentro dele.</td></tr>
         </tbody></table></div>
@@ -288,7 +298,7 @@
         <ol class="steps">
           <li><div><h3>Clique em “Gestão” no menu do topo</h3><p>Você chega à Visão geral. A barra branca abaixo do menu fica fixa em todas as telas da Gestão, com a tela atual marcada em azul.</p></div></li>
           <li><div><h3>Comece por “Precisa de atenção”</h3><p>Três atalhos com a contagem de agora, como “35 vulnerabilidades sem tratamento”, “22 pedidos aguardando decisão” e “6 vencem em 7 dias no on-prem”. Cada atalho leva à tela onde aquilo é tratado. Critical e High do on-prem não passam pela triagem: vão direto para Agendados.</p></div></li>
-          <li><div><h3>Escolha o módulo</h3><p>Triagem (On-prem, Cloud e URLs), Acompanhamento (Agendados, Corrigidas e Atualização mensal) e Decisões e consulta (Solicitações, Riscos aceitos e Busca). Cada módulo mostra o número que mais importa nele, como os itens sem tratamento, os prazos vencidos ou os pedidos esperando decisão.</p></div></li>
+          <li><div><h3>Escolha o módulo</h3><p>Triagem (On-prem, Cloud, URLs e Ativos), Acompanhamento (Agendados, Corrigidas e Atualização mensal) e Decisões e consulta (Solicitações, Riscos aceitos e Busca). Cada módulo mostra o número que mais importa nele, como os itens abertos, o que vence em 7 dias ou os pedidos esperando decisão.</p></div></li>
         </ol>
         <figure class="shot" id="video-gestao">
           <div class="shot-header"><span>Vídeo / visão geral da Gestão</span><span class="duracao">0:40</span></div>
@@ -309,17 +319,17 @@
           <li><div><h3>Leia os números do topo</h3><p>Total, Em andamento, Impedimentos, Aguardando e Pendentes. O Total não conta o que teve risco aceito, mas a lista mostra esses itens também, por isso a contagem dela pode ser maior. “Aceite de risco” leva à lista de riscos aceitos e “Central de Busca” abre a busca.</p></div></li>
           <li><div><h3>Filtre a fila</h3><p>Busque por CVE, ativo, IP, plugin, produto, responsável ou tag do GVsi do ativo. Filtre por severidade, situação, responsável (com “Só os meus”) e tag do ativo (com “Ativo sem tag do GVsi”). Os atalhos acima da lista, Sem responsável, Prazo vencido, Reabertas e Só KEV, se somam: a lista mostra o que atende a todos os ligados. Clique de novo para tirar.</p></div></li>
           <li><div><h3>Escolha como ver</h3><p>Em “Lista”, cada linha é uma vulnerabilidade num servidor, na ordem de prioridade: primeiro as do KEV, depois a severidade, o VPR e o prazo mais próximo; itens sem VPR ou sem prazo vão para o fim. Em “Por vulnerabilidade”, a mesma falha de todos os servidores fica numa linha só; clique nela para ver os servidores. A tela lembra a sua escolha.</p></div></li>
-          <li><div><h3>Abra a vulnerabilidade</h3><p>Clique na linha, fora da caixa de seleção. O detalhe mostra o ativo, o IP, a severidade, o VPR, o CVSS, o EPSS, se está no CISA KEV, se está aberta ou reaberta e quando foi vista pela primeira e pela última vez. Com mais de 3 CVEs, “+N mais” mostra o resto.</p></div></li>
-          <li><div><h3>Defina situação, responsável, prazo e tags</h3><p>Ao escolher Em andamento com o prazo vazio, o campo recebe o SLA da severidade: 7 dias para Medium e 30 para Low. Dá para mudar a data. Marque ao menos uma tag, como patch pendente, requer janela, alta complexidade ou aguarda fornecedor, ou crie uma nova com até 40 caracteres. Para salvar, responsável, prazo e uma tag são obrigatórios.</p></div></li>
-          <li><div><h3>Deixe um comentário</h3><p>O histórico de comentários fica no detalhe, com o nome de quem escreveu e a hora. O nome vem do seu login. Escreva pelo menos 3 caracteres e aperte Enter ou a seta.</p></div></li>
+          <li><div><h3>Abra a vulnerabilidade</h3><p>Clique na linha, fora da caixa de seleção, ou use “Abrir detalhes” no botão “Ações”, no fim da linha. O detalhe tem duas colunas. À esquerda: o servidor, com IP, sistema, porta e tags, e em quantos outros servidores a mesma falha está aberta, com o link “Ver por vulnerabilidade”; o VPR, o CVSS, o EPSS e se está no CISA KEV; quando foi vista pela primeira vez, a última varredura e se foi reaberta; “O que é” e “Como corrigir”, com “Ver tudo” nos textos longos; e a Atividade. À direita, o tratamento. Com mais de 3 CVEs, “+N mais” mostra o resto. As setas do topo, ou as teclas ← e →, passam para a anterior ou a próxima da lista sem fechar.</p></div></li>
+          <li><div><h3>Defina situação, responsável, prazo e tags</h3><p>Ao escolher Em andamento com o prazo vazio, o campo recebe o SLA da severidade: no padrão, 7 dias para Medium e 30 para Low. Dá para mudar a data, e embaixo do campo aparece quanto falta e qual é o SLA. Marque ao menos uma tag, como patch pendente, requer janela, alta complexidade ou aguarda fornecedor, ou crie uma nova com até 40 caracteres. Para salvar, responsável, prazo e uma tag são obrigatórios.</p></div></li>
+          <li><div><h3>Deixe um comentário</h3><p>A Atividade, na coluna da esquerda, junta os comentários e as mudanças: quem mudou a situação, o responsável, o prazo ou as tags, os pedidos e quando. O nome vem do seu login. Escreva pelo menos 3 caracteres e aperte Enter ou “Comentar”. Se algo mudou e não foi salvo, o rodapé avisa, e o GVsi pergunta antes de descartar.</p></div></li>
         </ol>
         <figure class="shot" id="video-onprem-filtrar">
-          <div class="shot-header"><span>Vídeo / filtrar e encontrar</span><span class="duracao">0:55</span></div>
+          <div class="shot-header"><span>Vídeo / filtrar e encontrar</span><span class="duracao">0:56</span></div>
           <video controls preload="none" playsinline poster="assets/videos/v03-onprem-filtrar.webp" width="1440" height="900"><source src="assets/videos/v03-onprem-filtrar.mp4" type="video/mp4"></video>
           <figcaption>Busca, filtros, atalhos com contagem e o modo Por vulnerabilidade, que junta a mesma falha de vários servidores.</figcaption>
         </figure>
         <figure class="shot" id="video-onprem-tratar">
-          <div class="shot-header"><span>Vídeo / tratar uma vulnerabilidade</span><span class="duracao">0:47</span></div>
+          <div class="shot-header"><span>Vídeo / tratar uma vulnerabilidade</span><span class="duracao">0:54</span></div>
           <video controls preload="none" playsinline poster="assets/videos/v04-onprem-tratar.webp" width="1440" height="900"><source src="assets/videos/v04-onprem-tratar.mp4" type="video/mp4"></video>
           <figcaption>Abrir o detalhe, passar para Em andamento, escolher responsável e tag, comentar e salvar.</figcaption>
         </figure>
@@ -335,8 +345,8 @@
         </figure>
         <figure class="shot" id="print-gestao-detalhe">
           <div class="shot-header"><span>Gestão on-prem / detalhe</span></div>
-          <img src="assets/prints/gestao-detalhe.webp" alt="Detalhe de uma vulnerabilidade com os dados da varredura, a situação, o responsável, o prazo sugerido pelo SLA, as tags e os comentários" width="1440" height="900" loading="lazy" decoding="async">
-          <figcaption>Etapas 4 a 6: os dados da vulnerabilidade em cima; o tratamento e os comentários embaixo. O texto sob o prazo diz de onde veio a data.</figcaption>
+          <img src="assets/prints/gestao-detalhe.webp" alt="Detalhe de uma vulnerabilidade em duas colunas: os dados da varredura e a atividade à esquerda; a situação, o responsável, o prazo e as tags à direita" width="1440" height="900" loading="lazy" decoding="async">
+          <figcaption>Etapas 4 a 6: à esquerda, o servidor, o risco, o que é, como corrigir e a atividade; à direita, a situação, o responsável, o prazo e as tags. O texto sob o prazo diz quanto falta e qual é o SLA.</figcaption>
         </figure>
         <div class="table-scroll"><table><caption class="sr-only">Situações de tratamento</caption><thead><tr><th scope="col">Situação</th><th scope="col">Quando usar</th></tr></thead><tbody>
           <tr><td>Pendente</td><td>O estado inicial: ninguém mexeu ainda.</td></tr>
@@ -345,7 +355,7 @@
           <tr><td>Aguardando</td><td>A correção foi agendada. Abre “Agendar para Remediação”: responsável, prazo (o atual ou, se não houver, o do SLA) e um contexto de pelo menos 10 caracteres, que vira comentário. O item vai para Agendados, onde o prazo e as tags podem ser ajustados.</td></tr>
           <tr><td>Risco aceito</td><td>O time decidiu formalmente não corrigir agora. Abre “Solicitar Aceite de Risco”, com responsável, data de reavaliação e justificativa. Vira um pedido para a Segurança. Na lista, a coluna Prazo mostra quando reavaliar.</td></tr>
         </tbody></table></div>
-        <div class="callout"><span class="callout-tag">Um pedido por vez</span><div><p>Enquanto um pedido de impedimento ou de aceite de risco espera a Segurança, a opção aparece como “(pendente)” no detalhe e uma faixa diz quem pediu e quando. Depois da decisão, dá para pedir de novo.</p></div></div>
+        <div class="callout"><span class="callout-tag">Um pedido por vez</span><div><p>No detalhe, Impedimento e Risco aceito mostram “pede aprovação”. Enquanto um pedido de impedimento ou de aceite de risco espera a Segurança, a opção mostra “pedido pendente” e uma faixa diz quem pediu e quando. Depois da decisão, dá para pedir de novo.</p></div></div>
         <h3 class="subheading">Várias de uma vez</h3>
         <p class="prose">Marque as caixas no começo das linhas, ou a caixa de um grupo inteiro em “Por vulnerabilidade”. A caixa do cabeçalho marca só a página atual. A barra de seleção aparece no lugar dos atalhos, com três ações.</p>
         <dl class="regras">
@@ -353,9 +363,10 @@
           <dt>Impedimento ou risco em lote</dt><dd>Escolher Impedimento ou Risco aceito no lote cria um pedido separado para cada item, com a mesma data de reavaliação e justificativa. No fim, a tela diz quantos pedidos foram enviados e quantos já tinham um pedido pendente.</dd>
           <dt>Adicionar à janela</dt><dd>Escolha uma das janelas abertas da <a href="#atualizacao">atualização mensal</a>. As marcadas entram com o prazo na data planejada da janela e mantêm o responsável. As que já estão em outra janela aberta ou têm risco aceito ficam de fora.</dd>
         </dl>
-        <p class="prose">No modo “Por vulnerabilidade”, o grupo aberto tem os atalhos “Atribuir os N”, “Definir prazo para os N” e “Adicionar os N à janela”, que fazem o mesmo só com os servidores daquele grupo.</p>
+        <p class="prose">No modo “Por vulnerabilidade”, o grupo aberto tem os atalhos “Atribuir os N”, “Definir prazo para os N” e “Adicionar os N à janela”, que fazem o mesmo só com os servidores daquele grupo. Os mesmos atalhos ficam no botão “Ações” da linha do grupo.</p>
+        <p class="prose">Para uma vulnerabilidade só, o botão “Ações”, no fim da linha, abre o detalhe, agenda a correção, coloca na janela ou pede impedimento ou aceite de risco.</p>
         <figure class="shot" id="video-onprem-lote">
-          <div class="shot-header"><span>Vídeo / várias de uma vez</span><span class="duracao">0:53</span></div>
+          <div class="shot-header"><span>Vídeo / várias de uma vez</span><span class="duracao">0:58</span></div>
           <video controls preload="none" playsinline poster="assets/videos/v05-onprem-lote.webp" width="1440" height="900"><source src="assets/videos/v05-onprem-lote.mp4" type="video/mp4"></video>
           <figcaption>Marcar linhas, usar Alterar em lote e abrir Adicionar à janela.</figcaption>
         </figure>
@@ -364,9 +375,9 @@
           <img src="assets/prints/gestao-massa.webp" alt="Lista com três linhas marcadas e a barra de seleção com Alterar em lote e Adicionar à janela" width="1440" height="900" loading="lazy" decoding="async">
           <figcaption>Com linhas marcadas, a barra de seleção toma o lugar dos atalhos.</figcaption>
         </figure>
-        <details class="disclosure"><summary>Mais colunas e outra ordem</summary><div><p>O botão “Colunas” mostra ou esconde Ativo, Severidade, VPR, Situação, Responsável, Prazo, First seen, Last seen, Last fixed, Produto e Card; as cinco últimas começam escondidas, e a escolha fica guardada no navegador. Clique no nome de uma coluna para ordenar por ela; Severidade e VPR começam do maior, as outras do menor, e um segundo clique inverte. “Voltar à prioridade”, ao lado da contagem, desfaz. Last fixed e Card não ordenam.</p></div></details>
+        <details class="disclosure"><summary>Mais colunas e outra ordem</summary><div><p>Sistema, Porta, EPSS e Aberta há aparecem quando a tela tem espaço e somem sozinhas em telas menores. Embaixo da severidade ficam o VPR e o CVSS. Na Porta, “local” quer dizer que a verificação foi feita dentro da máquina. O botão “Colunas” liga e desliga as colunas, menos Vulnerabilidade; VPR, First seen, Last seen, Last fixed, Produto e Card começam escondidas, e a escolha fica guardada no navegador. “Voltar a ajustar à tela” devolve o modo automático. Clique no nome de uma coluna para ordenar por ela; Severidade, VPR, EPSS e Aberta há começam do maior, as outras do menor, e um segundo clique inverte. “Voltar à prioridade”, ao lado da contagem, desfaz. Last fixed e Card não ordenam.</p></div></details>
         <details class="disclosure"><summary>O que o número de cada atalho quer dizer?</summary><div><p>Quantos itens a lista teria se você ligasse aquele atalho, já contando a busca, os filtros e os outros atalhos ligados. “Prazo vencido” não conta o que tem risco aceito.</p></div></details>
-        <details class="disclosure"><summary>Linhas por página e “Limpar filtros”</summary><div><p>A lista mostra 20 linhas por página; dá para escolher 40, 100 ou 200 no rodapé. No modo “Por vulnerabilidade”, a página conta grupos. Quando nenhum item atende aos filtros, aparece “Limpar filtros”, que zera a busca, os filtros e os atalhos.</p></div></details>
+        <details class="disclosure"><summary>Linhas por página e “Limpar filtros”</summary><div><p>A lista mostra 20 linhas por página; em “Linhas por página”, no rodapé, dá para escolher 40, 100 ou 200, e os números das páginas levam direto a cada uma. No modo “Por vulnerabilidade”, a página conta grupos. Quando nenhum item atende aos filtros, aparece “Limpar filtros”, que zera a busca, os filtros e os atalhos.</p></div></details>
         <details class="disclosure"><summary>Aberta, reaberta e corrigida: qual a diferença?</summary><div><p>É o estado que vem da varredura. Aberta ainda não foi corrigida. Reaberta foi corrigida antes e voltou a aparecer; o atalho “Reabertas” mostra só essas. Corrigida já saiu da varredura e vai para <a href="#corrigidas">Corrigidas</a>.</p></div></details>
         <details class="disclosure"><summary>O que exatamente o “Exportar CSV” baixa?</summary><div><p>O arquivo gestao_onprem.csv, com tudo o que a lista está mostrando, em todas as páginas e com a busca, os filtros, os atalhos e a ordem aplicados. As colunas são Plugin, CVE, Asset, IPv4, Severidade, VPR, CVSS, Estado, Status, Responsável, Prazo, First Seen, Last Seen, Last Fixed, Product, Tags e Tags do ativo (GVsi). No modo “Por vulnerabilidade”, sai uma linha por servidor.</p></div></details>
       </section>
@@ -374,13 +385,13 @@
       <section id="ativos" class="chapter" aria-labelledby="titulo-ativos" data-keywords="ativos servidores tags tag do gvsi tag do scanner varredura ambiente sistema colocar tirar lote filtro sem tag critical high exportar csv">
         <header class="chapter-header"><div><h2 id="titulo-ativos">Organize os ativos</h2><p>A aba Ativos, ao lado de Vulnerabilidades na Gestão on-prem, lista os servidores que a varredura encontrou, com quantas vulnerabilidades abertas cada um tem em cada severidade. É onde o time coloca as tags do GVsi, como DMZ ou PCI, que depois filtram a fila.</p></div></header>
         <ol class="steps">
-          <li><div><h3>Abra a aba Ativos</h3><p>Na Gestão on-prem, clique em “Ativos”, logo abaixo do título. Os números do topo contam servidores: vistos pela varredura, com vulnerabilidade aberta, com Critical, com High, com e sem tag do GVsi, e quantas tags estão em uso. Risco aceito e o que já foi corrigido não entram nas contagens.</p></div></li>
+          <li><div><h3>Abra a aba Ativos</h3><p>Na Gestão on-prem, clique em “Ativos”, logo abaixo do título, ou use o módulo Ativos na Visão geral da Gestão. Os números do topo contam servidores: vistos pela varredura, com vulnerabilidade aberta, com Critical, com High, com e sem tag do GVsi, e quantas tags estão em uso. Risco aceito e o que já foi corrigido não entram nas contagens.</p></div></li>
           <li><div><h3>Encontre o servidor</h3><p>Busque por nome, IP, sistema ou tag, da varredura ou do GVsi. Filtre pela tag do GVsi, que mostra quantos servidores tem cada uma, ou pelos que ainda não têm nenhuma, e por situação: com vulnerabilidade aberta, com Critical ou High, ou sem nada aberto. Os mais graves aparecem primeiro; clique no título de uma coluna para outra ordem e em “voltar aos mais graves” para desfazer.</p></div></li>
           <li><div><h3>Coloque as tags</h3><p>Clique no servidor. Clique numa tag para marcar ou desmarcar; para criar uma, digite o nome, com até 40 caracteres, e use “+ Adicionar” ou Enter. Ao digitar, o campo sugere as tags que já existem, e uma tag com outra grafia vira a que já existe. Depois, “Salvar tags”. O detalhe mostra quem mexeu por último e quando.</p></div></li>
           <li><div><h3>Use as tags na fila</h3><p>Na lista de vulnerabilidades, a primeira tag do GVsi aparece ao lado do nome do servidor, com “+N” se houver mais; no modo “Por vulnerabilidade”, aparecem até duas. O filtro “Tag do ativo” mostra só os servidores com aquela tag. Quando o servidor tem Medium ou Low abertas, o detalhe traz o link “Ver as N vulnerabilidades Medium e Low deste ativo”, que abre a fila buscando pelo nome dele.</p></div></li>
         </ol>
         <figure class="shot" id="video-ativos">
-          <div class="shot-header"><span>Vídeo / ativos e tags</span><span class="duracao">0:46</span></div>
+          <div class="shot-header"><span>Vídeo / ativos e tags</span><span class="duracao">0:48</span></div>
           <video controls preload="none" playsinline poster="assets/videos/v06-ativos.webp" width="1440" height="900"><source src="assets/videos/v06-ativos.mp4" type="video/mp4"></video>
           <figcaption>Filtrar por tag, abrir um servidor, marcar uma tag do GVsi e ver o link para a fila dele.</figcaption>
         </figure>
@@ -412,15 +423,15 @@
         <header class="chapter-header"><div><h2 id="titulo-cloud">Trate a cloud</h2><p>A Gestão Cloud trata o que o scanner de nuvem encontra. A primeira aba, Configuração, mostra os achados de configuração em grupos: uma regra numa conta por linha, com quantos recursos estão abertos. As outras abas levam a <a href="#maquinas">Máquinas e imagens</a> e ao <a href="#cloud-url-prazos">acompanhamento</a>.</p></div></header>
         <ol class="steps">
           <li><div><h3>Filtre os grupos</h3><p>Por severidade, situação (status, pedido pendente, risco aceito ou falso positivo, aceite vencido, reaberta), tipo de problema, responsável (com “Só os meus”), conta e ambiente (produção, ou desenvolvimento e homologação). Os grupos com risco aceito ou falso positivo só aparecem na opção “Risco aceito ou falso positivo”. A busca procura na regra, no nome e no ID da conta, na categoria, no tipo de problema, no responsável e nas tags.</p></div></li>
-          <li><div><h3>Abra o grupo</h3><p>O detalhe mostra a conta, o ambiente, o provedor, o tipo de problema, a severidade, quantos recursos estão abertos, desde quando e a última mudança vista pelo scanner. Os recursos vêm de 200 em 200, com “Carregar mais recursos”; o filtro procura pelo nome entre os já carregados, e “Baixar planilha dos recursos” traz todos, com tipo, região, severidade e desde quando estão abertos.</p></div></li>
-          <li><div><h3>Trate o grupo inteiro</h3><p>Status (Pendente, Em andamento ou Aguardando), responsável, prazo e tags valem para todos os recursos do grupo. O prazo não se preenche sozinho: embaixo do campo aparece o SLA da severidade, como “SLA de Critical: 1 dia, até 06/12/2026”, com o botão “Usar o prazo do SLA”. Aguardando precisa de prazo. As tags são texto livre, separadas por vírgula.</p></div></li>
-          <li><div><h3>Peça impedimento ou exceção, se for o caso</h3><p>Para uma Critical ou High que não pode ser corrigida agora, “Pedir impedimento”: a data de reavaliação já vem com 30 dias, e a justificativa precisa de pelo menos 10 caracteres. Para não corrigir, “Pedir falso positivo” ou “Pedir aceite de risco”, este com data de reavaliação. Os pedidos vão para a aba Cloud e URL de <a href="#solicitacoes">Solicitações</a>, e a Segurança recebe um e-mail.</p></div></li>
-          <li><div><h3>Salve</h3><p>“Salvar alterações” grava, fecha o detalhe e reordena a lista. Cancelar, o X, a tecla Esc ou um clique fora fecham sem salvar.</p></div></li>
+          <li><div><h3>Abra o grupo</h3><p>Clique na linha. No topo ficam a severidade, a regra, a categoria e o tipo de problema, com há quanto tempo está aberto, a situação e o responsável. O detalhe tem duas colunas. À esquerda: a conta, com o ID, o provedor e o ambiente, e em quais outras contas a mesma regra está aberta; quantos recursos estão abertos, quantos foram reabertos e em quantas regiões; desde quando está aberto e a última mudança vista pelo scanner; o que é a regra; os recursos afetados; e a Atividade. Os recursos vêm de 200 em 200, com “Carregar mais recursos”; o filtro procura pelo nome entre os já carregados, e “Baixar planilha” traz todos, com tipo, região, severidade e desde quando estão abertos. À direita fica o tratamento.</p></div></li>
+          <li><div><h3>Trate o grupo inteiro</h3><p>Situação, responsável, prazo e tags valem para todos os recursos do grupo. A situação é uma escolha só: Pendente, Em andamento, Aguardando, Impedimento, Risco aceito ou Falso positivo. Ao escolher Em andamento ou Aguardando com o prazo vazio, o GVsi preenche o prazo do SLA da severidade; dá para mudar a data, e embaixo do campo aparece quanto falta, como “Faltam 3 dias. O SLA de High é de 3 dias.” Aguardando precisa de prazo. Clique numa tag para marcar ou desmarcar; as opções são as tags já usadas na tela, e “Criar” acrescenta uma nova.</p></div></li>
+          <li><div><h3>Peça impedimento ou exceção, se for o caso</h3><p>Impedimento, Risco aceito e Falso positivo mostram “pede aprovação”. Ao escolher uma delas, abre uma caixa para a justificativa, com pelo menos 10 caracteres, e a data de reavaliação, menos no falso positivo; no impedimento, a data já vem com 30 dias. Impedimento só existe em Critical e High. “Enviar pedido” manda para a aba Cloud e URL de <a href="#solicitacoes">Solicitações</a>, e a Segurança recebe um e-mail. Até a decisão, a situação continua a mesma.</p></div></li>
+          <li><div><h3>Salve</h3><p>“Salvar alterações” grava, fecha o detalhe e atualiza a lista. As setas do topo, ou as teclas ← e →, passam para o anterior ou o próximo da lista sem fechar. Cancelar, o X, a tecla Esc ou um clique fora fecham sem salvar; se algo mudou, o rodapé conta as alterações não salvas e o GVsi pergunta antes de descartar.</p></div></li>
         </ol>
         <figure class="shot" id="video-cloud">
-          <div class="shot-header"><span>Vídeo / configuração da cloud</span><span class="duracao">0:54</span></div>
+          <div class="shot-header"><span>Vídeo / configuração da cloud</span><span class="duracao">1:07</span></div>
           <video controls preload="none" playsinline poster="assets/videos/v07-cloud.webp" width="1440" height="900"><source src="assets/videos/v07-cloud.mp4" type="video/mp4"></video>
-          <figcaption>Filtrar, abrir um grupo, definir status, responsável e prazo pelo SLA, e abrir o pedido de falso positivo.</figcaption>
+          <figcaption>Filtrar, abrir um grupo, ver os recursos afetados, escolher a situação e o responsável (o prazo vem do SLA) e abrir o pedido de falso positivo.</figcaption>
         </figure>
         <figure class="shot" id="print-cloud">
           <div class="shot-header"><span>Gestão Cloud / grupos</span></div>
@@ -429,18 +440,19 @@
         </figure>
         <figure class="shot" id="print-cloud-detalhe">
           <div class="shot-header"><span>Gestão Cloud / detalhe do grupo</span></div>
-          <img src="assets/prints/cloud-detalhe.webp" alt="Detalhe de um grupo da cloud com os dados da conta, o tratamento, os botões de exceção e os recursos" width="1440" height="900" loading="lazy" decoding="async">
-          <figcaption>Etapas 2 a 4: os dados do grupo, o tratamento com o prazo do SLA, os pedidos e os recursos.</figcaption>
+          <img src="assets/prints/cloud-detalhe.webp" alt="Detalhe de um grupo da cloud em duas colunas: a conta, o tamanho, a descrição e os recursos à esquerda; a situação, o responsável e o prazo à direita" width="1440" height="900" loading="lazy" decoding="async">
+          <figcaption>Etapas 2 a 5: à esquerda, a conta, os recursos abertos e o que é a regra; à direita, a situação, o responsável e o prazo. As opções que pedem aprovação abrem o pedido.</figcaption>
         </figure>
         <h3 class="subheading" id="cloud-regras">Regras que valem para Configuração, Máquinas e URLs</h3>
         <p class="prose">As três telas de tratamento da Cloud e das URLs funcionam do mesmo jeito.</p>
         <dl class="regras">
           <dt>Ordem da lista</dt><dd>Severidade da maior para a menor, depois o prazo mais próximo, com os sem prazo no fim, e por fim o status: Pendente, Impedimento, Aguardando, Em andamento. Clique no título de uma coluna para ordenar por ela; “voltar à prioridade” desfaz.</dd>
-          <dt>Status</dt><dd>Os botões são Pendente, Em andamento e Aguardando. Impedimento só aparece quando o item já está impedido, porque só um pedido aprovado coloca o item nessa situação. Trocar o status de um item impedido encerra o impedimento.</dd>
-          <dt>Prazo e SLA</dt><dd>Critical 1 dia, High 3, Medium 7 e Low 30. Se a data escolhida passar do SLA, a dica avisa. Na lista, item sem prazo mostra “Sem prazo” e a data que o SLA sugere.</dd>
-          <dt>Avisos no detalhe</dt><dd>Acima do status aparecem, quando for o caso: impedimento aprovado (ou com a reavaliação vencida), pedido de impedimento esperando a Segurança, risco aceito ou falso positivo valendo, aceite vencido, pedido de exceção pendente e “Reaberta”, quando a varredura voltou a encontrar o que tinha sido corrigido.</dd>
-          <dt>Comentários</dt><dd>No fim do detalhe, com autor e hora. Escreva pelo menos 3 caracteres e aperte Enter.</dd>
-          <dt>Seleção e lote</dt><dd>Marque as caixas e use “Alterar em lote”. No modal, escolha o novo status, o responsável e o prazo e clique em “Aplicar”; o que ficar em “Manter” fica como está em cada item. Aguardando sem prazo usa o SLA de cada severidade. A seleção continua ao trocar de filtro ou de página, e os itens marcados que o filtro escondeu também entram.</dd>
+          <dt>Detalhe</dt><dd>Duas colunas: à esquerda, o que é o item, onde está e a Atividade; à direita, o tratamento. Textos longos do scanner aparecem cortados, com “Ver tudo”. O topo mostra a posição na lista, como “3 de 24”, e as setas, ou as teclas ← e →, passam para o anterior ou o próximo sem fechar. Se algo mudou e não foi salvo, o rodapé avisa, e o GVsi pergunta antes de descartar.</dd>
+          <dt>Situação</dt><dd>Uma escolha só: Pendente, Em andamento, Aguardando, Impedimento, Risco aceito ou Falso positivo. Impedimento só aparece em Critical e High. Risco aceito e Falso positivo aparecem para quem pode pedir; em Máquinas e imagens, eles são por CVE. As três últimas pedem aprovação da Segurança: abrem uma caixa com a justificativa, e a situação só muda depois da decisão. Trocar a situação de um item impedido encerra o impedimento.</dd>
+          <dt>Prazo e SLA</dt><dd>No padrão, Critical 1 dia, High 3, Medium 7 e Low 30; a Administração muda esses prazos em Configurações. Em andamento ou Aguardando com o prazo vazio recebem o prazo do SLA da severidade. Embaixo do campo, a dica diz quanto falta e qual é o SLA. Na lista, item sem prazo mostra “Sem prazo” e a data que o SLA sugere, ou “definir na triagem”, se ainda está Pendente.</dd>
+          <dt>Avisos no detalhe</dt><dd>Abaixo da situação aparecem, quando for o caso: impedimento aprovado (ou com a reavaliação vencida), pedido de impedimento esperando a Segurança, risco aceito ou falso positivo valendo, aceite vencido, pedido de exceção pendente e “Reaberta”, quando a varredura voltou a encontrar o que tinha sido corrigido.</dd>
+          <dt>Atividade</dt><dd>Junta os comentários e o histórico, do mais novo para o mais antigo: quem mudou a situação, o responsável, o prazo ou as tags, os pedidos e quando o scanner encontrou o item. Para comentar, escreva pelo menos 3 caracteres e aperte Enter ou “Comentar”.</dd>
+          <dt>Seleção e lote</dt><dd>Marque as caixas e use “Alterar em lote”. No modal, escolha o novo status, o responsável e o prazo e clique em “Aplicar”; o que ficar em “Manter” fica como está em cada item. Aguardando sem prazo usa o SLA de cada severidade. A seleção continua ao trocar de página; o que o filtro esconde sai da seleção.</dd>
           <dt>Números do topo</dt><dd>Contam a base inteira e não mudam com os filtros.</dd>
           <dt>Exportar CSV</dt><dd>Baixa a lista filtrada inteira, todas as páginas, com a data no nome do arquivo e ponto e vírgula como separador.</dd>
         </dl>
@@ -450,12 +462,12 @@
         <header class="chapter-header"><div><h2 id="titulo-maquinas">Máquinas e imagens</h2><p>Esta aba da Cloud mostra os CVEs das máquinas EC2 e das imagens de container. Cada linha é uma máquina ou imagem, com quantos CVEs abertos ela tem, quantos são Critical e High e quantos estão no KEV.</p></div></header>
         <ol class="steps">
           <li><div><h3>Comece pelas que têm KEV</h3><p>A lista vem na ordem de prioridade (severidade, prazo e status). “Só com KEV” deixa só as que têm algum CVE em exploração ativa, e um clique no título da coluna KEV coloca as com mais KEV no topo. Filtre também por tipo, severidade (“Tem Critical”, “Tem High” ou “Até Medium”), situação, responsável e conta.</p></div></li>
-          <li><div><h3>Abra a máquina ou imagem</h3><p>O detalhe mostra a conta, a região, quantos CVEs estão abertos, quantos estão no KEV, quantos são exploráveis e quantos já têm correção. Os CVEs vêm de 100 em 100; cada um mostra o CVSS, o EPSS, o VPR, se é explorável, o software, a versão instalada, a versão que corrige e o caminho no disco, quando o scanner informa. Dá para buscar por CVE ou software (com Enter), filtrar por severidade e ver só os do KEV.</p></div></li>
-          <li><div><h3>Trate a máquina inteira</h3><p>Status, responsável, prazo e tags valem para a máquina ou imagem toda: quem atualiza a máquina ou reconstrói a imagem resolve tudo de uma vez. Se a máquina tem Critical ou High e não pode ser corrigida agora, use “Pedir impedimento”.</p></div></li>
-          <li><div><h3>Peça exceção por CVE</h3><p>Marque as caixas dos CVEs; acima da lista aparece “N CVEs marcados”, com “Pedir falso positivo” e “Pedir aceite de risco”. Os marcados viram um pedido só. Só tem caixa o CVE sem aceite e sem pedido pendente, e mudar um filtro do detalhe desmarca tudo. Aprovados, deixam de contar na máquina; a caixa “Aceitas e falsos positivos” acrescenta esses CVEs à lista.</p></div></li>
+          <li><div><h3>Abra a máquina ou imagem</h3><p>O detalhe tem duas colunas, como na Configuração. No topo ficam o tipo, a região e o ID. À esquerda: a conta; quantos CVEs estão abertos, quantos estão no KEV, quantos têm exploit público e quantos têm versão de correção; quando foi vista pela 1ª vez e o último CVE novo. “Como corrigir” junta os CVEs por pacote: a versão de hoje, a versão que corrige e quantos CVEs, e KEV, cada atualização resolve, primeiro os mais urgentes. Depois vêm os CVEs, de 100 em 100; cada um mostra o CVSS, o EPSS, o VPR, se tem exploit público, o software, a versão instalada, a versão que corrige e o caminho no disco, quando o scanner informa. Dá para buscar por CVE ou pacote (com Enter), filtrar por severidade e ver só os do KEV. No fim, a Atividade.</p></div></li>
+          <li><div><h3>Trate a máquina inteira</h3><p>Situação, responsável, prazo e tags valem para a máquina ou imagem toda: quem atualiza a máquina ou reconstrói a imagem resolve tudo de uma vez. Se ela tem Critical ou High e não pode ser corrigida agora, escolha Impedimento na situação. Aqui a situação não tem Risco aceito nem Falso positivo: esses pedidos são por CVE.</p></div></li>
+          <li><div><h3>Peça exceção por CVE</h3><p>Marque as caixas dos CVEs; acima da lista aparece “N CVEs marcados”, com “Pedir falso positivo” e “Pedir aceite de risco”. O pedido leva uma justificativa e, no aceite de risco, a data de reavaliação. Os marcados viram um pedido só. Só tem caixa o CVE sem aceite e sem pedido pendente, e mudar um filtro do detalhe desmarca tudo. Aprovados, deixam de contar na máquina e saem de “Como corrigir”; a caixa “Mostrar os CVEs com risco aceito ou falso positivo”, embaixo da lista, acrescenta esses CVEs.</p></div></li>
         </ol>
         <figure class="shot" id="video-maquinas">
-          <div class="shot-header"><span>Vídeo / máquinas e imagens</span><span class="duracao">0:41</span></div>
+          <div class="shot-header"><span>Vídeo / máquinas e imagens</span><span class="duracao">0:42</span></div>
           <video controls preload="none" playsinline poster="assets/videos/v08-maquinas.webp" width="1440" height="900"><source src="assets/videos/v08-maquinas.mp4" type="video/mp4"></video>
           <figcaption>O filtro Só com KEV, os CVEs de uma máquina e um único pedido de aceite de risco para dois CVEs.</figcaption>
         </figure>
@@ -466,21 +478,21 @@
         </figure>
         <figure class="shot" id="print-maquinas-detalhe">
           <div class="shot-header"><span>Máquinas e imagens / detalhe</span></div>
-          <img src="assets/prints/maquinas-detalhe.webp" alt="Detalhe de uma imagem de container com o tratamento e a lista de CVEs, cada um com a versão que corrige" width="1440" height="900" loading="lazy" decoding="async">
-          <figcaption>Etapas 2 a 4: o tratamento da imagem em cima e os CVEs embaixo, cada um com a caixa para o pedido de exceção.</figcaption>
+          <img src="assets/prints/maquinas-detalhe.webp" alt="Detalhe de uma imagem de container em duas colunas, com os pacotes a atualizar, a lista de CVEs e o tratamento" width="1440" height="900" loading="lazy" decoding="async">
+          <figcaption>Etapas 2 a 4: à esquerda, a conta, o risco, os pacotes a atualizar e os CVEs, cada um com a caixa para o pedido de exceção; à direita, o tratamento.</figcaption>
         </figure>
-        <p class="prose">Quando a varredura para de encontrar um CVE, ele sai na próxima coleta; a máquina some da lista quando não sobra nenhum aberto. O lote, os comentários e a ordem da lista seguem as <a href="#cloud-regras">regras comuns da Cloud</a>.</p>
+        <p class="prose">Quando a varredura para de encontrar um CVE, ele sai na próxima coleta; a máquina some da lista quando não sobra nenhum aberto. O detalhe, o lote, a Atividade e a ordem da lista seguem as <a href="#cloud-regras">regras comuns da Cloud</a>.</p>
       </section>
 
       <section id="urls" class="chapter" aria-labelledby="titulo-urls" data-keywords="urls web aplicação owasp cwe informativos prova saída do scan parâmetro método grupo reaberta referências">
         <header class="chapter-header"><div><h2 id="titulo-urls">Trate as URLs</h2><p>A Gestão URL trata o que o scanner de aplicações web encontra nas aplicações web. A mesma vulnerabilidade costuma aparecer em várias URLs da mesma aplicação, então cada linha é uma vulnerabilidade numa aplicação, com quantas URLs estão abertas. As abas levam ao <a href="#cloud-url-prazos">acompanhamento</a>: Agendados, Impedimentos e Corrigidas.</p></div></header>
         <ol class="steps">
           <li><div><h3>Filtre a lista</h3><p>Por severidade, situação (status, pedido pendente, risco aceito ou falso positivo, aceite vencido, reaberta), responsável, aplicação, ambiente e categoria OWASP. A busca procura na vulnerabilidade, na aplicação, no OWASP, no CWE, no responsável e nas tags.</p></div></li>
-          <li><div><h3>Abra o grupo</h3><p>O detalhe traz a aplicação, o ambiente, o CVSS e o VPR, o OWASP, o CWE, quantas URLs estão abertas, desde quando e o último scan. Depois vêm “O que é”, “Como corrigir” e as referências, que abrem numa nova aba. Embaixo, as URLs afetadas, de 100 em 100, com o método, o parâmetro e se a URL foi reaberta; “Ver prova” e “Ver saída do scan” abrem ao clicar. O filtro procura pelo endereço ou parâmetro entre as já carregadas.</p></div></li>
-          <li><div><h3>Trate o grupo</h3><p>Status, responsável, prazo e tags valem para todas as URLs do grupo, e embaixo do prazo aparece o SLA da severidade, com o botão para usá-lo. Os pedidos de impedimento, aceite de risco e falso positivo vão para a aba Cloud e URL de Solicitações. Para vários grupos, marque as caixas e use “Alterar em lote”.</p></div></li>
+          <li><div><h3>Abra o grupo</h3><p>O OWASP e o CWE ficam no topo, embaixo do nome. O detalhe tem duas colunas. À esquerda: a aplicação e o ambiente, e em quais outras aplicações a mesma vulnerabilidade está aberta; o CVSS, o VPR e quantas URLs estão abertas e reabertas; desde quando está aberta e a última varredura; “O que é” e “Como corrigir”; as URLs afetadas; as referências, que abrem numa nova aba; e a Atividade. As URLs vêm de 100 em 100, com o método, o parâmetro e se a URL foi reaberta; “Ver prova” e “Ver saída do scan” abrem ao clicar. O filtro procura pelo endereço ou parâmetro entre as já carregadas.</p></div></li>
+          <li><div><h3>Trate o grupo</h3><p>Situação, responsável, prazo e tags valem para todas as URLs do grupo. Ao escolher Em andamento ou Aguardando com o prazo vazio, o GVsi preenche o prazo do SLA da severidade. Impedimento, Risco aceito e Falso positivo pedem aprovação e vão para a aba Cloud e URL de Solicitações. Para vários grupos, marque as caixas e use “Alterar em lote”.</p></div></li>
         </ol>
         <figure class="shot" id="video-urls">
-          <div class="shot-header"><span>Vídeo / URLs</span><span class="duracao">0:42</span></div>
+          <div class="shot-header"><span>Vídeo / URLs</span><span class="duracao">0:41</span></div>
           <video controls preload="none" playsinline poster="assets/videos/v09-urls.webp" width="1440" height="900"><source src="assets/videos/v09-urls.mp4" type="video/mp4"></video>
           <figcaption>Um SQL Injection com o que é e como corrigir, a prova de cada URL e o tratamento do grupo.</figcaption>
         </figure>
@@ -492,23 +504,23 @@
         <figure class="shot" id="print-urls-detalhe">
           <div class="shot-header"><span>Gestão URL / detalhe</span></div>
           <img src="assets/prints/urls-detalhe.webp" alt="Detalhe de um grupo web com a aplicação, o OWASP, o CWE, a descrição, como corrigir e o tratamento" width="1440" height="900" loading="lazy" decoding="async">
-          <figcaption>Etapas 2 e 3: o que é, como corrigir e o tratamento do grupo.</figcaption>
+          <figcaption>Etapas 2 e 3: à esquerda, o que é, como corrigir e as URLs afetadas; à direita, o tratamento do grupo.</figcaption>
         </figure>
         <div class="callout"><span class="callout-tag">Informativos</span><div><p>Os achados informativos, como a lista de tecnologias que o scan detectou, ficam escondidos porque não são vulnerabilidades para corrigir. Para vê-los, escolha “Só informativos” ou “Todas, com informativos” no filtro de severidade. Os números do topo não contam os informativos.</p></div></div>
-        <p class="prose">A ordem da lista, os avisos do detalhe, os comentários e o lote seguem as <a href="#cloud-regras">regras comuns da Cloud</a>.</p>
+        <p class="prose">A ordem da lista, o detalhe, a situação, os avisos, a Atividade e o lote seguem as <a href="#cloud-regras">regras comuns da Cloud</a>.</p>
       </section>
 
       <section id="cloud-url-prazos" class="chapter" aria-labelledby="titulo-areas" data-keywords="agendados impedimentos corrigidas todas cloud urls abas prazo reavaliação vencida parcial tratado no gvsi linha do tempo selo sem prazo">
         <header class="chapter-header"><div><h2 id="titulo-areas">Acompanhe a cloud e as URLs</h2><p>A Cloud e as URLs têm o próprio ciclo, separado do on-prem. Depois da triagem, as abas embaixo do título mostram o que tem prazo, o que está impedido e o que a varredura já deu como resolvido.</p></div></header>
         <ol class="steps">
           <li><div><h3>Use as abas</h3><p>Na Cloud: Configuração, Máquinas e imagens, Agendados, Impedimentos, Corrigidas e Todas. Nas URLs: Vulnerabilidades, Agendados, Impedimentos e Corrigidas. Clicar num cartão ou numa linha abre o tratamento do item; em Corrigidas, só as linhas Parcial abrem. Agendados, Impedimentos e Todas mostram a hora da última coleta, que roda às 7h, às 12h e às 18h.</p></div></li>
-          <li><div><h3>Acompanhe os agendados</h3><p>Cada cartão é um item Em andamento ou Aguardando, sem aceite valendo, com a severidade, o tipo, onde está, o responsável e a linha do tempo do prazo. O prazo mais próximo vem primeiro, com os atrasados no topo e os sem prazo no fim. Filtre por tipo, severidade, situação do prazo, status, responsável e conta ou aplicação; a página mostra 12, 24 ou 48 cartões.</p></div></li>
+          <li><div><h3>Acompanhe os agendados</h3><p>Cada cartão é um item Em andamento ou Aguardando, sem aceite valendo, com a severidade, o tipo, onde está, o responsável e a linha do tempo do prazo; a situação fica escrita no canto, na cor dela. O prazo mais próximo vem primeiro, com os atrasados no topo e os sem prazo no fim. Filtre por tipo, severidade, situação do prazo, status, responsável e conta ou aplicação; a página mostra 12, 24 ou 48 cartões.</p></div></li>
           <li><div><h3>Revise os impedimentos</h3><p>Um impedimento aprovado troca o prazo por uma data de reavaliação. As reavaliações vencidas vêm primeiro, depois as mais próximas; os pedidos ainda sem decisão ficam no fim. Com a reavaliação vencida, abra o item para corrigir ou pedir um novo impedimento. Um item com pedido de impedimento aparece também em Agendados.</p></div></li>
           <li><div><h3>Confira o que foi corrigido</h3><p>Corrigidas mostra o que a varredura deu como resolvido em 7, 30 ou 90 dias; o padrão é 30. Parcial quer dizer que ainda sobrou algo aberto. A coluna Responsável mostra quem tratou o item no GVsi, ou “Sem tratamento no GVsi”, e o filtro Tratamento separa os dois casos. O número “Tratados no GVsi” diz quanto do total passou pelo GVsi antes de ser corrigido.</p></div></li>
           <li><div><h3>Veja tudo numa lista só</h3><p>Todas, na Cloud, junta configuração, máquinas e imagens em qualquer situação, inclusive o que tem risco aceito, na ordem de prioridade. Os números contam quantos estão fora do prazo e quantos estão sem responsável. Exportar CSV baixa os mesmos itens da lista.</p></div></li>
         </ol>
         <figure class="shot" id="video-cloud-abas">
-          <div class="shot-header"><span>Vídeo / depois da triagem</span><span class="duracao">0:48</span></div>
+          <div class="shot-header"><span>Vídeo / depois da triagem</span><span class="duracao">0:50</span></div>
           <video controls preload="none" playsinline poster="assets/videos/v10-cloud-abas.webp" width="1440" height="900"><source src="assets/videos/v10-cloud-abas.mp4" type="video/mp4"></video>
           <figcaption>As abas Agendados, Impedimentos, Corrigidas e Todas, com a troca de período em Corrigidas.</figcaption>
         </figure>
@@ -522,7 +534,7 @@
           <img src="assets/prints/cloud-impedimentos.webp" alt="Aba Impedimentos da Cloud com os cartões marcados como Vencida, Em breve e Aprovado e a data de reavaliação de cada um" width="1440" height="900" loading="lazy" decoding="async">
           <figcaption>Etapa 3: a linha do tempo vai da aprovação até a reavaliação.</figcaption>
         </figure>
-        <div class="table-scroll"><table><caption class="sr-only">Selos dos cartões</caption><thead><tr><th scope="col">Selo</th><th scope="col">O que quer dizer</th></tr></thead><tbody>
+        <div class="table-scroll"><table><caption class="sr-only">Situação escrita no canto dos cartões</caption><thead><tr><th scope="col">No canto do cartão</th><th scope="col">O que quer dizer</th></tr></thead><tbody>
           <tr><td>No prazo</td><td>Mais de 7 dias até o prazo.</td></tr>
           <tr><td>Vence em breve</td><td>O prazo vence em 7 dias ou menos.</td></tr>
           <tr><td>Fora do prazo</td><td>O prazo passou. O cartão diz há quantos dias.</td></tr>
@@ -549,13 +561,13 @@
         <header class="chapter-header"><div><h2 id="titulo-agendados">Acompanhe os prazos do on-prem</h2><p>Agendados mostra as correções do on-prem que têm prazo: as Critical e High, que chegam direto, e as Medium e Low que alguém colocou em Em andamento ou Aguardando na Gestão on-prem. Cada card diz quanto falta para o prazo ou quanto já passou, e quem é o responsável.</p></div></header>
         <ol class="steps">
           <li><div><h3>Leia os números do topo</h3><p>Total agendadas, SLA crítico, Fora do SLA, No prazo e Impedimentos. SLA crítico conta os cards em Atenção, com 25% ou menos do SLA ainda pela frente. A ordem padrão é por prioridade de SLA, o mais urgente primeiro; “Recentes” mostra os últimos agendados primeiro.</p></div></li>
-          <li><div><h3>Filtre os cards</h3><p>Por severidade, situação do SLA (No prazo, Atenção, Fora do SLA ou Aguardando varredura), responsável (com “Só os meus”), tags e janela (em janela, fora de janela ou uma janela pelo nome). A busca procura por plugin, CVE, servidor, IP ou número do card. “Mostrar só KEV” deixa só as com exploração ativa. Escolher uma situação esconde os impedimentos. A página mostra 24 cards, ou 12, 48 ou 96.</p></div></li>
+          <li><div><h3>Filtre os cards</h3><p>Por severidade, situação do SLA (No prazo, Atenção, Fora do SLA ou Corrigido, aguardando a varredura), responsável (com “Só os meus”), tags, tag do ativo e janela (em janela, fora de janela ou uma janela pelo nome). A busca procura por plugin, CVE, servidor, IP ou número do card. “Mostrar só KEV” deixa só as com exploração ativa. Escolher uma situação esconde os impedimentos. A página mostra 24 cards, ou 12, 48 ou 96.</p></div></li>
           <li><div><h3>Abra o card</h3><p>O detalhe abre à direita, por cima dos cards. Mostra a severidade, o CVE, o VPR, o CVSS, o EPSS, o KEV, a linha do tempo do agendamento até o prazo e a situação do SLA. Em Responsabilidade, troque o responsável e as tags, com até 40 caracteres cada, e salve.</p></div></li>
           <li><div><h3>Corrigiu? Marque como corrigido</h3><p>O SLA para de contar até a próxima varredura confirmar, e o card ganha o aviso “Corrigido, aguardando varredura”. “Desfazer” tira a marcação. Se a varredura ainda encontrar a vulnerabilidade, a marcação cai, o SLA volta a contar e o responsável recebe um e-mail.</p></div></li>
           <li><div><h3>Não vai dar tempo? Peça mais prazo</h3><p>Em Aumento de SLA, escolha a nova data, que precisa ser depois do prazo atual e não pode estar no passado, e escreva uma justificativa de 10 a 500 caracteres. Aprovado em Solicitações, o prazo do card muda sozinho.</p></div></li>
         </ol>
         <figure class="shot" id="video-agendados">
-          <div class="shot-header"><span>Vídeo / Agendados</span><span class="duracao">1:02</span></div>
+          <div class="shot-header"><span>Vídeo / Agendados</span><span class="duracao">1:07</span></div>
           <video controls preload="none" playsinline poster="assets/videos/v11-agendados.webp" width="1440" height="900"><source src="assets/videos/v11-agendados.mp4" type="video/mp4"></video>
           <figcaption>O card com a linha do tempo, o detalhe, responsável e tags, Marcar como corrigido e o pedido de aumento de SLA.</figcaption>
         </figure>
@@ -571,15 +583,16 @@
         </figure>
         <div class="table-scroll"><table><caption class="sr-only">Situação do SLA</caption><thead><tr><th scope="col">Situação</th><th scope="col">O que quer dizer</th></tr></thead><tbody>
           <tr><td>No prazo</td><td>Mais de 25% do SLA ainda pela frente.</td></tr>
-          <tr><td>Atenção</td><td>25% ou menos do SLA pela frente: 6 horas numa Critical, 18 numa High, 42 numa Medium e 180 numa Low. Com menos de 24 horas, o card conta em horas.</td></tr>
+          <tr><td>Atenção</td><td>25% ou menos do SLA pela frente: com os prazos padrão, 6 horas numa Critical, 18 numa High, 42 numa Medium e 180 numa Low. Com menos de 24 horas, o card conta em horas.</td></tr>
           <tr><td>Fora do SLA</td><td>O prazo já passou. O card diz há quantos dias.</td></tr>
           <tr><td>Impedimento</td><td>Critical ou High bloqueada com justificativa aprovada. O card tem número V em vez de R e não tem contagem de SLA.</td></tr>
+          <tr><td>Pendente</td><td>Critical ou High que ninguém agendou ainda. Fica junto dos impedimentos, com número V, sem contagem de SLA e o aviso “Sem triagem: aguardando atribuição”.</td></tr>
         </tbody></table></div>
         <h3 class="subheading">Avisos no card</h3>
         <dl class="regras">
           <dt>Janela de manutenção</dt><dd>Em violeta: o item já está numa janela da atualização mensal. O aviso traz o nome da janela, para ninguém mexer nele sem saber.</dd>
           <dt>Corrigido, aguardando varredura</dt><dd>Alguém marcou como corrigido; o SLA está parado até a próxima varredura confirmar.</dd>
-          <dt>Pedido de SLA ou de risco</dt><dd>Existe um pedido de aumento de SLA ou de aceite de risco esperando a Segurança.</dd>
+          <dt>Pedido de SLA ou de risco</dt><dd>O último pedido de aumento de SLA ou de aceite de risco do card e como ele está: pendente, aprovado ou negado.</dd>
         </dl>
         <details class="disclosure"><summary>Como pedir impedimento ou aceite de risco de um card?</summary><div><p>Abra o card e use a seção Impedimento, que só existe em Critical e High, ou Aceite de Risco, com a justificativa. Para vários cards, marque as caixas e use os pedidos em massa de impedimento, aceite de risco ou aumento de SLA. Com cards marcados, clicar num card marca ou desmarca em vez de abrir. Os pedidos vão para a Segurança decidir em Solicitações.</p></div></details>
         <details class="disclosure"><summary>Dá para comentar num card?</summary><div><p>Sim. A seção Comentários, no fim do detalhe, aceita até 500 caracteres e mostra quem escreveu e quando.</p></div></details>
@@ -590,12 +603,12 @@
         <ol class="steps">
           <li><div><h3>Crie a janela</h3><p>Clique em “+ Nova janela” e informe o nome, como Atualização de Dezembro, e a data planejada, que é opcional. Quem cria fica registrado pelo seu login. Pode haver mais de uma janela aberta: os botões no topo mostram o nome e quantos itens estão pendentes em cada uma, e a tela lembra a última escolhida. O nome e a data podem ser trocados depois, com “Salvar”.</p></div></li>
           <li><div><h3>Adicione os itens</h3><p>A tabela de candidatas, embaixo, mostra as vulnerabilidades abertas, de qualquer máquina e status, menos risco aceito. Busque por plugin, CVE, asset ou IP e filtre por severidade, status e responsável. Marque as que quiser e clique em “Adicionar selecionadas”; a seleção continua ao trocar de filtro. Cada vulnerabilidade fica em uma janela aberta por vez, e a tela avisa quantas ficaram de fora por isso.</p></div></li>
-          <li><div><h3>Assuma o seu item</h3><p>Em cada card, “Assumir” e depois “Confirmar” gravam o seu nome, para duas pessoas não corrigirem a mesma coisa. “Liberar” devolve o item; só quem assumiu consegue liberar.</p></div></li>
-          <li><div><h3>Marque como feito e confira a varredura</h3><p>Feito é a coordenação do time; a prova vem da varredura. O crédito do feito vai para quem assumiu o item. Clicar de novo em “Feito por…” desmarca. O card mostra “Confirmado pela varredura” quando o banco já registra a correção, “Varredura ainda não confirmou” quando ela continua ativa, ou “Já corrigida na varredura” quando a correção apareceu antes de alguém marcar.</p></div></li>
+          <li><div><h3>Assuma o seu item</h3><p>Em cada item, “Assumir” e depois “Confirmar” gravam o seu nome, para duas pessoas não corrigirem a mesma coisa. Depois disso, o botão vira “Marcar como feito”. “Liberar”, no menu de três pontos do item, devolve o item; só quem assumiu consegue liberar.</p></div></li>
+          <li><div><h3>Marque como feito e confira a varredura</h3><p>Feito é a coordenação do time; a prova vem da varredura. O crédito do feito vai para quem assumiu o item. “Desmarcar como feito”, no menu de três pontos, desfaz. O item mostra “Confirmado pela varredura” quando o banco já registra a correção, “Feito, aguardando a varredura” quando ela continua ativa, ou “Já corrigida na varredura” quando a correção apareceu antes de alguém marcar.</p></div></li>
           <li><div><h3>Conclua a janela</h3><p>O primeiro clique em “Concluir janela” avisa quantos itens ainda estão pendentes; clique de novo em até 6 segundos para confirmar. A janela vai para o histórico, no fim da página, e pode ser reaberta de lá com dois cliques em “Reabrir”.</p></div></li>
         </ol>
         <figure class="shot" id="video-atualizacao">
-          <div class="shot-header"><span>Vídeo / Atualização mensal</span><span class="duracao">1:01</span></div>
+          <div class="shot-header"><span>Vídeo / Atualização mensal</span><span class="duracao">1:02</span></div>
           <video controls preload="none" playsinline poster="assets/videos/v12-atualizacao.webp" width="1440" height="900"><source src="assets/videos/v12-atualizacao.mp4" type="video/mp4"></video>
           <figcaption>As abas das janelas, Assumir e Feito, a barra de progresso, a inclusão de vulnerabilidades e o primeiro clique em Concluir janela.</figcaption>
         </figure>
@@ -604,13 +617,14 @@
           <img src="assets/prints/atualizacao.webp" alt="Janela de atualização aberta com a data planejada, a barra de progresso e os cards dos itens com Assumir e Marcar como feito" width="1440" height="900" loading="lazy" decoding="async">
           <figcaption>Etapas 3 e 4: a barra de progresso separa o confirmado pela varredura, o feito aguardando a varredura e o pendente.</figcaption>
         </figure>
-        <div class="callout warning"><span class="callout-tag">Prazo da janela</span><div><p>Com uma data definida, a janela vira o prazo de cada item em Agendados. Quando sobra 25% ou menos do SLA de um item, ou o prazo já venceu, o card mostra “SLA apertado” com o link para pedir aumento de SLA em Agendados.</p></div></div>
+        <div class="callout warning"><span class="callout-tag">Prazo da janela</span><div><p>Com uma data definida, a janela vira o prazo de cada item em Agendados. Quando sobra 25% ou menos do SLA de um item, ou o prazo já venceu, o item mostra “SLA apertado” com o link para pedir aumento de SLA em Agendados.</p></div></div>
         <h3 class="subheading">O resto da tela</h3>
         <dl class="regras">
           <dt>Barra de progresso</dt><dd>Verde é o feito e confirmado pela varredura; amarelo, o feito que a varredura ainda não confirmou; cinza, o resto, inclusive o que a varredura já deu como corrigido sem ninguém marcar.</dd>
           <dt>Filtros dos itens</dt><dd>Busca por plugin, CVE, asset ou IP, severidade, situação do item (pendente, assumido, aguardando varredura, confirmado), status na Gestão e responsável, com “Só os meus”.</dd>
-          <dt>Remover um item</dt><dd>“Remover” no card, e “Confirmar remoção” em até 5 segundos.</dd>
-          <dt>Vínculo perdido</dt><dd>O card avisa quando o agendamento do item foi alterado fora da janela.</dd>
+          <dt>Cards ou lista</dt><dd>Os botões Cards e Lista trocam a forma de ver os itens, e a tela lembra a escolha. A lista realça as Critical. Em telas de até 1000 px, os itens aparecem em cards.</dd>
+          <dt>Remover um item</dt><dd>“Remover da janela”, no menu de três pontos do item, e “Confirmar remoção” em até 5 segundos.</dd>
+          <dt>Vínculo perdido</dt><dd>O item avisa quando o agendamento dele foi alterado fora da janela.</dd>
           <dt>Histórico de alterações</dt><dd>O link “Ver histórico de alterações desta janela” mostra quem criou, editou, adicionou, removeu, concluiu ou reabriu, e quando.</dd>
           <dt>Histórico de janelas</dt><dd>As janelas concluídas, com a data, quem criou e quantos itens foram feitos e ficaram pendentes.</dd>
         </dl>
@@ -627,7 +641,7 @@
           <li><div><h3>Aprove ou negue</h3><p>Clique em “Aprovar” ou “Negar” e escreva a observação, com pelo menos 10 caracteres; na negativa, ela é o motivo. O seu nome vem do login. “Confirmar” registra a decisão, e quem pediu recebe um e-mail com o resultado. Quem fez o pedido não decide o próprio pedido: no lugar dos botões, aparece “Cancelar pedido”.</p></div></li>
         </ol>
         <figure class="shot" id="video-solicitacoes">
-          <div class="shot-header"><span>Vídeo / Solicitações</span><span class="duracao">0:55</span></div>
+          <div class="shot-header"><span>Vídeo / Solicitações</span><span class="duracao">0:56</span></div>
           <video controls preload="none" playsinline poster="assets/videos/v13-solicitacoes.webp" width="1440" height="900"><source src="assets/videos/v13-solicitacoes.mp4" type="video/mp4"></video>
           <figcaption>As abas por tipo, o aviso de reavaliação vencida, a aprovação de um pedido de SLA com observação e o seletor Cloud e URL.</figcaption>
         </figure>
@@ -661,7 +675,7 @@
           <li><div><h3>Dê prioridade aos KEV</h3><p>Risco aceito numa vulnerabilidade em exploração ativa merece revisão primeiro. “Mostrar só KEV” encontra esses.</p></div></li>
         </ol>
         <figure class="shot" id="video-riscos">
-          <div class="shot-header"><span>Vídeo / Riscos aceitos</span><span class="duracao">0:48</span></div>
+          <div class="shot-header"><span>Vídeo / Riscos aceitos</span><span class="duracao">0:50</span></div>
           <video controls preload="none" playsinline poster="assets/videos/v14-riscos.webp" width="1440" height="900"><source src="assets/videos/v14-riscos.mp4" type="video/mp4"></video>
           <figcaption>Os filtros de severidade e de reavaliação vencida, e a parte da Cloud com o filtro de falso positivo.</figcaption>
         </figure>
@@ -677,10 +691,10 @@
         <ol class="steps">
           <li><div><h3>Veja os totais</h3><p>Total corrigidas, quantas eram Critical e quantas eram High seguem os filtros da tela. “Corrigidas no ano” é fixo e conta tudo o que foi corrigido no ano corrente.</p></div></li>
           <li><div><h3>Confira o ranking</h3><p>Escolha Semana, Mês ou Ano; a tela abre em Mês e lembra a sua escolha. O destaque mostra o top 5, com a sua posição marcada, e “Ver lista completa” abre todo mundo. As correções que estavam com uma equipe aparecem numa linha à parte.</p></div></li>
-          <li><div><h3>Abra uma correção</h3><p>Filtre por severidade, por quem corrigiu (a varredura, automático, ou alguém do time, manual) e por responsável. O card mostra a severidade, o ativo, a data da correção e quanto tempo levou; clique nele para ver o detalhe.</p></div></li>
+          <li><div><h3>Abra uma correção</h3><p>Filtre por severidade, por quem corrigiu (a varredura, automático, ou alguém do time, manual) e por responsável. O card mostra a severidade, a vulnerabilidade, quando foi corrigida, o responsável e quanto tempo levou desde o agendamento, ou “sem agendamento”. Clique nele para ver o detalhe. A página mostra 24 cards, ou 12, 48 ou 96.</p></div></li>
         </ol>
         <figure class="shot" id="video-corrigidas">
-          <div class="shot-header"><span>Vídeo / Corrigidas</span><span class="duracao">1:01</span></div>
+          <div class="shot-header"><span>Vídeo / Corrigidas</span><span class="duracao">1:03</span></div>
           <video controls preload="none" playsinline poster="assets/videos/v15-corrigidas.webp" width="1440" height="900"><source src="assets/videos/v15-corrigidas.mp4" type="video/mp4"></video>
           <figcaption>O ranking por semana, mês e ano, a lista completa, a diferença com o Dashboard, os filtros e o detalhe de uma correção.</figcaption>
         </figure>
@@ -714,7 +728,7 @@
         </figure>
         <figure class="shot" id="print-busca">
           <div class="shot-header"><span>Central de Busca / resultado de um CVE</span></div>
-          <img src="assets/prints/busca.webp" alt="Resultado da busca de um CVE com a severidade, o selo KEV, o CVSS, o EPSS, as referências e o ativo afetado" width="1440" height="900" loading="lazy" decoding="async">
+          <img src="assets/prints/busca.webp" alt="Resultado da busca de um CVE com a severidade, a marca KEV, o CVSS, o EPSS, as referências e o ativo afetado" width="1440" height="900" loading="lazy" decoding="async">
           <figcaption>Etapas 2 e 3: a ficha do CVE e, embaixo, os ativos da plataforma que ele afeta.</figcaption>
         </figure>
       </section>
@@ -722,7 +736,7 @@
       <section id="emails" class="chapter" aria-labelledby="titulo-emails" data-keywords="e-mail email emails aviso avisos notificação notificações caixa de entrada pedido decisão aprovado negado atribuição atribuída responsável novas critical high correção não confirmada janela resumo lembrete reavaliação vencida impedimento risco aceito segurança infra coleta">
         <header class="chapter-header"><div><h2 id="titulo-emails">Avisos por e-mail</h2><p>O GVsi manda e-mail para quem precisa agir. A Segurança fica sabendo de cada pedido novo, quem pediu recebe a decisão, o responsável é avisado quando uma vulnerabilidade fica com ele e a Infra recebe o que a coleta encontrou de grave. Ninguém precisa abrir as telas para descobrir o que mudou.</p></div></header>
         <figure class="shot" id="video-emails">
-          <div class="shot-header"><span>Vídeo / os avisos chegando</span><span class="duracao">1:21</span></div>
+          <div class="shot-header"><span>Vídeo / os avisos chegando</span><span class="duracao">1:24</span></div>
           <video controls preload="none" playsinline poster="assets/videos/v16-emails.webp" width="1440" height="900"><source src="assets/videos/v16-emails.mp4" type="video/mp4"></video>
           <figcaption>Os oito tipos de aviso reunidos numa caixa de entrada de demonstração. Na prática, cada e-mail chega só para as pessoas indicadas na tabela abaixo.</figcaption>
         </figure>
@@ -750,7 +764,7 @@
           <dt>Sem cópia dupla</dt><dd>Quem já recebe a lista completa, como a Segurança, não ganha uma segunda cópia com os mesmos itens.</dd>
           <dt>Sem aviso para você mesmo</dt><dd>Assumir um item para si não gera e-mail. Também não sai e-mail quando o item fica sem responsável.</dd>
           <dt>Nova tentativa</dt><dd>Se o servidor de e-mail falhar, o GVsi tenta de novo, até 5 vezes em 3 dias.</dd>
-          <dt>Configuração</dt><dd>O Admin liga e desliga os avisos e define a caixa de e-mail da Segurança. No modo de teste, todos os e-mails vão para um endereço só, com “[TESTE]” no assunto.</dd>
+          <dt>Configuração</dt><dd>A Administração liga e desliga os avisos em Configurações › E-mails, no menu do nome, no alto à direita. Ali também define a caixa de e-mail da Segurança e o endereço do GVsi usado no botão dos e-mails. No modo teste, todos os e-mails vão para um endereço só, com “[TESTE]” no assunto. Toda mudança pede um motivo e a senha e fica no Histórico.</dd>
         </dl>
 
         <h3 class="subheading">Como cada e-mail aparece</h3>
@@ -824,7 +838,7 @@
           </figure>
         </div>
         <figure class="shot" id="video-assistente">
-          <div class="shot-header"><span>Vídeo / o assistente em uso</span><span class="duracao">0:45</span></div>
+          <div class="shot-header"><span>Vídeo / o assistente em uso</span><span class="duracao">0:46</span></div>
           <video controls preload="none" playsinline poster="assets/videos/v17-assistente.webp" width="1440" height="900"><source src="assets/videos/v17-assistente.mp4" type="video/mp4"></video>
           <figcaption>A pergunta espontânea em Corrigidas, um tópico da tela e uma dúvida escrita com as próprias palavras.</figcaption>
         </figure>
@@ -833,7 +847,7 @@
       <section id="ajuda" class="chapter" aria-labelledby="titulo-ajuda" data-keywords="dúvidas frequentes faq problema erro não aparece botão sumiu pedido duplicado horário coleta atualização">
         <header class="chapter-header"><div><h2 id="titulo-ajuda">Dúvidas frequentes</h2><p>Antes de concluir que algo está errado, confira os filtros da tela e lembre que o que vem dos scanners só muda na próxima coleta.</p></div></header>
         <details class="disclosure"><summary>Corrigi, mas a vulnerabilidade continua aparecendo</summary><div><p>Ela só sai depois que uma varredura confirma a correção no banco. Em Agendados, use “Marcar como corrigido” para parar o SLA até lá. Se a próxima varredura ainda encontrar a vulnerabilidade, a marcação cai e o SLA volta a contar.</p></div></details>
-        <details class="disclosure"><summary>Não vejo o botão de pedir aceite de risco</summary><div><p>O pedido de aceite de risco é do Infra Lead e da Segurança. Os botões que o seu papel não pode usar não aparecem. Veja <a href="#papeis">Papéis e avisos</a>.</p></div></details>
+        <details class="disclosure"><summary>Não vejo como pedir aceite de risco</summary><div><p>No padrão, o pedido de aceite de risco é do Infra Lead e da Segurança. O que o seu papel não pode usar não aparece, nem como botão nem como opção da situação. Em “Minha conta”, no menu do seu nome, você vê o que o seu papel permite. Veja <a href="#papeis">Papéis e avisos</a>.</p></div></details>
         <details class="disclosure"><summary>A tela avisou que já existe um pedido em aberto</summary><div><p>Cada vulnerabilidade só pode ter um pedido pendente de cada tipo. Espere a decisão da Segurança; depois de aprovado ou negado, dá para pedir de novo.</p></div></details>
         <details class="disclosure"><summary>Quando os números mudam?</summary><div><p>A coleta roda às 7h, às 12h e às 18h. Uma mudança feita no GVsi, como um novo responsável, aparece na hora; o que depende dos scanners, como uma correção, espera a próxima coleta.</p></div></details>
         <details class="disclosure"><summary>Uma vulnerabilidade sumiu da minha fila</summary><div><p>Ela pode ter sido corrigida, ter o risco aceito, ter sido aprovada como falso positivo ou estar escondida por um filtro. Limpe os filtros e procure pelo CVE ou pelo asset na <a href="#busca">Central de Busca</a>.</p></div></details>

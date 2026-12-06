@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Manual de uso do Painel de Permissões. Veja quem tem acesso a cada sistema e servidor, com o perfil, a situação e a última revisão.">
+  <title>Manual de uso · Painel de Permissões</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/painel-favicon-64.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/painel-favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../manual.css">
+  <script src="../manual.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="mobile-header">
+    <a class="brand" href="#inicio" aria-label="Painel de Permissões, início do manual"><img src="assets/painel-logo-96.png" alt="" width="40" height="40"><span>Manual do Painel de Permissões</span></a>
+    <button class="button small" id="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar" hidden>Capítulos</button>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#inicio" aria-label="Painel de Permissões, início do manual"><img src="assets/painel-logo-96.png" alt="" width="48" height="48"><span>Manual do Painel de Permissões<small>Revisão de acessos</small></span></a>
+    <div class="search" id="search-control" hidden>
+      <label for="busca-manual">Buscar nesta aba</label>
+      <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="busca-manual" type="search" name="busca" placeholder="Ex.: revogado, tag, mapa…" autocomplete="off"></div>
+      <p id="busca-status" class="sr-only" role="status"></p>
+    </div>
+    <nav aria-label="Capítulos do manual" id="chapters">
+      <a href="#inicio" aria-current="location">Antes de começar</a>
+      <a href="#telas">O que ele mostra</a>
+      <a href="#dados">De onde vêm os dados</a>
+      <a href="#como-usar">Escolha o sistema</a>
+      <a href="#revisar">Revise os acessos</a>
+      <a href="#ajuda">Dúvidas frequentes</a>
+    </nav>
+    <div class="other-manuals">
+      <p>Outros manuais</p>
+      <a href="../index.html#outros-manuais"><img src="../assets/gvsi-mascote.png" alt="" width="22" height="22">Manual do GVsi</a>
+      <a href="../atlas/index.html"><img src="../atlas/assets/atlas-logo-96.png" alt="" width="22" height="22"><span>Manual do Atlas<small>Em desenvolvimento</small></span></a>
+      <a href="https://knxbrenno.github.io/DockScan-manual/"><img src="../assets/dockscan-emblema-96.png" alt="" width="22" height="22"><span>Manual do DockScan<small>Em desenvolvimento</small></span></a>
+      <a href="../nightwatch/index.html"><img src="../nightwatch/assets/nightwatch-simbolo-96.png" alt="" width="22" height="22"><span>Manual do Nightwatch<small>Em desenvolvimento</small></span></a>
+      <a href="../trinity/index.html"><img src="../trinity/assets/trinity-logo-96.png" alt="" width="22" height="22"><span>Manual da Trinity<small>Em desenvolvimento</small></span></a>
+    </div>
+    <div class="sidebar-footer">Guia da interface web<br><a href="#como-usar">Ver como usar</a></div>
+  </aside>
+
+  <div class="page">
+    <div class="topbar">
+      <p>Documentação <span aria-hidden="true">/</span> Manual do Painel de Permissões <span class="status-dev">Em desenvolvimento</span></p>
+      <div class="topbar-actions">
+        <button class="button small" id="print-manual" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg>Salvar em PDF</button>
+      </div>
+    </div>
+    <main id="conteudo" tabindex="-1">
+      <nav class="manual-tabs" id="manual-tabs" aria-label="Seções do manual">
+        <a id="aba-visao-geral" href="#inicio" data-panel="painel-visao-geral">Visão geral</a>
+        <a id="aba-como-usar" href="#como-usar" data-panel="painel-como-usar">Como usar</a>
+      </nav>
+      <p id="sem-resultados" class="empty-state" hidden>Nenhum capítulo encontrado. Tente “revogado”, “tag” ou “mapa”. <button class="text-button" id="limpar-busca" type="button">Limpar busca</button></p>
+
+      <!-- ═════════════════════ VISÃO GERAL ═════════════════════ -->
+      <div id="painel-visao-geral" data-manual-panel>
+      <section id="inicio" class="chapter intro" aria-labelledby="titulo-inicio" data-keywords="começar painel de permissões central de acessos revisão de acessos menu sistemas abrir">
+        <div class="hero">
+          <div class="hero-copy">
+            <h1 id="titulo-inicio">Conheça<span>o Painel de Permissões.</span></h1>
+            <p class="lead">Quem tem acesso a cada sistema e a cada servidor, com o perfil, a situação e a última revisão. Escolha o sistema no menu e revise pessoa por pessoa.</p>
+            <div class="hero-actions"><a class="button primary" href="#como-usar">Ver como usar</a><a href="#revisar">Revisar os acessos de uma pessoa</a></div>
+          </div>
+          <div class="hero-preview">
+            <figure class="shot" id="print-menu">
+              <div class="shot-header"><span>Painel de Permissões / menu</span></div>
+              <img src="assets/prints/menu.webp" alt="Menu de sistemas do Painel de Permissões: à esquerda o rosto da marca, à direita as faixas Financeiro, Cadastro, Atendimento e Relatórios, cada uma com o botão Acessos" width="1440" height="900" decoding="async">
+              <figcaption>O menu de sistemas é a primeira tela. O rosto acompanha o ponteiro.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="callout warning"><span class="callout-tag">Em desenvolvimento</span><div><p>O Painel de Permissões ainda está em desenvolvimento. As telas e as funções podem mudar até a versão final, e este manual muda junto.</p></div></div>
+      </section>
+
+      <section id="telas" class="chapter" aria-labelledby="titulo-telas" data-keywords="telas sistemas financeiro cadastro atendimento relatórios fórum servidores ferramentas software o que mostra">
+        <header class="chapter-header"><div><h2 id="titulo-telas">O que ele mostra</h2><p>Cada faixa do menu abre a revisão de acessos de um sistema. Todas as telas têm o mesmo formato: as pessoas à esquerda, o resumo e os logins à direita.</p></div></header>
+        <div class="table-scroll"><table><caption class="sr-only">Telas do Painel de Permissões</caption><thead><tr><th scope="col">Tela</th><th scope="col">O que mostra</th></tr></thead><tbody>
+          <tr><td>Financeiro, Cadastro, Atendimento, Relatórios e Fórum</td><td>A revisão de acessos de cada sistema: as pessoas, os logins, o perfil e a situação de cada acesso.</td></tr>
+          <tr><td>Servidores</td><td>Os acessos a servidores e serviços, com o perfil e a situação de cada login e quantos recursos cada pessoa acessa.</td></tr>
+          <tr><td>Ferramentas</td><td>Os acessos às ferramentas de software, no mesmo formato de Servidores. Também abre pela aba “Ferramentas”, no topo de Servidores.</td></tr>
+        </tbody></table></div>
+        <figure class="shot" id="print-servidores">
+          <div class="shot-header"><span>Painel de Permissões / Servidores</span></div>
+          <img src="assets/prints/servidores.webp" alt="Tela Servidores com a lista de pessoas à esquerda, o resumo de Bruno Teixeira com 2 recursos e 2 acessos ativos e a tabela com os recursos Monitoramento e srv-app-02" width="1440" height="900" loading="lazy" decoding="async">
+          <figcaption>Em Servidores, cada pessoa mostra quantos recursos acessa, e as tags ficam embaixo da busca.</figcaption>
+        </figure>
+      </section>
+
+      <section id="dados" class="chapter" aria-labelledby="titulo-dados" data-keywords="dados planilha base carregada banco revisão quem tem acesso uso conta login nome repetido">
+        <header class="chapter-header"><div><h2 id="titulo-dados">De onde vêm os dados</h2><p>Cada tela lê a revisão de acessos carregada no banco: uma planilha por sistema e uma de servidores.</p></div></header>
+        <ul class="support-list">
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h6"/></svg></span><div><h4>A planilha da revisão</h4><p>Uma por sistema e uma de servidores, carregada no banco.</p><p class="support-read">A nota “Base”, embaixo do resumo, diz qual planilha foi carregada e quando.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span><div><h4>Quem tem acesso</h4><p>Cada linha da planilha vira um acesso, com o perfil e a situação.</p><p class="support-read">O Painel mostra quem tem acesso, não quem usa o sistema.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h5v5H6zM13 13h5v5h-5z"/><path d="M11 8.5h2.5a2 2 0 0 1 2 2V13"/></svg></span><div><h4>Uma conta por pessoa</h4><p>Linhas com o mesmo login ou o mesmo nome viram uma conta só.</p><p class="support-read">O topo da pessoa mostra quantos logins ela tem.</p></div></li>
+        </ul>
+      </section>
+      </div>
+
+      <!-- ═════════════════════ COMO USAR ═════════════════════ -->
+      <div id="painel-como-usar" data-manual-panel>
+      <section id="como-usar" class="chapter" aria-labelledby="titulo-como-usar" data-keywords="como usar menu escolher sistema acessos aplicações voltar rolar vídeo">
+        <header class="chapter-header"><div><h2 id="titulo-como-usar">Escolha o sistema</h2><p>Tudo começa pelo menu de sistemas.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Abra o menu</h3><p>O menu lista os sistemas em faixas, cada uma com o nome, o que ela mostra e o botão “Acessos”. Role a lista para ver Servidores e Ferramentas.</p></div></li>
+          <li><div><h3>Entre no sistema</h3><p>Clique em “Acessos” na faixa do sistema. A tela abre com a primeira pessoa da lista.</p></div></li>
+          <li><div><h3>Volte ao menu</h3><p>“Aplicações”, no alto da tela, volta ao menu de sistemas.</p></div></li>
+        </ol>
+        <figure class="shot" id="video-menu">
+          <div class="shot-header"><span>Vídeo / menu de sistemas</span><span class="duracao">1:21</span></div>
+          <video controls preload="none" playsinline poster="assets/videos/p01-menu.webp" width="1440" height="900"><source src="assets/videos/p01-menu.mp4" type="video/mp4"></video>
+          <figcaption>O menu, a lista de pessoas, os logins, os acessos revogados e o mapa de vínculos.</figcaption>
+        </figure>
+      </section>
+
+      <section id="revisar" class="chapter" aria-labelledby="titulo-revisar" data-keywords="revisar pessoa buscar lista tag equipe interna resumo perfis recursos acessos ativos situação não informada administrador última revisão logins tabela revogados justificativa mapa de vínculos zoom">
+        <header class="chapter-header"><div><h2 id="titulo-revisar">Revise os acessos</h2><p>Da lista de pessoas até o mapa de vínculos.</p></div></header>
+        <ol class="steps">
+          <li><div><h3>Encontre a pessoa</h3><p>A lista da esquerda mostra quem tem acesso. Busque por nome ou login; em Servidores, também pelo servidor. As tags, embaixo da busca, filtram a lista; clique de novo para tirar o filtro.</p></div></li>
+          <li><div><h3>Leia o resumo</h3><p>O topo mostra a pessoa, os logins e as tags. O resumo conta os perfis (ou os recursos, em Servidores), os acessos ativos, os acessos sem situação informada, os administradores ativos e a data da última revisão.</p></div></li>
+          <li><div><h3>Abra os logins</h3><p>Na tabela, a seta de cada sistema ou recurso mostra os logins, com perfil, situação, última revisão e justificativa. A busca e os filtros de tipo e de situação ficam acima da tabela.</p></div></li>
+          <li><div><h3>Veja os revogados</h3><p>A aba “Acessos revogados” reúne os acessos com situação Inativo, Desativado ou Excluído e, quando a planilha não informa a situação, os marcados para não manter. “Todos os revogados”, no topo da lista, junta todas as pessoas.</p></div></li>
+          <li><div><h3>Abra o mapa de vínculos</h3><p>Embaixo da tabela, “Mapa de vínculos” liga a pessoa a cada recurso que ela acessa. Os botões do mapa aproximam, afastam, centralizam e abrem o mapa em tela cheia.</p></div></li>
+        </ol>
+        <figure class="shot" id="print-sistema">
+          <div class="shot-header"><span>Painel de Permissões / Atendimento</span></div>
+          <img src="assets/prints/sistema.webp" alt="Tela Atendimento com a lista de pessoas à esquerda e, à direita, o resumo de Carlos Mendes com perfis, acessos ativos, situação não informada, administrador ativo e a última revisão, e a tabela de acessos por login" width="1440" height="900" loading="lazy" decoding="async">
+          <figcaption>Etapas 1 a 3: a pessoa selecionada na lista, o resumo e a tabela de logins.</figcaption>
+        </figure>
+        <figure class="shot" id="print-revogados">
+          <div class="shot-header"><span>Painel de Permissões / acessos revogados</span></div>
+          <img src="assets/prints/revogados.webp" alt="Aba Acessos revogados de Atendimento, com Todos os revogados no topo da lista e o resumo com acessos revogados, com justificativa e com data de revogação" width="1440" height="900" loading="lazy" decoding="async">
+          <figcaption>Etapa 4: os acessos revogados, com a justificativa de cada um.</figcaption>
+        </figure>
+        <figure class="shot" id="print-mapa">
+          <div class="shot-header"><span>Painel de Permissões / mapa de vínculos</span></div>
+          <img src="assets/prints/mapa.webp" alt="Mapa de vínculo aberto, com Carlos Mendes ligado ao sistema Atendimento, e os botões de zoom, centralizar e tela cheia no canto" width="1092" height="505" loading="lazy" decoding="async">
+          <figcaption>Etapa 5: o mapa liga a pessoa aos recursos.</figcaption>
+        </figure>
+        <div class="callout"><span class="callout-tag">Tags</span><div><p>“+ tag”, no topo da pessoa, cria uma tag ou usa uma que já existe. Quem tem mais de um login escolhe se a tag vale para todos ou para um só. O “×” ao lado da tag tira a tag.</p></div></div>
+      </section>
+
+      <section id="ajuda" class="chapter" aria-labelledby="titulo-ajuda" data-keywords="dúvidas frequentes dois logins conta só situação não informada uso planilha base">
+        <header class="chapter-header"><div><h2 id="titulo-ajuda">Dúvidas frequentes</h2><p>Três situações comuns nesta fase.</p></div></header>
+        <details class="disclosure"><summary>Uma pessoa aparece com dois logins</summary><div><p>Linhas com o mesmo login ou o mesmo nome viram uma conta só. O topo da pessoa mostra quantos logins ela tem, e a tabela mostra cada um.</p></div></details>
+        <details class="disclosure"><summary>O que é “situação não informada”?</summary><div><p>A planilha da revisão não trouxe a situação daquele acesso. Se ele foi marcado para não manter, vai para “Acessos revogados”; senão, continua em “Acessos ativos”.</p></div></details>
+        <details class="disclosure"><summary>O Painel mostra se a pessoa usa o sistema?</summary><div><p>Não. Ele mostra quem tem acesso, pela planilha de revisão. A nota “Base”, embaixo do resumo, diz qual planilha foi carregada e quando.</p></div></details>
+        <div class="closing"><img src="assets/painel-logo-192.png" alt="" width="64" height="64" loading="lazy"><div><h3>Pronto para revisar?</h3><p>Abra o Painel de Permissões e escolha o sistema no menu.</p></div><a class="button" href="#como-usar">Voltar ao passo a passo</a></div>
+      </section>
+      </div>
+      <footer class="page-footer"><span>Painel de Permissões · Manual de uso</span><span>Telas da versão de demonstração, com dados fictícios</span><a class="back-to-top" href="#inicio">Voltar ao início</a></footer>
+    </main>
+  </div>
+</body>
+</html>

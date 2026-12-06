@@ -28,8 +28,10 @@ O manual mostra cada tela com vídeo e print, do número no Dashboard até a cor
   O manual fica em `nightwatch/`.
 - **Trinity**, a assistente do Nightwatch, que responde perguntas sobre os painéis. O manual fica em `trinity/`
   e é curto de propósito, porque ela ainda está em desenvolvimento.
+- **Painel de Permissões**, a revisão de acessos de cada sistema e dos servidores: quem tem acesso, com qual
+  perfil e em que situação. O manual fica em `painel-permissoes/`, com o vídeo do menu de sistemas.
 
-As quatro ferramentas estão em desenvolvimento: telas e nomes podem mudar entre versões.
+As cinco ferramentas estão em desenvolvimento: telas e nomes podem mudar entre versões.
 
 ## Sobre este repositório
 

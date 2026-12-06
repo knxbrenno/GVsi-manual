@@ -6,7 +6,7 @@ document.documentElement.classList.add('js');
 
 const sidebar = document.querySelector('#sidebar');
 const menu = document.querySelector('#menu-toggle');
-const search = document.querySelector('#busca');
+const search = document.querySelector('#busca-manual');
 const chapters = [...document.querySelectorAll('.chapter')];
 const links = [...document.querySelectorAll('#chapters a')];
 const panels = [...document.querySelectorAll('[data-manual-panel]')];
@@ -105,7 +105,14 @@ tabs.forEach(tab => {
 
 const initialTarget = document.getElementById(location.hash.slice(1));
 activatePanel(initialTarget?.closest('[data-manual-panel]')?.id || panels[0].id);
-if (initialTarget) revealTarget(initialTarget);
+if (initialTarget) {
+  revealTarget(initialTarget);
+  // O navegador já rolou até o endereço antes de as outras abas sumirem; volta ao alvo
+  // agora e de novo quando as fontes chegam, que mudam a altura do texto.
+  const irAoAlvo = () => initialTarget.scrollIntoView({ block: 'start', behavior: 'instant' });
+  requestAnimationFrame(irAoAlvo);
+  if (document.fonts) document.fonts.ready.then(irAoAlvo);
+}
 
 menu.hidden = false;
 document.querySelector('#search-control').hidden = false;
