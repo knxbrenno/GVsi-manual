@@ -98,7 +98,7 @@
             <figure class="shot" id="print-painel">
               <div class="shot-header"><span>Dashboard</span></div>
               <img src="assets/prints/painel.webp" alt="Dashboard do GVsi com os totais de Critical, High, Medium e Low no topo" width="1440" height="900" decoding="async">
-              <figcaption>O Dashboard é a primeira tela: os totais por severidade, on-prem e cloud somados.</figcaption>
+              <figcaption>O Dashboard é a primeira tela: os totais por severidade, com on-prem, cloud e URLs somados.</figcaption>
             </figure>
           </div>
         </div>
@@ -256,14 +256,14 @@
       <section id="dashboard" class="chapter" aria-labelledby="titulo-dashboard" data-keywords="dashboard painel números topo critical high medium low donut linha 30 dias top 10 assets contas cloud indicadores remediação mensal anual backlog taxa">
         <header class="chapter-header"><div><h2 id="titulo-dashboard">Leia o Dashboard</h2><p>O Dashboard só mostra números; o tratamento acontece na Gestão. Leia de cima para baixo: o total de agora, a tendência dos últimos 30 dias e o resultado do mês e do ano.</p></div></header>
         <ol class="steps">
-          <li><div><h3>Os quatro números do topo</h3><p>Critical, High, Medium e Low somam on-prem e cloud. Passe o mouse sobre um número para ver quanto é do on-premise e quanto é da cloud. Entram as vulnerabilidades vistas pela varredura nos últimos 90 dias e os achados da cloud ainda abertos; risco aceito não conta.</p></div></li>
+          <li><div><h3>Os quatro números do topo</h3><p>Critical, High, Medium e Low somam on-prem, cloud e URLs. Passe o mouse sobre um número para ver quanto vem de cada um. Entram as vulnerabilidades vistas pela varredura nos últimos 90 dias, os achados da cloud ainda abertos e as URLs abertas, em que cada URL afetada conta uma vez. No on-prem, risco aceito não conta.</p></div></li>
           <li><div><h3>A correção nos últimos 30 dias</h3><p>O donut divide por severidade o que foi corrigido no período; passe o mouse numa fatia para ver a quantidade. No gráfico de linha, “Abertas” mostra quantas estavam abertas no fim de cada dia, e “Corrigidas no período” soma as correções desde o começo dos 30 dias. O ponto sob o mouse mostra os dois números e quantas foram corrigidas naquele dia.</p></div></li>
           <li><div><h3>Os 10 ativos mais expostos</h3><p>Cada barra é um servidor, dividida em Critical, High e Medium; Low não entra nesse gráfico. Nomes longos aparecem cortados. Passe o mouse na barra para ver as contagens e as tags do servidor. Uma barra com muito Critical pede atenção antes de uma barra alta só de Medium.</p></div></li>
           <li><div><h3>A seção Cloud</h3><p>Os mesmos gráficos para a nuvem: achados corrigidos, abertas contra corrigidas e as 10 contas mais expostas. Esses números nunca se misturam com os do on-prem. Um gráfico sem dados no período mostra “Sem dados”.</p></div></li>
           <li><div><h3>Os indicadores de remediação</h3><p>Use as setas para trocar o mês. O bloco mensal tem cinco números: Achadas no mês, Corrigido no mês, Cloud achados no mês, Cloud corrigidos e Backlog corrigido. A revisão anual é sempre do ano corrente e mostra, para cada severidade, quantas foram corrigidas e o percentual sobre o que foi descoberto no ano.</p></div></li>
         </ol>
         <figure class="shot" id="video-dashboard">
-          <div class="shot-header"><span>Vídeo / Dashboard</span><span class="duracao">1:04</span></div>
+          <div class="shot-header"><span>Vídeo / Dashboard</span><span class="duracao">1:10</span></div>
           <video controls preload="none" playsinline poster="assets/videos/v01-dashboard.webp" width="1440" height="900"><source src="assets/videos/v01-dashboard.mp4" type="video/mp4"></video>
           <figcaption>Os números por severidade, os gráficos com detalhe ao passar o mouse, a parte da Cloud, os indicadores e a troca de mês.</figcaption>
         </figure>
@@ -666,18 +666,18 @@
         <details class="disclosure"><summary>O que é o aviso de riscos aceitos vencidos?</summary><div><p>Na aba Aceite de Risco, um aviso no topo diz quantos riscos aceitos do on-prem estão com a reavaliação vencida e leva direto à lista deles em <a href="#riscos">Riscos aceitos</a>. A aba também mostra a contagem de vencidos ao lado do nome.</p></div></details>
       </section>
 
-      <section id="riscos" class="chapter" aria-labelledby="titulo-riscos" data-keywords="riscos aceitos aceite reavaliação vencida kev falso positivo cloud on-premise justificativa">
+      <section id="riscos" class="chapter" aria-labelledby="titulo-riscos" data-keywords="riscos aceitos aceite reavaliação vencida kev falso positivo cloud url aplicação on-premise justificativa">
         <header class="chapter-header"><div><h2 id="titulo-riscos">Riscos aceitos</h2><p>A lista de tudo o que teve o risco aceito formalmente, ou foi aprovado como falso positivo: o responsável, quando foi aceito, até quando vale e a justificativa.</p></div></header>
         <ol class="steps">
-          <li><div><h3>Escolha On-premise ou Cloud</h3><p>Na Cloud aparecem também os falsos positivos aprovados, com quem aprovou e quando; o filtro de tipo separa risco aceito de falso positivo. Os números do topo contam a base inteira e não mudam com os filtros.</p></div></li>
+          <li><div><h3>Escolha On-premise, Cloud ou URL</h3><p>Na Cloud e em URL aparecem também os falsos positivos aprovados, com quem aprovou e quando; o filtro de tipo separa risco aceito de falso positivo. Em URL, cada linha mostra a vulnerabilidade e a aplicação. Os números do topo contam a base inteira e não mudam com os filtros.</p></div></li>
           <li><div><h3>Busque e filtre</h3><p>No on-premise, busque pelo plugin, CVE, ativo, responsável ou por um trecho da justificativa, e filtre por severidade. Clicar numa linha abre o item numa nova aba, em Agendados ou na Gestão on-prem, sem perder a lista.</p></div></li>
           <li><div><h3>Revise as reavaliações vencidas</h3><p>Todo risco aceito tem uma data de reavaliação. Quando ela passa, o risco conta em “Reavaliação vencida”, um aviso aparece na aba Aceite de Risco de Solicitações e a Segurança recebe o lembrete por e-mail. “Só reavaliação vencida” mostra só esses.</p></div></li>
           <li><div><h3>Dê prioridade aos KEV</h3><p>Risco aceito numa vulnerabilidade em exploração ativa merece revisão primeiro. “Mostrar só KEV” encontra esses.</p></div></li>
         </ol>
         <figure class="shot" id="video-riscos">
-          <div class="shot-header"><span>Vídeo / Riscos aceitos</span><span class="duracao">0:50</span></div>
+          <div class="shot-header"><span>Vídeo / Riscos aceitos</span><span class="duracao">1:02</span></div>
           <video controls preload="none" playsinline poster="assets/videos/v14-riscos.webp" width="1440" height="900"><source src="assets/videos/v14-riscos.mp4" type="video/mp4"></video>
-          <figcaption>Os filtros de severidade e de reavaliação vencida, e a parte da Cloud com o filtro de falso positivo.</figcaption>
+          <figcaption>Os filtros de severidade e de reavaliação vencida, a parte da Cloud com o filtro de falso positivo e a aba URL.</figcaption>
         </figure>
         <figure class="shot" id="print-riscos">
           <div class="shot-header"><span>Riscos aceitos / on-premise</span></div>
@@ -714,17 +714,17 @@
         <details class="disclosure"><summary>Uma vulnerabilidade corrigida voltou</summary><div><p>Se a varredura encontrar de novo, ela sai de Corrigidas na próxima coleta e volta para a fila: Agendados, para Critical e High; Gestão on-prem, para Medium e Low.</p></div></details>
       </section>
 
-      <section id="busca" class="chapter" aria-labelledby="titulo-busca" data-keywords="busca central de busca cve asset ip plugin finding epss kev cvss nvd referências ativos afetados">
+      <section id="busca" class="chapter" aria-labelledby="titulo-busca" data-keywords="busca central de busca cve asset ip plugin finding aplicação url epss kev cvss nvd referências ativos afetados">
         <header class="chapter-header"><div><h2 id="titulo-busca">Busque um CVE</h2><p>A Central de Busca responde se uma vulnerabilidade afeta a empresa. Abra pelo campo de busca do topo ou pela barra da Gestão.</p></div></header>
         <ol class="steps">
-          <li><div><h3>Digite o CVE</h3><p>Por exemplo, <code>CVE-2024-12345</code>, e aperte Enter ou clique em “Buscar”. Também vale um nome de asset, IP, plugin ou finding, procurado no on-prem e na cloud ao mesmo tempo. O campo aceita até 120 caracteres.</p></div></li>
+          <li><div><h3>Digite o CVE</h3><p>Por exemplo, <code>CVE-2024-12345</code>, e aperte Enter ou clique em “Buscar”. Também vale um nome de asset, IP, plugin, finding, aplicação ou URL, procurado no on-prem, na cloud e nas URLs ao mesmo tempo. Nas URLs, o resultado vem por vulnerabilidade e aplicação, com quantas URLs ela afeta; o clique abre o grupo na Gestão de URLs. O campo aceita até 120 caracteres.</p></div></li>
           <li><div><h3>Leia a ficha</h3><p>A descrição, a severidade com a nota CVSS, o vetor CVSS, o EPSS, o CWE, a data de publicação, se está no CISA KEV e as referências.</p></div></li>
           <li><div><h3>Veja os ativos afetados</h3><p>No fim da ficha, “Isso afeta N ativo(s)” lista os ativos desta plataforma com o CVE, com a severidade de cada um. A lista mostra até 8; para ver todos, filtre pelo CVE na tela de tratamento.</p></div></li>
         </ol>
         <figure class="shot" id="video-busca">
-          <div class="shot-header"><span>Vídeo / Busca</span><span class="duracao">0:35</span></div>
+          <div class="shot-header"><span>Vídeo / Busca</span><span class="duracao">0:50</span></div>
           <video controls preload="none" playsinline poster="assets/videos/v18-busca.webp" width="1440" height="900"><source src="assets/videos/v18-busca.mp4" type="video/mp4"></video>
-          <figcaption>A busca de um CVE e de um ativo, com a resposta da Central de Busca.</figcaption>
+          <figcaption>A busca de um CVE, de um ativo e de uma aplicação web, com a resposta da Central de Busca.</figcaption>
         </figure>
         <figure class="shot" id="print-busca">
           <div class="shot-header"><span>Central de Busca / resultado de um CVE</span></div>
